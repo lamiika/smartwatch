@@ -1360,7 +1360,7 @@
 				)
 			)
 		)
-		(property "Value" "LSM6DSV16XTR"
+		(property "Value" "LSM6DSV"
 			(at 137.16 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)

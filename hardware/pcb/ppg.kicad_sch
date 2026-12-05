@@ -2326,7 +2326,7 @@
 				)
 			)
 		)
-		(property "Value" "MAX30101EFD"
+		(property "Value" "MAX30101EFD+T"
 			(at 132.08 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3173,7 +3173,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6728bb71-299d-42c8-ac0b-b8733e4f7046")
 		(property "Reference" "C45"
 			(at 157.4863 85.09 90)
@@ -3186,8 +3185,7 @@
 			)
 		)
 		(property "Value" "4.7uF_0402_6.3V"
-			(at 153.67 91.44 0)
-			(hide yes)
+			(at 157.734 87.884 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3268,6 +3266,7 @@
 		)
 		(property "Display" "4.7uF"
 			(at 157.4863 87.63 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3337,9 +3336,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF_0603_10V"
-			(at 96.52 124.46 0)
-			(hide yes)
+		(property "Value" "10uF_0603_X7R"
+			(at 86.614 129.286 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3420,6 +3418,7 @@
 		)
 		(property "Display" "10uF X7R"
 			(at 93.98 129.5462 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

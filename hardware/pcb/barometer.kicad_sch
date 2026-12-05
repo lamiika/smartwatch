@@ -1257,7 +1257,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF_0201"
 			(at 114.3 128.2699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1900,7 +1900,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF_0201"
 			(at 137.16 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)

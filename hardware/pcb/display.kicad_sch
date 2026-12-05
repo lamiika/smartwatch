@@ -7950,8 +7950,7 @@
 			)
 		)
 		(property "Value" "4.7uF_0402_6.3V"
-			(at 328.93 123.19 0)
-			(hide yes)
+			(at 332.74 119.634 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8032,6 +8031,7 @@
 		)
 		(property "Display" "4.7uF"
 			(at 332.7463 119.38 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8496,7 +8496,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2a23e1fc-a276-4810-a3fa-00a8458c7302")
 		(property "Reference" "C41"
 			(at 332.7463 127 90)
@@ -8508,9 +8507,8 @@
 				)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
-			(at 328.93 133.35 0)
-			(hide yes)
+		(property "Value" "1uF_0201"
+			(at 332.994 129.794 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8567,6 +8565,7 @@
 		)
 		(property "Display" "1uF"
 			(at 332.7463 129.54 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

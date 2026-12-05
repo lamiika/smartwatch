@@ -3700,7 +3700,7 @@
 				)
 			)
 		)
-		(property "Value" "MAX-M10M-00B"
+		(property "Value" "MAX-M10M-20B"
 			(at 97.79 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4045,7 +4045,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "12nH"
+		(property "Value" "12nH_0402"
 			(at 38.1 139.6999 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4295,7 +4295,7 @@
 		(dnp yes)
 		(uuid "83b1aa66-ff8f-4c0b-972d-f213a985fc66")
 		(property "Reference" "L4"
-			(at 50.8 137.1599 90)
+			(at 50.8 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4305,8 +4305,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "12nH"
-			(at 50.8 139.6999 90)
+		(property "Value" "12nH_0402"
+			(at 50.8 144.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4784,7 +4784,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d07afbd9-0152-4025-8dc7-3384478e61d1")
 		(property "Reference" "C98"
 			(at 44.4563 128.27 90)
@@ -4796,9 +4795,8 @@
 				)
 			)
 		)
-		(property "Value" "1.5pF_0402_50V"
-			(at 40.64 134.62 0)
-			(hide yes)
+		(property "Value" "1.5pF_0402"
+			(at 44.45 131.064 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4879,6 +4877,7 @@
 		)
 		(property "Display" "1.5pF"
 			(at 44.4563 130.81 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5013,7 +5012,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "df5b4af0-b5ef-414a-8016-97d397171665")
 		(property "Reference" "C31"
 			(at 134.6263 101.6 90)
@@ -5025,9 +5023,8 @@
 				)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
-			(at 130.81 107.95 0)
-			(hide yes)
+		(property "Value" "1uF_0201"
+			(at 134.874 104.14 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5084,6 +5081,7 @@
 		)
 		(property "Display" "1uF"
 			(at 134.6263 104.14 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

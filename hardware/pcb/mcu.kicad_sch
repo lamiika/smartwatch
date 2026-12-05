@@ -7612,7 +7612,7 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 76.2) (xy 245.11 77.47)
+			(xy 238.76 76.2) (xy 238.76 77.47)
 		)
 		(stroke
 			(width 0)
@@ -7902,7 +7902,7 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 76.2) (xy 278.13 77.47)
+			(xy 276.86 76.2) (xy 276.86 77.47)
 		)
 		(stroke
 			(width 0)
@@ -8042,7 +8042,7 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 68.58) (xy 278.13 71.12)
+			(xy 276.86 68.58) (xy 276.86 71.12)
 		)
 		(stroke
 			(width 0)
@@ -8092,7 +8092,7 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 68.58) (xy 245.11 71.12)
+			(xy 238.76 68.58) (xy 238.76 71.12)
 		)
 		(stroke
 			(width 0)
@@ -8202,7 +8202,7 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 68.58) (xy 257.81 71.12)
+			(xy 251.46 68.58) (xy 251.46 71.12)
 		)
 		(stroke
 			(width 0)
@@ -8302,7 +8302,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 68.58) (xy 267.97 71.12)
+			(xy 262.89 68.58) (xy 262.89 71.12)
 		)
 		(stroke
 			(width 0)
@@ -8882,7 +8882,7 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 76.2) (xy 257.81 77.47)
+			(xy 251.46 76.2) (xy 251.46 77.47)
 		)
 		(stroke
 			(width 0)
@@ -9422,7 +9422,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 76.2) (xy 267.97 77.47)
+			(xy 262.89 76.2) (xy 262.89 77.47)
 		)
 		(stroke
 			(width 0)
@@ -10121,7 +10121,7 @@
 		(uuid "551bcb59-8e6e-484b-beb6-1576f118394b")
 	)
 	(label "VDD18_VOUT"
-		(at 257.81 68.58 90)
+		(at 251.46 68.58 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10271,7 +10271,7 @@
 		(uuid "a6a9f02f-2ef0-4c7d-9700-5aea8eb40e84")
 	)
 	(label "VDD_RTC"
-		(at 267.97 68.58 90)
+		(at 262.89 68.58 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10401,7 +10401,7 @@
 		(uuid "e2358911-e0a0-4c81-a8af-a8c18a73d476")
 	)
 	(label "VDD_VOUT1"
-		(at 278.13 68.58 90)
+		(at 276.86 68.58 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10980,7 +10980,7 @@
 		(dnp yes)
 		(uuid "01465ec9-1182-4d0c-99c1-3d558bf174fd")
 		(property "Reference" "C101"
-			(at 279.1303 162.306 0)
+			(at 279.146 160.274 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10990,8 +10990,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "15pF_0201"
-			(at 279.1303 159.766 0)
+		(property "Value" "MATCH_0402"
+			(at 279.1617 162.814 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11145,10 +11145,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(fields_autoplaced yes)
 		(uuid "03c77dee-f8fe-490f-82c5-19dcdacc6851")
 		(property "Reference" "C53"
-			(at 102.87 218.4462 0)
+			(at 104.14 225.298 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11158,8 +11157,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.2pF"
-			(at 102.87 220.9862 0)
+		(property "Value" "1.2pF_0201"
+			(at 106.172 230.378 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11215,6 +11214,7 @@
 		)
 		(property "Voltage" "50V"
 			(at 102.87 223.5262 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11226,6 +11226,7 @@
 		)
 		(property "Tolerance" "5%"
 			(at 102.87 226.0662 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11576,7 +11577,7 @@
 		(dnp yes)
 		(uuid "0c68c832-6643-4d02-8a4c-04d3f6e27fed")
 		(property "Reference" "C75"
-			(at 279.1303 178.816 0)
+			(at 278.8763 176.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11586,8 +11587,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "15pF_0201"
-			(at 279.1303 176.276 0)
+		(property "Value" "MATCH_0402"
+			(at 278.892 179.324 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11974,7 +11975,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 267.97 77.47 0)
+		(at 262.89 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11985,7 +11986,7 @@
 		(fields_autoplaced yes)
 		(uuid "18dbecd2-a344-4c29-83e1-0bc690a6eafb")
 		(property "Reference" "#PWR0122"
-			(at 267.97 83.82 0)
+			(at 262.89 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11996,7 +11997,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 267.9701 81.28 90)
+			(at 262.8901 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12007,7 +12008,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 267.97 77.47 0)
+			(at 262.89 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12018,7 +12019,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 267.97 77.47 0)
+			(at 262.89 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12029,7 +12030,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 267.97 77.47 0)
+			(at 262.89 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12730,7 +12731,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Capacitor:4.7uF_0402_6.3V")
-		(at 245.11 73.66 0)
+		(at 238.76 73.66 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -12741,7 +12742,7 @@
 		(dnp no)
 		(uuid "31e60de7-ddd6-47fc-b974-2c0fcf30c3e5")
 		(property "Reference" "C72"
-			(at 239.5283 72.644 0)
+			(at 233.1783 72.644 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12750,9 +12751,8 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
-			(at 245.11 69.85 0)
-			(hide yes)
+		(property "Value" "4.7uF_0402"
+			(at 232.664 75.946 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12762,7 +12762,7 @@
 			)
 		)
 		(property "Footprint" "footprints:C_0402"
-			(at 247.65 78.74 0)
+			(at 241.3 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12774,7 +12774,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 245.11 73.66 0)
+			(at 238.76 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12785,7 +12785,7 @@
 			)
 		)
 		(property "Description" "4.7uF, Min. 6.3V 20%, X7R or X5R or similar 0402"
-			(at 245.11 73.66 0)
+			(at 238.76 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12796,7 +12796,7 @@
 			)
 		)
 		(property "Specifications" "4.7uF, Min. 6.3V 20%, X7R or X5R or similar"
-			(at 247.65 81.534 0)
+			(at 241.3 81.534 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12808,7 +12808,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 247.65 83.058 0)
+			(at 241.3 83.058 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12820,7 +12820,7 @@
 			)
 		)
 		(property "Part Number" "GRM155R60J475ME47"
-			(at 247.65 84.582 0)
+			(at 241.3 84.582 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12832,7 +12832,8 @@
 			)
 		)
 		(property "Display" "4.7uF"
-			(at 239.776 74.93 0)
+			(at 233.426 74.93 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12842,7 +12843,7 @@
 			)
 		)
 		(property "JLCPCB ID" "C23733"
-			(at 243.84 86.36 0)
+			(at 237.49 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12853,7 +12854,7 @@
 			)
 		)
 		(property "Production Stage" "A"
-			(at 247.65 90.17 0)
+			(at 241.3 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13057,8 +13058,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "15pF_0201"
-			(at 164.0997 153.924 0)
+		(property "Value" "MATCH_0201"
+			(at 165.862 153.924 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13523,7 +13524,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Power-symbol:VSYS")
-		(at 245.11 68.58 0)
+		(at 238.76 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13534,7 +13535,7 @@
 		(fields_autoplaced yes)
 		(uuid "464d4d7f-9fb4-4191-8cb0-d4d09c95ee81")
 		(property "Reference" "#PWR0135"
-			(at 245.11 72.39 0)
+			(at 238.76 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13545,7 +13546,7 @@
 			)
 		)
 		(property "Value" "VSYS"
-			(at 245.11 63.5 0)
+			(at 238.76 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13555,7 +13556,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 245.11 68.58 0)
+			(at 238.76 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13566,7 +13567,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 245.11 68.58 0)
+			(at 238.76 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13577,7 +13578,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 245.11 68.58 0)
+			(at 238.76 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13767,7 +13768,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5194dcbe-21f1-4426-b48b-abc587dab620")
 		(property "Reference" "C42"
 			(at 101.6 86.3662 0)
@@ -13781,8 +13781,7 @@
 			)
 		)
 		(property "Value" "10uF_0603_10V"
-			(at 99.06 83.82 0)
-			(hide yes)
+			(at 108.966 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13863,6 +13862,7 @@
 		)
 		(property "Display" "10uF/10V"
 			(at 101.6 88.9062 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14010,7 +14010,7 @@
 				)
 			)
 		)
-		(property "Value" "MLP2016H4R7MT0S1"
+		(property "Value" "4.7uH_0806"
 			(at 259.08 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14168,7 +14168,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 278.13 77.47 0)
+		(at 276.86 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14179,7 +14179,7 @@
 		(fields_autoplaced yes)
 		(uuid "5916cc61-cc6a-4f32-9080-5246393dc576")
 		(property "Reference" "#PWR0119"
-			(at 278.13 83.82 0)
+			(at 276.86 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14190,7 +14190,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 278.1301 81.28 90)
+			(at 276.8601 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14201,7 +14201,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 278.13 77.47 0)
+			(at 276.86 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14212,7 +14212,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 278.13 77.47 0)
+			(at 276.86 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14223,7 +14223,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 278.13 77.47 0)
+			(at 276.86 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14344,9 +14344,8 @@
 				)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
-			(at 151.13 241.3 0)
-			(hide yes)
+		(property "Value" "1uF_0201"
+			(at 145.542 242.824 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14403,6 +14402,7 @@
 		)
 		(property "Display" "1uF"
 			(at 146.558 237.998 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14517,8 +14517,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "15pF_0201"
-			(at 181.8797 143.764 0)
+		(property "Value" "MATCH_0201"
+			(at 183.896 143.764 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14684,8 +14684,8 @@
 				)
 			)
 		)
-		(property "Value" "470nF"
-			(at 298.45 74.93 0)
+		(property "Value" "470nF_0201"
+			(at 297.434 75.692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14740,6 +14740,7 @@
 		)
 		(property "Voltage" "6.3V"
 			(at 298.196 77.47 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14750,6 +14751,7 @@
 		)
 		(property "Tolerance" "20%"
 			(at 298.45 79.756 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15036,9 +15038,8 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
-			(at 289.56 69.85 0)
-			(hide yes)
+		(property "Value" "4.7uF_0402"
+			(at 283.464 75.692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15119,6 +15120,7 @@
 		)
 		(property "Display" "4.7uF"
 			(at 284.48 74.93 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15425,7 +15427,7 @@
 				)
 			)
 		)
-		(property "Value" "SF32LB52xUx"
+		(property "Value" "SF32LB525_UC6"
 			(at 132.08 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15772,7 +15774,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7b3dc0a6-16fd-4de8-9945-2d3e68b821da")
 		(property "Reference" "C46"
 			(at 270.51 36.8235 0)
@@ -15785,9 +15786,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
-			(at 267.97 41.91 0)
-			(hide yes)
+		(property "Value" "4.7uF_0402"
+			(at 278.638 39.624 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15868,6 +15868,7 @@
 		)
 		(property "Display" "4.7uF"
 			(at 270.51 39.3635 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15996,7 +15997,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Capacitor:4.7uF_0402_6.3V")
-		(at 278.13 73.66 0)
+		(at 276.86 73.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16006,7 +16007,7 @@
 		(dnp no)
 		(uuid "7f4313a1-d32a-48d9-8e16-07c952ad4c2f")
 		(property "Reference" "C68"
-			(at 273.304 72.644 0)
+			(at 272.034 72.644 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16015,9 +16016,8 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
-			(at 278.13 69.85 0)
-			(hide yes)
+		(property "Value" "4.7uF_0402"
+			(at 270.764 75.692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16027,7 +16027,7 @@
 			)
 		)
 		(property "Footprint" "footprints:C_0402"
-			(at 275.59 78.74 0)
+			(at 274.32 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16039,7 +16039,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 278.13 73.66 0)
+			(at 276.86 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16050,7 +16050,7 @@
 			)
 		)
 		(property "Description" "4.7uF, Min. 6.3V 20%, X7R or X5R or similar 0402"
-			(at 278.13 73.66 0)
+			(at 276.86 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16061,7 +16061,7 @@
 			)
 		)
 		(property "Specifications" "4.7uF, Min. 6.3V 20%, X7R or X5R or similar"
-			(at 275.59 81.534 0)
+			(at 274.32 81.534 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16073,7 +16073,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 275.59 83.058 0)
+			(at 274.32 83.058 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16085,7 +16085,7 @@
 			)
 		)
 		(property "Part Number" "GRM155R60J475ME47"
-			(at 275.59 84.582 0)
+			(at 274.32 84.582 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16097,7 +16097,8 @@
 			)
 		)
 		(property "Display" "4.7uF"
-			(at 273.304 75.184 0)
+			(at 272.034 75.184 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16107,7 +16108,7 @@
 			)
 		)
 		(property "JLCPCB ID" "C23733"
-			(at 279.4 86.36 0)
+			(at 278.13 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16118,7 +16119,7 @@
 			)
 		)
 		(property "Production Stage" "A"
-			(at 275.59 90.17 0)
+			(at 274.32 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16473,10 +16474,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(fields_autoplaced yes)
 		(uuid "87fe7b56-de42-493f-9658-9ff2d2694676")
 		(property "Reference" "C52"
-			(at 100.33 245.1162 0)
+			(at 101.346 256.032 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16486,8 +16486,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.2pF"
-			(at 100.33 247.6562 0)
+		(property "Value" "1.2pF_0402"
+			(at 103.886 256.032 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16543,6 +16543,7 @@
 		)
 		(property "Voltage" "50V"
 			(at 100.33 250.1962 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16554,6 +16555,7 @@
 		)
 		(property "Tolerance" "5%"
 			(at 100.33 252.7362 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16747,7 +16749,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "95979109-101c-4a88-ad7e-bc6c062095f8")
 		(property "Reference" "C58"
 			(at 158.75 236.2135 0)
@@ -16760,9 +16761,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "2.2uF_0201_10V"
-			(at 156.21 241.3 0)
-			(hide yes)
+		(property "Value" "2.2uF_0201"
+			(at 164.338 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16819,6 +16819,7 @@
 		)
 		(property "Display" "2.2uF"
 			(at 158.75 238.7535 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17023,8 +17024,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "15pF_0201"
-			(at 164.0997 143.764 0)
+		(property "Value" "MATCH_0201"
+			(at 166.116 143.764 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17408,7 +17409,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 257.81 77.47 0)
+		(at 251.46 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17419,7 +17420,7 @@
 		(fields_autoplaced yes)
 		(uuid "a4e66db1-c08a-4924-a88e-6ef6d0ebbd3d")
 		(property "Reference" "#PWR0118"
-			(at 257.81 83.82 0)
+			(at 251.46 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17430,7 +17431,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 257.8101 81.28 90)
+			(at 251.4601 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17441,7 +17442,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 257.81 77.47 0)
+			(at 251.46 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17452,7 +17453,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 257.81 77.47 0)
+			(at 251.46 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17463,7 +17464,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 257.81 77.47 0)
+			(at 251.46 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18054,7 +18055,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Capacitor:1uF_0201_4V")
-		(at 267.97 73.66 0)
+		(at 262.89 73.66 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -18065,7 +18066,7 @@
 		(dnp no)
 		(uuid "afafb329-ccf7-4759-aad0-25e0c05d1584")
 		(property "Reference" "C71"
-			(at 263.652 72.898 0)
+			(at 258.572 72.898 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18074,9 +18075,8 @@
 				)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
-			(at 267.97 69.85 0)
-			(hide yes)
+		(property "Value" "1uF_0201"
+			(at 257.81 75.692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18086,7 +18086,7 @@
 			)
 		)
 		(property "Footprint" "PCM_4ms_Capacitor:C_0201_TightCourtyard"
-			(at 270.51 78.74 0)
+			(at 265.43 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18098,7 +18098,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 267.97 73.66 0)
+			(at 262.89 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18109,7 +18109,7 @@
 			)
 		)
 		(property "Description" "1uF, 0201, Min. 4V 10%, X7R or X5R or X6S or similar"
-			(at 267.97 73.66 0)
+			(at 262.89 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18120,7 +18120,7 @@
 			)
 		)
 		(property "Specifications" "1uF, Min. 4V 10%, X7R or X5R or X6S or similar"
-			(at 270.51 81.534 0)
+			(at 265.43 81.534 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18132,7 +18132,8 @@
 			)
 		)
 		(property "Display" "1uF"
-			(at 263.652 74.93 0)
+			(at 258.572 74.93 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18142,7 +18143,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 266.7 87.63 0)
+			(at 261.62 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18153,7 +18154,7 @@
 			)
 		)
 		(property "Part Number" "CC0201MRX5R5BB105"
-			(at 260.35 90.17 0)
+			(at 255.27 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18164,7 +18165,7 @@
 			)
 		)
 		(property "JLCPCB ID" "C272877"
-			(at 266.7 86.36 0)
+			(at 261.62 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18175,7 +18176,7 @@
 			)
 		)
 		(property "Manufacturer 2" "Murata"
-			(at 270.51 83.058 0)
+			(at 265.43 83.058 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18187,7 +18188,7 @@
 			)
 		)
 		(property "Part Number 2" "GRM033D70G105ME01D"
-			(at 270.51 84.582 0)
+			(at 265.43 84.582 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18199,7 +18200,7 @@
 			)
 		)
 		(property "Production Stage" "A"
-			(at 270.51 90.17 0)
+			(at 265.43 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18326,7 +18327,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF_0402"
 			(at 77.47 77.4762 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18383,6 +18384,7 @@
 		)
 		(property "Voltage" "10V"
 			(at 77.47 80.0162 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18394,6 +18396,7 @@
 		)
 		(property "Tolerance" "20%"
 			(at 77.47 82.5562 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18428,7 +18431,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b3cba0f9-3ba6-49ee-a341-cb3fba06c102")
 		(property "Reference" "C60"
 			(at 180.34 73.6662 0)
@@ -18442,8 +18444,7 @@
 			)
 		)
 		(property "Value" "4.7uF_0402_10V"
-			(at 177.8 71.12 0)
-			(hide yes)
+			(at 187.96 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18524,6 +18525,7 @@
 		)
 		(property "Display" "4.7uF"
 			(at 180.34 76.2062 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18593,9 +18595,8 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
-			(at 321.31 77.47 0)
-			(hide yes)
+		(property "Value" "4.7uF_0402"
+			(at 313.436 74.676 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18676,6 +18677,7 @@
 		)
 		(property "Display" "4.7uF"
 			(at 316.2364 74.93 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19659,10 +19661,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(fields_autoplaced yes)
 		(uuid "cb5b63c7-8ee7-4c17-ad81-a9bfdb685719")
 		(property "Reference" "C55"
-			(at 113.03 218.4462 0)
+			(at 114.3 229.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19672,8 +19673,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.2pF"
-			(at 113.03 220.9862 0)
+		(property "Value" "1.2pF_0201"
+			(at 116.84 229.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19729,6 +19730,7 @@
 		)
 		(property "Voltage" "50V"
 			(at 113.03 223.5262 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19740,6 +19742,7 @@
 		)
 		(property "Tolerance" "5%"
 			(at 113.03 226.0662 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19944,7 +19947,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "10k_NTC"
 			(at 297.18 116.8399 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20037,9 +20040,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
-			(at 287.02 119.38 0)
-			(hide yes)
+		(property "Value" "4.7uF_0402"
+			(at 278.892 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20120,6 +20122,7 @@
 		)
 		(property "Display" "4.7uF"
 			(at 284.48 116.8335 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20326,7 +20329,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 245.11 77.47 0)
+		(at 238.76 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20337,7 +20340,7 @@
 		(fields_autoplaced yes)
 		(uuid "d83249b4-d369-46b0-a5cd-c040327c9095")
 		(property "Reference" "#PWR0123"
-			(at 245.11 83.82 0)
+			(at 238.76 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20348,7 +20351,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 245.1101 81.28 90)
+			(at 238.7601 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20359,7 +20362,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 245.11 77.47 0)
+			(at 238.76 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20370,7 +20373,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 245.11 77.47 0)
+			(at 238.76 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20381,7 +20384,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 245.11 77.47 0)
+			(at 238.76 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20660,7 +20663,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.2pF"
+		(property "Value" "1.2pF_0402"
 			(at 110.49 247.6562 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20717,6 +20720,7 @@
 		)
 		(property "Voltage" "50V"
 			(at 110.49 250.1962 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20728,6 +20732,7 @@
 		)
 		(property "Tolerance" "5%"
 			(at 110.49 252.7362 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20775,7 +20780,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "15pF_0201"
+		(property "Value" "MATCH_0402"
 			(at 299.974 166.37 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21351,7 +21356,7 @@
 				)
 			)
 		)
-		(property "Value" "SF32LB52xUx"
+		(property "Value" "SF32LB525_UC6"
 			(at 133.35 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21787,9 +21792,8 @@
 				)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
-			(at 157.48 220.98 0)
-			(hide yes)
+		(property "Value" "1uF_0201"
+			(at 161.544 217.678 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21846,6 +21850,7 @@
 		)
 		(property "Display" "1uF"
 			(at 161.2963 217.17 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22018,7 +22023,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Capacitor:2.2uF_0201_10V")
-		(at 257.81 73.66 0)
+		(at 251.46 73.66 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -22029,7 +22034,7 @@
 		(dnp no)
 		(uuid "fedda5a2-6bc2-4cd2-9cae-9726a288012c")
 		(property "Reference" "C67"
-			(at 252.476 72.39 0)
+			(at 246.126 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22038,9 +22043,8 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF_0201_10V"
-			(at 257.81 69.85 0)
-			(hide yes)
+		(property "Value" "2.2uF_0201"
+			(at 245.364 75.438 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22050,7 +22054,7 @@
 			)
 		)
 		(property "Footprint" "PCM_4ms_Capacitor:C_0201_TightCourtyard"
-			(at 260.35 78.74 0)
+			(at 254 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22062,7 +22066,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 257.81 73.66 0)
+			(at 251.46 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22073,7 +22077,7 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 2.2uF, 10V, X5R,+/-10%, 0201"
-			(at 257.81 73.66 0)
+			(at 251.46 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22084,7 +22088,7 @@
 			)
 		)
 		(property "Specifications" "2.2uF, Min. 10V 10%, X7R or X5R or X6S or similar"
-			(at 260.35 81.534 0)
+			(at 254 81.534 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22096,7 +22100,8 @@
 			)
 		)
 		(property "Display" "2.2uF"
-			(at 252.984 74.93 0)
+			(at 246.634 74.93 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22106,7 +22111,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 256.54 87.63 0)
+			(at 250.19 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22117,7 +22122,7 @@
 			)
 		)
 		(property "Part Number" "GRM033R61A225ME47D"
-			(at 250.19 90.17 0)
+			(at 243.84 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22128,7 +22133,7 @@
 			)
 		)
 		(property "JLCPCB ID" "C319184"
-			(at 256.54 86.36 0)
+			(at 250.19 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22139,7 +22144,7 @@
 			)
 		)
 		(property "Manufacturer 2" ""
-			(at 260.35 83.058 0)
+			(at 254 83.058 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22151,7 +22156,7 @@
 			)
 		)
 		(property "Part Number 2" ""
-			(at 260.35 84.582 0)
+			(at 254 84.582 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22163,7 +22168,7 @@
 			)
 		)
 		(property "Production Stage" "A"
-			(at 260.35 90.17 0)
+			(at 254 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

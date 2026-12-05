@@ -1847,7 +1847,17 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Pseudo-Differential Feedback with Internal Reference\n2*(EN-VDD/2)*(R18/R17) = 2.2440 Vpeak\nVpeak * 1/sqrt(2) = 1.5867 Vrms"
+	(text "Resonant frequency: 240 Hz +-10 Hz\nRated voltage: 1.8 Vrms"
+		(exclude_from_sim no)
+		(at 180.594 136.144 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4368cda1-a48b-4676-b0f3-070ad79d48c9")
+	)
+	(text "Pseudo-Differential Feedback with Internal Reference\nf = 240 Hz\nfc = 1/(2*pi*R18*C48) = 605 Hz\nH = 1/sqrt(1 + (f/fc)^2) = 0.93\n2*(Vpwm*D-VDD/2)*(R18/R17) = 3.0672 Vpeak\nVpeak * 1/sqrt(2) = 2.1689 Vrms\nTarget max duty cycle: 0.915 to clamp Vrms at 1.8V"
 		(exclude_from_sim no)
 		(at 133.858 167.894 0)
 		(effects
@@ -2770,7 +2780,7 @@
 				)
 			)
 		)
-		(property "Value" "10nF_0201"
+		(property "Value" "4.7nF_0201"
 			(at 132.08 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2937,7 +2947,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10nF_0201"
+		(property "Value" "1nF_0201"
 			(at 62.23 114.2999 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3104,9 +3114,8 @@
 				)
 			)
 		)
-		(property "Value" "100k_0402"
-			(at 107.95 123.19 90)
-			(hide yes)
+		(property "Value" "56k_0402"
+			(at 107.95 129.286 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3187,6 +3196,7 @@
 		)
 		(property "Display" "100k"
 			(at 107.95 129.54 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3600,7 +3610,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1nF_0201"
+		(property "Value" "10nF_0201"
 			(at 77.47 114.2999 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3768,7 +3778,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Motor_AC"
+		(property "Value" "LRA_VLV041235L"
 			(at 173.99 121.9199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3915,7 +3925,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e52cf065-81af-43ec-82b6-8e3075e7872b")
 		(property "Reference" "R18"
 			(at 132.08 142.24 90)
@@ -3927,9 +3936,8 @@
 				)
 			)
 		)
-		(property "Value" "68k_0402"
-			(at 132.08 151.13 90)
-			(hide yes)
+		(property "Value" "56k_0402"
+			(at 132.334 145.288 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4010,6 +4018,7 @@
 		)
 		(property "Display" "68k"
 			(at 132.08 144.78 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

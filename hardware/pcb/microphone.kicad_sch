@@ -989,7 +989,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "339a4bf7-cda5-438f-a0da-9870a6e036bd")
 		(property "Reference" "C32"
 			(at 110.4963 101.6 90)
@@ -1001,9 +1000,8 @@
 				)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
-			(at 106.68 107.95 0)
-			(hide yes)
+		(property "Value" "1uF_0201"
+			(at 110.49 104.394 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1060,6 +1058,7 @@
 		)
 		(property "Display" "1uF"
 			(at 110.4963 104.14 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

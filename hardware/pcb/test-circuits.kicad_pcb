@@ -499,6 +499,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/97a17b2b-bc11-4b9a-9b44-fe5ec4db2e91")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -737,7 +743,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
+		(property "Value" "4.7uF_0402"
 			(at 0.4445 -1.270001 135)
 			(layer "F.Fab")
 			(uuid "b7bf3d0d-a728-4633-a1b1-1a7a2890bd2a")
@@ -1037,6 +1043,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/82679f8d-8f45-4729-925e-b6ce505eb085")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1230,6 +1242,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/72d7b4db-9a51-4dc3-8bb5-f1a6634e233b")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1424,6 +1442,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/2615037d-0a04-4805-854b-1be7a14798e5")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3552,7 +3576,7 @@
 				)
 			)
 		)
-		(property "Value" "200pF"
+		(property "Value" "200pF_0402"
 			(at 0 1.16 45)
 			(layer "F.Fab")
 			(uuid "4b22f5d2-ce7f-4aef-a2a9-e2a5818c7f3f")
@@ -3807,6 +3831,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/82a2f4cd-2116-4efc-95e5-3eab49170fd2")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3960,7 +3990,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
+		(property "Value" "4.7uF_0402"
 			(at 0.4445 -1.27 90)
 			(layer "F.Fab")
 			(uuid "0311634a-3fa3-49e9-b7cc-8603c39a8958")
@@ -4222,7 +4252,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "2.2uF_0201_10V"
+		(property "Value" "2.2uF_0201"
 			(at -0.5779 1.21598 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -4465,6 +4495,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/a76f2cf7-628c-4a18-b8ac-b59a2ebffe14")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5006,7 +5042,7 @@
 				)
 			)
 		)
-		(property "Value" "12nH"
+		(property "Value" "12nH_0402"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "1b01ebff-a8b0-4a8a-bb87-6c14a80d05d2")
@@ -5245,6 +5281,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/6a768b80-d8d9-4a97-b9b9-4611f2b669c5")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5436,6 +5478,12 @@
 		(path "/ceaf3bc6-770a-43e0-8824-4c6b175fbe16/e03fab60-7e03-4bd9-b1a1-e4f36e7f1192")
 		(sheetname "/Speaker/")
 		(sheetfile "speaker.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "4" "5" "8" "1" "7" "9" "3" "2" "6")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6079,6 +6127,12 @@
 		(path "/ceaf3bc6-770a-43e0-8824-4c6b175fbe16/a46a4b4d-36da-4442-911a-d8cfc44bf250")
 		(sheetname "/Speaker/")
 		(sheetfile "speaker.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -6236,6 +6290,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/e02c2984-fa8e-4906-9071-cfce38ba8fc0/d378981b-bcea-4ae4-9d00-57c51df002e7")
 		(sheetname "/MCU/Button Filter5/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -6323,7 +6383,7 @@
 				)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10uF_0402"
 			(at 0 1.16 45)
 			(layer "F.Fab")
 			(uuid "645a85a5-fb96-4a10-a758-fad3972c6dd7")
@@ -6952,7 +7012,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "10nF_0201"
+		(property "Value" "1nF_0201"
 			(at -0.5779 1.21598 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -7286,6 +7346,14 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/380f466f-7493-4073-bef9-05111b4e5bc6")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "17" "16" "15" "14" "13" "12" "11"
+					"10" "9"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7384,7 +7452,7 @@
 			(start -1.2208 0.1)
 			(end -0.1 1.2208)
 			(stroke
-				(width 0)
+				(width 0.1)
 				(type default)
 			)
 			(fill no)
@@ -8659,6 +8727,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/9eb869d2-dccf-4f5a-a58e-6fef89a846a9")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8852,6 +8926,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/02880e3e-e633-4af6-b6ea-fa390a89ff6b")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "B2" "B1" "A2" "A1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9234,6 +9314,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/36bc3012-9a34-4366-97c2-eb00835a5d71")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "B2" "B1" "A2" "A1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9578,7 +9664,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
+		(property "Value" "1uF_0201"
 			(at -0.5779 1.21598 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -10120,7 +10206,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF_0402"
 			(at 0 1.16 45)
 			(layer "F.Fab")
 			(uuid "7199137f-ca42-4f7c-8051-014903572df5")
@@ -10633,7 +10719,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
+		(property "Value" "1uF_0201"
 			(at -0.5779 1.21598 90)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -11591,6 +11677,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/5f478268-f2bd-4276-92e0-d117a85251f8")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12182,6 +12274,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/28a6c6c6-98ec-4169-b62f-abd14655ed78")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12371,6 +12469,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/d593b066-4783-4f86-94da-15f5efcb125f/dcd0a710-aa89-45d4-83f7-9dcc5511b8eb")
 		(sheetname "/MCU/Button Filter3/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12927,7 +13031,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF_0402"
 			(at 0 1.16 135)
 			(layer "F.Fab")
 			(uuid "01ca3991-1968-4c6b-bfcd-00c0b0196249")
@@ -13880,6 +13984,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/532ed8ae-2b83-444d-8834-d06bdc9f6a64")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14073,6 +14183,12 @@
 		(path "/0665b522-0940-417d-8b45-fb9307db4cff/96c581a0-d3a8-4f75-8c48-97a1c509c6d2")
 		(sheetname "/Vibration LRA/")
 		(sheetfile "lra.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14228,7 +14344,7 @@
 				)
 			)
 		)
-		(property "Value" "12nH"
+		(property "Value" "12nH_0402"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "7508605a-82a4-4b03-b49d-3cc3398ee9f0")
@@ -14467,6 +14583,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/8b189798-4532-4e9f-8e21-29dc03e4ad19/e4cf0b61-3b2f-4e00-a267-4a24a25c493c")
 		(sheetname "/MCU/Button Filter2/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14844,6 +14966,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/b0a17e42-b783-4581-a7c8-4d28a3b4f406")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15037,6 +15165,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/c0504980-38bf-42c5-9928-5ac63933df0a")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15773,7 +15907,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF_0603_10V"
+		(property "Value" "10uF_0603_X7R"
 			(at 0.1 1.3 45)
 			(layer "F.Fab")
 			(uuid "a91ad577-8813-47d2-84d0-a37efbb010ea")
@@ -16018,6 +16152,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/67af78af-d527-4147-a7e1-32ddcf0f406b")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "4" "1" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -16174,7 +16314,7 @@
 				)
 			)
 		)
-		(property "Value" "SF32LB52xUx"
+		(property "Value" "SF32LB525_UC6"
 			(at 0 4.53 0)
 			(layer "F.Fab")
 			(uuid "d5f50eb9-6792-4893-a388-535475c28a06")
@@ -16223,6 +16363,22 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/ec3f876d-fe23-4dcf-9a54-a59e734c72cc")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "21" "24" "69" "20" "19" "18" "17" "23" "12" "16" "15" "13" "52"
+					"22" "14" "68"
+				)
+			)
+			(unit
+				(name "B")
+				(pins "51" "50" "49" "48" "47" "46" "45" "44" "43" "42" "35" "34" "33"
+					"32" "31" "30" "29" "28" "27" "26" "25" "11" "10" "55" "54" "53" "9"
+					"8" "7" "6" "5" "4" "3" "2" "1" "67" "66" "65" "64" "63" "62" "61" "60"
+					"59" "58" "57" "56" "40" "41" "37" "36" "38" "39"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17331,6 +17487,8 @@
 			(layers "*.Cu" "F.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_69")
+			(pintype "power_in")
 			(zone_connect 2)
 			(thermal_bridge_angle 90)
 			(uuid "db1dc432-9440-49af-8f88-5aa73abfe910")
@@ -17342,6 +17500,8 @@
 			(layers "*.Cu" "F.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_69")
+			(pintype "power_in")
 			(zone_connect 2)
 			(thermal_bridge_angle 90)
 			(uuid "8a7135b8-7049-4a34-823c-c25c93b9b90b")
@@ -17353,6 +17513,8 @@
 			(layers "*.Cu" "F.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_69")
+			(pintype "power_in")
 			(zone_connect 2)
 			(thermal_bridge_angle 90)
 			(uuid "0828d877-22f2-4f14-bc93-ff82141f9edb")
@@ -17376,6 +17538,8 @@
 			(layers "*.Cu" "F.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_69")
+			(pintype "power_in")
 			(zone_connect 2)
 			(thermal_bridge_angle 90)
 			(uuid "21e82644-e42e-449d-9084-422714c20608")
@@ -17387,6 +17551,8 @@
 			(layers "*.Cu" "F.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_69")
+			(pintype "power_in")
 			(zone_connect 2)
 			(thermal_bridge_angle 90)
 			(uuid "abd08f68-89a5-4b09-89b7-49888bbdb914")
@@ -17398,6 +17564,8 @@
 			(layers "*.Cu" "F.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_69")
+			(pintype "power_in")
 			(zone_connect 2)
 			(thermal_bridge_angle 90)
 			(uuid "7baa90f1-0a3c-401f-b9ab-05a66e75e90f")
@@ -17470,6 +17638,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/5a03d430-70d5-40ca-8e5f-3db38a6f9843")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18058,6 +18232,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/8b189798-4532-4e9f-8e21-29dc03e4ad19/492c262d-46a1-446b-94a9-c9c1a31228e0")
 		(sheetname "/MCU/Button Filter2/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18247,6 +18427,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/8b189798-4532-4e9f-8e21-29dc03e4ad19/dcd0a710-aa89-45d4-83f7-9dcc5511b8eb")
 		(sheetname "/MCU/Button Filter2/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18392,6 +18578,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/3b5f1a29-7a9b-49b8-9b02-91724c5b1008")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18654,7 +18846,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1.2pF"
+		(property "Value" "1.2pF_0201"
 			(at -0.5779 1.21598 90)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -18899,7 +19091,7 @@
 				)
 			)
 		)
-		(property "Value" "100k_0402"
+		(property "Value" "56k_0402"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "a50a3b54-c64b-4fed-9633-eee32e718bd6")
@@ -19154,7 +19346,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
+		(property "Value" "1uF_0201"
 			(at -0.5779 1.21598 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -19563,6 +19755,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/124405a2-9a64-44d0-80d8-a1a90fecf6bf")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19756,6 +19954,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/9ac964da-5883-4bc6-b042-00d99bac688b")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "B2" "B1" "A2" "A1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -20102,7 +20306,7 @@
 				)
 			)
 		)
-		(property "Value" "1.2pF"
+		(property "Value" "1.2pF_0402"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(uuid "20eab00f-931b-48df-99e9-3c5e63093af5")
@@ -22096,6 +22300,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/784e085e-27d4-4881-a978-93f186d1d9e3/492c262d-46a1-446b-94a9-c9c1a31228e0")
 		(sheetname "/MCU/Button Filter1/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22285,6 +22495,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/863be3ef-30ae-489c-aa58-e1765eef8a06/dcd0a710-aa89-45d4-83f7-9dcc5511b8eb")
 		(sheetname "/MCU/Button Filter4/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22430,6 +22646,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/784e085e-27d4-4881-a978-93f186d1d9e3/e4cf0b61-3b2f-4e00-a267-4a24a25c493c")
 		(sheetname "/MCU/Button Filter1/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22623,6 +22845,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/e02c2984-fa8e-4906-9071-cfce38ba8fc0/e4cf0b61-3b2f-4e00-a267-4a24a25c493c")
 		(sheetname "/MCU/Button Filter5/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23219,6 +23447,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/be552c3b-3cfa-418e-b67d-f238320e1a14")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24243,6 +24477,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/31e274f0-bbfc-42a1-babf-1a63b7840019")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24991,6 +25231,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/f8a398c2-929e-4d75-b63d-6fa4102ad657")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25146,7 +25392,7 @@
 				(justify right top)
 			)
 		)
-		(property "Value" "2.2uF_0402_6.3V"
+		(property "Value" "2.2uF_0805_X7R"
 			(at 0.64 -1 90)
 			(layer "F.Fab")
 			(uuid "cb16ecee-952f-4804-b473-03935691c1e8")
@@ -26391,6 +26637,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/863be3ef-30ae-489c-aa58-e1765eef8a06/d378981b-bcea-4ae4-9d00-57c51df002e7")
 		(sheetname "/MCU/Button Filter4/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -26498,7 +26750,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Accelerometer, Gyroscope, Temperature, 6 Axis Sensor I2C, SPI Output"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -26509,9 +26761,184 @@
 				)
 			)
 		)
+		(property "MF" "STMicroelectronics"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32204e9b-5921-48dd-9a5d-6786bd288c2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MAXIMUM_PACKAGE_HEIGHT" "0.86mm"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "68cd7117-2f39-44bd-a993-bcf9f1723642")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "CREATOR" "ASHISH"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb836f18-eebf-4f22-a401-3f40cc6ca624")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Price" "None"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b797954-0b6d-40cc-9030-78ceaab96170")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Package" "None"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a422519-25e8-4d17-a243-92a609789124")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Check_prices" "https://www.snapeda.com/parts/LSM6DSV16XTR/STMicroelectronics/view-part/?ref=eda"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ebdc239-1c11-4eff-87dc-cf63652bdf68")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "STANDARD" "Manufacturer Recommendations"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "664d6c72-e75d-4122-822f-20aa661bfaf6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "PARTREV" "4"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70f8d347-79c5-44e6-8b89-f60a62271dc7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "VERIFIER" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "30f1edb6-a108-456c-ba3d-7a3b2edd469f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SnapEDA_Link" "https://www.snapeda.com/parts/LSM6DSV16XTR/STMicroelectronics/view-part/?ref=snap"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c80755c-71e2-469c-ab58-138323d4105a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MP" "LSM6DSV16XTR"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e9845089-c67d-4ecb-a3aa-1c862c2b68e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Availability" "In Stock"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8dded62e-e297-4a19-83f1-93d23c2e57dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MANUFACTURER" "STMicroelectronics"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96d4dcc1-2924-42cf-b0ac-c363397bdd86")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/baa00837-9e82-40d6-8cd8-3ba937210992/07db560f-3345-47a4-a4e0-3e87df6bcc47")
 		(sheetname "/IMU/")
 		(sheetfile "imu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "14" "13" "12" "11" "10" "8" "5" "4" "9" "1" "2" "3" "6" "7")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27535,6 +27962,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/863be3ef-30ae-489c-aa58-e1765eef8a06/e4cf0b61-3b2f-4e00-a267-4a24a25c493c")
 		(sheetname "/MCU/Button Filter4/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27728,6 +28161,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/3d5e8acc-b823-4d07-a915-2f76507b33c1")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27930,6 +28369,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/784e085e-27d4-4881-a978-93f186d1d9e3/d378981b-bcea-4ae4-9d00-57c51df002e7")
 		(sheetname "/MCU/Button Filter1/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -28071,6 +28516,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/784e085e-27d4-4881-a978-93f186d1d9e3/dcd0a710-aa89-45d4-83f7-9dcc5511b8eb")
 		(sheetname "/MCU/Button Filter1/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28317,6 +28768,12 @@
 		(path "/88aee019-a060-45af-8aef-0fb06e52c718/dc97fdba-3b77-4a28-abb9-7a78aeabb248")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28758,6 +29215,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/bcd0174a-df1b-45b0-86a8-6bc23fc16ac0")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -29026,6 +29489,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/784343b9-e3ef-4800-b423-75105444239c")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29228,6 +29697,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/d593b066-4783-4f86-94da-15f5efcb125f/d378981b-bcea-4ae4-9d00-57c51df002e7")
 		(sheetname "/MCU/Button Filter3/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -29824,7 +30299,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF_0201"
 			(at -0.5779 1.21598 135)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -30018,7 +30493,7 @@
 		(uuid "84d395c6-f7ba-4d62-85fc-d0858f72f926")
 		(at 107.315 110.06 45)
 		(property "Reference" "C44"
-			(at 0.424264 -0.537401 -25)
+			(at 0.424264 -0.537401 335)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "7bf7a805-dcf8-4d19-96c8-defd2e3a52df")
@@ -30472,6 +30947,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/863be3ef-30ae-489c-aa58-e1765eef8a06/492c262d-46a1-446b-94a9-c9c1a31228e0")
 		(sheetname "/MCU/Button Filter4/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31868,6 +32349,12 @@
 		(path "/ceaf3bc6-770a-43e0-8824-4c6b175fbe16/aad95213-4944-4dd5-a78b-6e4e634caa6d")
 		(sheetname "/Speaker/")
 		(sheetfile "speaker.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -32016,6 +32503,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/83aed43f-bdb7-4962-a795-fcfdce07c2f3")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32255,7 +32748,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF_0201"
 			(at -0.5779 1.21598 225)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -32500,6 +32993,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/3d26e8a5-a82d-406e-b03e-86b1fff021c4")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32784,6 +33283,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/1b84123a-74a5-4048-b06d-f9bde1b2da78")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "B2" "B1" "A2" "A1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -33719,7 +34224,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
+		(property "Value" "1uF_0201"
 			(at -0.5779 1.21598 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -33963,6 +34468,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/5abcde03-be5e-4070-a40f-f5bb24290c08")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34165,6 +34676,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/8b189798-4532-4e9f-8e21-29dc03e4ad19/d378981b-bcea-4ae4-9d00-57c51df002e7")
 		(sheetname "/MCU/Button Filter2/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -34871,6 +35388,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/fd1485ef-3f8e-439b-af03-c83a34e90529")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35477,6 +36000,12 @@
 		(path "/a8e0b527-6f59-4ff5-a699-1e21fc4a399e/aea51a7d-f8fd-4095-88d2-e2fd7b8825d0")
 		(sheetname "/Pressure Sensor/")
 		(sheetfile "barometer.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "10" "1" "3" "8" "9" "2" "4" "7" "6" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -36274,7 +36803,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1.2pF"
+		(property "Value" "1.2pF_0201"
 			(at -0.5779 1.21598 225)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -37409,6 +37938,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/55622ecd-7d01-4d1b-9a20-6140f5be2849")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "B2" "B1" "A2" "A1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -38573,6 +39108,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/e02c2984-fa8e-4906-9071-cfce38ba8fc0/492c262d-46a1-446b-94a9-c9c1a31228e0")
 		(sheetname "/MCU/Button Filter5/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -39498,6 +40039,12 @@
 		(path "/f63396eb-f983-445a-9b74-1d89c69668a3/95801b93-36ec-456b-80be-2f68e3f38046")
 		(sheetname "/GNSS/")
 		(sheetfile "gnss.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "B2" "B1" "A2" "A1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -39880,6 +40427,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/3160d418-80e3-42ae-aa7f-4e359ee8d7c7")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40069,6 +40622,12 @@
 		(path "/0665b522-0940-417d-8b45-fb9307db4cff/be5fb03e-1752-41dc-a3cd-812348a8786d")
 		(sheetname "/Vibration LRA/")
 		(sheetfile "lra.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.535 2.7)
@@ -40268,7 +40827,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "470nF"
+		(property "Value" "470nF_0201"
 			(at -0.5779 1.21598 180)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -40551,6 +41110,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/0b7b4717-3ea8-4f0e-9f95-e5e8fce7da01")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40968,7 +41533,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
+		(property "Value" "1uF_0201"
 			(at -0.5779 1.21598 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -41211,6 +41776,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/248b0bb9-892c-4fa8-a66c-b37f627bb9ba")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -41413,6 +41984,12 @@
 		(path "/88aee019-a060-45af-8aef-0fb06e52c718/4778f354-0528-4f28-b26b-68b76c9e1c4b")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -41796,7 +42373,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1nF_0201_4V"
+		(property "Value" "100nF_0201_X7R"
 			(at -0.5779 1.21598 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -41823,7 +42400,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Description" "100nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41919,7 +42496,7 @@
 				)
 			)
 		)
-		(property "Specifications" "1nF, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Specifications" "100nF, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42524,6 +43101,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/5d8e3fea-5ddd-4ca1-a33a-28fb08a4d1d2")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -42894,6 +43477,14 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/04652b8c-90a8-4df7-b469-f160ce5ef73c")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "4" "5" "6" "7" "2" "8" "16" "14" "13" "12" "11" "10" "15"
+					"9" "17"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -43544,6 +44135,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/d593b066-4783-4f86-94da-15f5efcb125f/e4cf0b61-3b2f-4e00-a267-4a24a25c493c")
 		(sheetname "/MCU/Button Filter3/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -43996,7 +44593,7 @@
 				)
 			)
 		)
-		(property "Value" "0.22uF"
+		(property "Value" "470nF_0402_X7R"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(uuid "728afb02-aa4d-4736-af07-33739c687583")
@@ -44546,6 +45143,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/89f0c2b9-7925-40cf-889c-ac4778b6092b")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44699,7 +45302,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
+		(property "Value" "4.7uF_0402"
 			(at 0.4445 -1.27 0)
 			(layer "F.Fab")
 			(uuid "6cc6aebc-a465-4289-8545-96ad3c0e7d1a")
@@ -45554,7 +46157,7 @@
 				)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1uF_0402"
 			(at 0 1.16 90)
 			(layer "F.Fab")
 			(uuid "c32bd62c-3989-479e-ade2-3a9500b792c6")
@@ -45730,7 +46333,7 @@
 		(property "Reference" "D3"
 			(at 1.555 -0.155 0)
 			(layer "F.SilkS")
-			(uuid "d8e4e2e6-09d7-4766-8bbc-db01521808f4")
+			(uuid "08998e9f-b6b9-4044-97c6-9162c371effa")
 			(effects
 				(font
 					(size 1 1)
@@ -45741,7 +46344,7 @@
 		(property "Value" "PUSB3BB4"
 			(at 0 2 90)
 			(layer "F.Fab")
-			(uuid "fb1d59b0-3596-4c89-80e4-5eb1b21cfa73")
+			(uuid "25af2aae-02c6-438d-96a4-d757c4474575")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45752,7 +46355,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "fef481b3-8791-48a8-b702-731bdc9205d4")
+			(uuid "69d7950d-ccb6-462e-a188-713ec1958875")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45763,7 +46366,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b609b639-9c76-488c-a894-c787d0a902b3")
+			(uuid "a080ed18-4976-4d19-96a9-a94ec2d20876")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -45773,6 +46376,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/3944c430-bb76-4ea0-bc0a-36bae794f3f7")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "4" "5" "3" "6" "7" "9" "10" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -45915,15 +46524,18 @@
 			(at 0.3875 -0.5 90)
 			(size 0.475 0.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(pinfunction "GND_8")
+			(pintype "power_in")
 			(uuid "41af1655-50ec-472e-bd59-b9b35145d6b1")
 		)
 		(pad "9" smd rect
 			(at 0.3875 0 90)
 			(size 0.475 0.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
-			(pinfunction "GND_9")
-			(pintype "power_in")
+			(net "unconnected-(D3-NC-Pad9)")
+			(pinfunction "NC_9")
+			(pintype "no_connect")
 			(uuid "a78543c6-fd1c-4c54-8084-8a651d6328b5")
 		)
 		(pad "10" smd rect
@@ -46419,6 +47031,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/91f78b32-b6d1-43cc-af49-7657a26d677d")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -46553,6 +47171,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/aff6944e-407f-422b-9fc0-e0c71f9820e8")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -46640,7 +47264,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1nF_0201_4V"
+		(property "Value" "100nF_0201_X7R"
 			(at -0.5779 1.21598 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -46667,7 +47291,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Description" "100nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -46763,7 +47387,7 @@
 				)
 			)
 		)
-		(property "Specifications" "1nF, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Specifications" "100nF, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -47145,7 +47769,7 @@
 				)
 			)
 		)
-		(property "Value" "200pF"
+		(property "Value" "200pF_0402"
 			(at 0 1.16 135)
 			(layer "F.Fab")
 			(uuid "9ca55fa3-f0e9-40fd-a370-126bc9b025fa")
@@ -47400,6 +48024,12 @@
 		(path "/91c5a049-21db-40de-91cc-be7c60fb61f3/3e461bde-07b8-433f-910c-c1f18cdb3e59")
 		(sheetname "/Heart Rate PPG/")
 		(sheetfile "ppg.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -47678,6 +48308,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/090eaa8c-72e3-4b91-9ce1-03648b15cff9")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -48561,6 +49197,12 @@
 		(path "/56a9a668-5785-4525-bdda-a5cc8fddb55d/c1e5d0d6-8a11-449c-930b-a1f79e02af80")
 		(sheetname "/Flash Storage/")
 		(sheetfile "flash.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -48854,6 +49496,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/57295915-2e6f-4b45-a0e0-2befba335d69")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -49222,6 +49870,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/ecd44976-6393-4a67-8462-179b7ae5fdb7")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -49415,6 +50069,12 @@
 		(path "/ceaf3bc6-770a-43e0-8824-4c6b175fbe16/d3ec3b71-1d7b-4514-a5c2-fb2fbfc6b2a2")
 		(sheetname "/Speaker/")
 		(sheetfile "speaker.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -49608,6 +50268,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/cdd6806e-808b-4eab-b80a-c2de62118486")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -49985,6 +50651,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/d593b066-4783-4f86-94da-15f5efcb125f/492c262d-46a1-446b-94a9-c9c1a31228e0")
 		(sheetname "/MCU/Button Filter3/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -50142,7 +50814,7 @@
 				)
 			)
 		)
-		(property "Value" "1.2pF"
+		(property "Value" "1.2pF_0402"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(uuid "3c41b712-c9d4-4b28-ad1c-195517aa6a11")
@@ -50397,6 +51069,12 @@
 		(path "/1542ac5e-3152-4bd7-8aa8-f00a88303213/c3ddf626-5815-4498-aad5-284863a00f5a")
 		(sheetname "/Connector/")
 		(sheetfile "connector.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -50590,6 +51268,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/b7add97d-1898-4d04-93bb-2d54f3b5c6f8")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -50909,6 +51593,12 @@
 		(path "/91c5a049-21db-40de-91cc-be7c60fb61f3/1846d55b-6366-4efa-90e0-8f288f7e48f9")
 		(sheetname "/Heart Rate PPG/")
 		(sheetfile "ppg.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "9" "10" "11" "13" "4" "12")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -51704,6 +52394,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/139be0fd-bb43-41a8-b381-c8e5e6e3a1cd")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -52746,7 +53442,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "2.2uF_0201_10V"
+		(property "Value" "2.2uF_0201"
 			(at -0.5779 1.21598 270)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -52990,6 +53686,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/0a1aa29e-26d0-4a0e-9278-fd76db034821")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -53443,6 +54145,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/e8121b74-40be-4d87-a1bd-feba0f68e29c")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -53993,6 +54701,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/e02c2984-fa8e-4906-9071-cfce38ba8fc0/dcd0a710-aa89-45d4-83f7-9dcc5511b8eb")
 		(sheetname "/MCU/Button Filter5/")
 		(sheetfile "button_filter.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -54100,7 +54814,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1nF_0201"
+		(property "Value" "10nF_0201"
 			(at -0.5779 1.21598 270)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -54429,6 +55143,12 @@
 		(path "/88aee019-a060-45af-8aef-0fb06e52c718/318593a2-495f-4570-be83-b576b6f59ba5")
 		(sheetname "/Power/")
 		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "4" "5" "1" "6" "8" "7" "2" "3" "9")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -55610,7 +56330,7 @@
 		(at 139.895 140.795 90)
 		(descr "SMD rectangular pad as test Point, square 1.5mm side length")
 		(tags "test point SMD pad rectangle square")
-		(property "Reference" "SB"
+		(property "Reference" "SB1"
 			(at 0 -2.3 180)
 			(layer "F.SilkS")
 			(uuid "607d7d96-c7ea-4386-a77f-8e446d2459bf")
@@ -56044,7 +56764,7 @@
 				)
 			)
 		)
-		(property "Value" "68k_0402"
+		(property "Value" "56k_0402"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "f7706781-dc52-4beb-8ff6-d9978ea2db53")
@@ -56299,7 +57019,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "10nF_0201"
+		(property "Value" "4.7nF_0201"
 			(at -0.5779 1.21598 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -56632,6 +57352,12 @@
 		(path "/1640c5b1-7e91-4f3e-9fda-2428f05817d0/c45f6741-b02a-4c1b-81ed-2fbb4ee34bb6")
 		(sheetname "/Display Module/")
 		(sheetfile "display.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -57501,7 +58227,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
+		(property "Value" "4.7uF_0402"
 			(at 0.4445 1.270001 45)
 			(layer "B.Fab")
 			(uuid "c0bdcd74-1403-41a3-bb8d-9f692e19a8e8")
@@ -58782,7 +59508,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4.7uF_0402_6.3V"
+		(property "Value" "4.7uF_0402"
 			(at 0.4445 1.27 0)
 			(layer "B.Fab")
 			(uuid "146efea2-af99-4b98-b9db-1456eb8f2339")
@@ -59356,7 +60082,7 @@
 				(justify left bottom mirror)
 			)
 		)
-		(property "Value" "1uF_0201_4V"
+		(property "Value" "1uF_0201"
 			(at -0.5779 -1.21598 90)
 			(unlocked yes)
 			(layer "B.SilkS")
@@ -59716,6 +60442,12 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/82153e0a-771c-4ec7-8bfd-f39499e93be9")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1")
+			)
+		)
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -59914,6 +60646,14 @@
 		(path "/a32b5678-2b77-4736-8198-60084a791f52/b71bc083-4fdc-4cd8-9bb9-2a775c358766")
 		(sheetname "/MCU/")
 		(sheetfile "mcu.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "15" "1" "2" "3" "4" "5" "6" "7" "9" "16" "10" "14" "12" "11" "13"
+					"8" "17"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -75750,6 +76490,22 @@
 		(uuid "7db0f7c0-d9f4-4e9a-97b0-402ac9577dd0")
 	)
 	(segment
+		(start 143.845 118.34)
+		(end 143.45 118.735)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "VSYS")
+		(uuid "7e14c3d6-cf2b-4967-8a2c-7b29dc732825")
+	)
+	(segment
+		(start 143.845 113.53)
+		(end 143.845 118.34)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "VSYS")
+		(uuid "7e9b965d-2df2-47c3-8bd2-2cd008768d9b")
+	)
+	(segment
 		(start 140.787548 110.422548)
 		(end 140.922452 110.422548)
 		(width 0.2)
@@ -75764,14 +76520,6 @@
 		(layer "B.Cu")
 		(net "VSYS")
 		(uuid "82e7cd77-2c45-4287-9a3c-8530ce8f5bcf")
-	)
-	(segment
-		(start 141.02 110.705)
-		(end 143.84 113.525)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "VSYS")
-		(uuid "850cee27-f79f-42f9-a646-dda363abfac6")
 	)
 	(segment
 		(start 137.985 105.635)
@@ -75806,14 +76554,6 @@
 		(uuid "a4d16a2f-a6bc-4ba9-874c-9484dae67c96")
 	)
 	(segment
-		(start 143.84 113.525)
-		(end 143.84 118.345)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "VSYS")
-		(uuid "a5d91fe0-8f33-4992-9ed0-3fbb15fc4179")
-	)
-	(segment
 		(start 143.45 118.735)
 		(end 143.45 118.875)
 		(width 0.2)
@@ -75846,14 +76586,6 @@
 		(uuid "bf521846-bd5d-475e-8d0b-d4772d3632b7")
 	)
 	(segment
-		(start 143.84 118.345)
-		(end 143.45 118.735)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "VSYS")
-		(uuid "c52a9385-a190-42a3-819c-e2ef11e2ad71")
-	)
-	(segment
 		(start 126.29 105.385)
 		(end 127.195 104.48)
 		(width 0.2)
@@ -75868,6 +76600,14 @@
 		(layer "B.Cu")
 		(net "VSYS")
 		(uuid "d0c1e1d4-e0b3-4192-bc51-9710e3c19ef1")
+	)
+	(segment
+		(start 141.02 110.705)
+		(end 143.845 113.53)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "VSYS")
+		(uuid "d2bb49f8-e6be-46ba-9ccf-f8d308925669")
 	)
 	(segment
 		(start 125.08 109.64)
@@ -86507,39 +87247,39 @@
 			(pts
 				(xy 150.03237 117.554052) (xy 150.542709 118.064391) (xy 150.605565 118.127247) (xy 150.637731 118.145818)
 				(xy 150.67615 118.168) (xy 150.682547 118.171693) (xy 150.704012 118.177444) (xy 150.768407 118.1947)
-				(xy 150.76841 118.1947) (xy 150.857302 118.1947) (xy 150.8905 118.1947) (xy 150.925148 118.209052)
-				(xy 150.9395 118.2437) (xy 150.9395 118.253261) (xy 150.949427 118.321394) (xy 150.949428 118.321396)
-				(xy 150.953928 118.330601) (xy 151.000802 118.426483) (xy 151.083517 118.509198) (xy 151.188607 118.560573)
-				(xy 151.236884 118.567606) (xy 151.256738 118.5705) (xy 151.25674 118.5705) (xy 151.583262 118.5705)
-				(xy 151.597076 118.568486) (xy 151.651393 118.560573) (xy 151.718479 118.527775) (xy 151.75591 118.525452)
-				(xy 151.761519 118.527775) (xy 151.828607 118.560573) (xy 151.881364 118.568259) (xy 151.896738 118.5705)
-				(xy 151.89674 118.5705) (xy 152.223262 118.5705) (xy 152.24059 118.567974) (xy 152.291393 118.560573)
-				(xy 152.396483 118.509198) (xy 152.479198 118.426483) (xy 152.530573 118.321393) (xy 152.5405 118.25326)
-				(xy 152.5405 118.2487) (xy 152.554852 118.214052) (xy 152.5895 118.1997) (xy 153.039265 118.1997)
-				(xy 153.073913 118.214052) (xy 153.087323 118.239139) (xy 153.08823 118.2437) (xy 153.089034 118.247741)
-				(xy 153.144398 118.330601) (xy 153.196613 118.365489) (xy 153.22726 118.385966) (xy 153.300326 118.4005)
-				(xy 153.699674 118.4005) (xy 153.77274 118.385966) (xy 153.855601 118.330601) (xy 153.910966 118.24774)
-				(xy 153.912676 118.239139) (xy 153.933512 118.207958) (xy 153.960735 118.1997) (xy 156.717722 118.1997)
-				(xy 156.75237 118.214052) (xy 165.257431 126.719113) (xy 165.320287 126.781969) (xy 165.397269 126.826415)
-				(xy 165.418734 126.832166) (xy 165.483129 126.849422) (xy 165.483132 126.849422) (xy 166.012245 126.849422)
-				(xy 166.046893 126.863774) (xy 166.250426 127.067306) (xy 166.264778 127.101954) (xy 166.264778 127.229398)
-				(xy 166.279311 127.30246) (xy 166.334676 127.385322) (xy 166.415277 127.439176) (xy 166.417538 127.440687)
-				(xy 166.490604 127.455221) (xy 166.889952 127.455221) (xy 166.955718 127.442139) (xy 166.974838 127.442139)
-				(xy 167.040604 127.455221) (xy 167.439952 127.455221) (xy 167.513018 127.440687) (xy 167.595879 127.385322)
-				(xy 167.651244 127.302461) (xy 167.65415 127.287853) (xy 167.658708 127.26494) (xy 167.679543 127.233758)
-				(xy 167.706766 127.2255) (xy 168.395384 127.2255) (xy 168.430032 127.239852) (xy 168.443442 127.26494)
-				(xy 168.449811 127.29696) (xy 168.505176 127.379822) (xy 168.588036 127.435186) (xy 168.588038 127.435187)
-				(xy 168.610065 127.439568) (xy 168.641246 127.460402) (xy 168.648564 127.497184) (xy 168.648078 127.499365)
-				(xy 168.575857 127.792049) (xy 168.562932 127.814958) (xy 168.333557 128.044333) (xy 168.333554 128.044337)
-				(xy 168.333551 128.04434) (xy 168.333551 128.044341) (xy 168.294058 128.097305) (xy 168.292392 128.099539)
-				(xy 168.289862 128.10691) (xy 168.265038 128.135021) (xy 168.243517 128.14) (xy 165.944859 128.14)
-				(xy 165.92591 128.136188) (xy 165.859046 128.108149) (xy 165.843045 128.097305) (xy 160.690956 122.854261)
-				(xy 160.678576 122.832599) (xy 160.659681 122.762081) (xy 160.65968 122.762078) (xy 160.639669 122.727419)
-				(xy 160.61946 122.692417) (xy 156.987584 119.060542) (xy 156.987581 119.060539) (xy 156.987577 119.060537)
-				(xy 156.987575 119.060535) (xy 156.91792 119.020319) (xy 156.917917 119.020318) (xy 156.840223 118.9995)
-				(xy 156.84022 118.9995) (xy 150.926838 118.9995) (xy 150.89219 118.985148) (xy 149.688988 117.781946)
-				(xy 149.674636 117.747298) (xy 149.678811 117.727508) (xy 149.697585 117.684991) (xy 149.7005 117.659865)
-				(xy 149.700499 117.5887) (xy 149.71485 117.554052) (xy 149.749498 117.5397) (xy 149.997722 117.5397)
+				(xy 150.76841 118.1947) (xy 150.8905 118.1947) (xy 150.925148 118.209052) (xy 150.9395 118.2437)
+				(xy 150.9395 118.253261) (xy 150.949427 118.321394) (xy 150.949428 118.321396) (xy 150.953928 118.330601)
+				(xy 151.000802 118.426483) (xy 151.083517 118.509198) (xy 151.188607 118.560573) (xy 151.236884 118.567606)
+				(xy 151.256738 118.5705) (xy 151.25674 118.5705) (xy 151.583262 118.5705) (xy 151.597076 118.568486)
+				(xy 151.651393 118.560573) (xy 151.718479 118.527775) (xy 151.75591 118.525452) (xy 151.761519 118.527775)
+				(xy 151.828607 118.560573) (xy 151.881364 118.568259) (xy 151.896738 118.5705) (xy 151.89674 118.5705)
+				(xy 152.223262 118.5705) (xy 152.24059 118.567974) (xy 152.291393 118.560573) (xy 152.396483 118.509198)
+				(xy 152.479198 118.426483) (xy 152.530573 118.321393) (xy 152.5405 118.25326) (xy 152.5405 118.2487)
+				(xy 152.554852 118.214052) (xy 152.5895 118.1997) (xy 153.039265 118.1997) (xy 153.073913 118.214052)
+				(xy 153.087323 118.239139) (xy 153.08823 118.2437) (xy 153.089034 118.247741) (xy 153.144398 118.330601)
+				(xy 153.196613 118.365489) (xy 153.22726 118.385966) (xy 153.300326 118.4005) (xy 153.699674 118.4005)
+				(xy 153.77274 118.385966) (xy 153.855601 118.330601) (xy 153.910966 118.24774) (xy 153.912676 118.239139)
+				(xy 153.933512 118.207958) (xy 153.960735 118.1997) (xy 156.717722 118.1997) (xy 156.75237 118.214052)
+				(xy 165.257431 126.719113) (xy 165.320287 126.781969) (xy 165.397269 126.826415) (xy 165.418734 126.832166)
+				(xy 165.483129 126.849422) (xy 165.483132 126.849422) (xy 166.012245 126.849422) (xy 166.046893 126.863774)
+				(xy 166.250426 127.067306) (xy 166.264778 127.101954) (xy 166.264778 127.229398) (xy 166.279311 127.30246)
+				(xy 166.334676 127.385322) (xy 166.415277 127.439176) (xy 166.417538 127.440687) (xy 166.490604 127.455221)
+				(xy 166.889952 127.455221) (xy 166.955718 127.442139) (xy 166.974838 127.442139) (xy 167.040604 127.455221)
+				(xy 167.439952 127.455221) (xy 167.513018 127.440687) (xy 167.595879 127.385322) (xy 167.651244 127.302461)
+				(xy 167.65415 127.287853) (xy 167.658708 127.26494) (xy 167.679543 127.233758) (xy 167.706766 127.2255)
+				(xy 168.395384 127.2255) (xy 168.430032 127.239852) (xy 168.443442 127.26494) (xy 168.449811 127.29696)
+				(xy 168.505176 127.379822) (xy 168.588036 127.435186) (xy 168.588038 127.435187) (xy 168.610065 127.439568)
+				(xy 168.641246 127.460402) (xy 168.648564 127.497184) (xy 168.648078 127.499365) (xy 168.575857 127.792049)
+				(xy 168.562932 127.814958) (xy 168.333557 128.044333) (xy 168.333554 128.044337) (xy 168.333551 128.04434)
+				(xy 168.333551 128.044341) (xy 168.294058 128.097305) (xy 168.292392 128.099539) (xy 168.289862 128.10691)
+				(xy 168.265038 128.135021) (xy 168.243517 128.14) (xy 165.944859 128.14) (xy 165.92591 128.136188)
+				(xy 165.859046 128.108149) (xy 165.843045 128.097305) (xy 160.690956 122.854261) (xy 160.678576 122.832599)
+				(xy 160.659681 122.762081) (xy 160.65968 122.762078) (xy 160.639669 122.727419) (xy 160.61946 122.692417)
+				(xy 156.987584 119.060542) (xy 156.987581 119.060539) (xy 156.987577 119.060537) (xy 156.987575 119.060535)
+				(xy 156.91792 119.020319) (xy 156.917917 119.020318) (xy 156.840223 118.9995) (xy 156.84022 118.9995)
+				(xy 150.926838 118.9995) (xy 150.89219 118.985148) (xy 149.688988 117.781946) (xy 149.674636 117.747298)
+				(xy 149.678811 117.727508) (xy 149.697585 117.684991) (xy 149.7005 117.659865) (xy 149.700499 117.5887)
+				(xy 149.71485 117.554052) (xy 149.749498 117.5397) (xy 149.997722 117.5397)
 			)
 		)
 		(filled_polygon
@@ -87741,13 +88481,13 @@
 				(xy 145.569422 108.948592) (xy 145.569423 108.948592) (xy 145.519853 108.955129) (xy 145.519852 108.955129)
 				(xy 145.51985 108.955129) (xy 145.507953 108.956698) (xy 145.482174 108.953127) (xy 145.428071 108.929839)
 				(xy 145.407757 108.91357) (xy 145.388395 108.886832) (xy 145.345696 108.827867) (xy 145.342958 108.823643)
-				(xy 145.299516 108.748398)
+				(xy 145.299515 108.748397)
 			)
 		)
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 142.585 106.735) (xy 145.10164 108.601631) (xy 145.019046 108.5795) (xy 145.019043 108.5795)
+				(xy 142.585 106.735) (xy 145.101642 108.601631) (xy 145.019046 108.5795) (xy 145.019043 108.5795)
 				(xy 144.910957 108.5795) (xy 144.910956 108.5795) (xy 144.905736 108.580898) (xy 144.896661 108.58333)
 				(xy 144.883981 108.585) (xy 144.249373 108.585) (xy 144.214725 108.570648) (xy 143.561387 107.91731)
 				(xy 143.561385 107.917308) (xy 143.561382 107.917306) (xy 143.561381 107.917306) (xy 143.558313 107.916035)
@@ -89007,9 +89747,9 @@
 				(xy 148.134123 114.1455) (xy 148.134124 114.1455) (xy 148.134125 114.1455) (xy 148.464429 114.1455)
 				(xy 148.499077 114.159852) (xy 148.51232 114.184135) (xy 148.944115 116.179142) (xy 148.937418 116.216042)
 				(xy 148.930872 116.224155) (xy 147.666276 117.488751) (xy 147.631723 117.503103) (xy 144.197904 117.509771)
-				(xy 144.16629 117.498287) (xy 144.10798 117.449297) (xy 144.090684 117.416021) (xy 144.0905 117.411781)
-				(xy 144.0905 113.475174) (xy 144.090499 113.47517) (xy 144.052364 113.383103) (xy 144.052362 113.383101)
-				(xy 144.052362 113.3831) (xy 143.981897 113.312636) (xy 143.23321 112.563949) (xy 143.219576 112.537656)
+				(xy 144.16629 117.498287) (xy 144.11298 117.453498) (xy 144.095684 117.420222) (xy 144.0955 117.415982)
+				(xy 144.0955 113.480174) (xy 144.095499 113.48017) (xy 144.057364 113.388103) (xy 144.057362 113.388101)
+				(xy 144.057362 113.3881) (xy 143.986897 113.317636) (xy 143.23321 112.563949) (xy 143.219576 112.537656)
 				(xy 143.150941 112.141017) (xy 143.159174 112.10443) (xy 143.16173 112.101115) (xy 143.215298 112.037547)
 				(xy 143.248598 112.020303) (xy 143.252811 112.020125)
 			)
@@ -89051,8 +89791,8 @@
 				(xy 145.884089 108.888704) (xy 145.884086 108.888705) (xy 145.80417 108.934846) (xy 145.80416 108.934853)
 				(xy 145.73891 109.000103) (xy 145.738901 109.000115) (xy 145.736391 109.004462) (xy 145.706635 109.027287)
 				(xy 145.669453 109.022386) (xy 145.664769 109.019311) (xy 145.573319 108.951482) (xy 145.569423 108.948592)
-				(xy 145.569422 108.948592) (xy 145.139686 108.62985) (xy 145.139685 108.629849) (xy 145.139683 108.629848)
-				(xy 142.585 106.735) (xy 142.575 101.3) (xy 149.645 101.17)
+				(xy 145.569422 108.948592) (xy 145.274962 108.730186) (xy 145.139691 108.629853) (xy 145.139688 108.629851)
+				(xy 145.139686 108.629849) (xy 145.139684 108.629848) (xy 142.585 106.735) (xy 142.575 101.3) (xy 149.645 101.17)
 			)
 		)
 	)

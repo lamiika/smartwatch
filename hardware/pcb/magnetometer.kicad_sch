@@ -1249,6 +1249,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Murata GRM21BR71C225KA12K: \nhttps://pimapi.murata.com/public/api/pim/v1/characteristics/search/technical?partNum=GRM21BR71C225KA12%23&productCategoryId=ceramicCapacitorSMD&displayLanguage=en&languageRegion=en-eu"
+		(exclude_from_sim no)
+		(at 165.354 144.526 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1cb237d7-9d92-4d98-947f-19ca88ff0528")
+	)
 	(text "Low-inductance low-ESR type recommended.\nRecommended type is\n https://product.tdk.com/de/search/capacitor/ceramic/mlcc/info?part_no=CGB4B3X7R0J225K055AB"
 		(exclude_from_sim no)
 		(at 164.338 135.636 0)
@@ -2463,7 +2474,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "a4835424-b582-4f30-a490-15dd1cdf0fa9")
 		(property "Reference" "C6"
 			(at 162.56 127.0062 0)
@@ -2476,9 +2486,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF_0402_6.3V"
-			(at 160.02 124.46 0)
-			(hide yes)
+		(property "Value" "2.2uF_0805_X7R"
+			(at 170.434 129.794 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2559,6 +2568,7 @@
 		)
 		(property "Display" "2.2uF X7R"
 			(at 162.56 129.5462 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

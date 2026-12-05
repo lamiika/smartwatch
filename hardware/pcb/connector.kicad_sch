@@ -6375,7 +6375,7 @@
 		(dnp no)
 		(uuid "10ba7bc4-fbac-4045-bb3d-eda0b859ff4b")
 		(property "Reference" "C50"
-			(at 83.058 113.792 90)
+			(at 85.598 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6384,8 +6384,8 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
-			(at 88.138 113.792 90)
+		(property "Value" "10uF_0402"
+			(at 85.344 114.046 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6440,6 +6440,7 @@
 		)
 		(property "Voltage" "6.3V"
 			(at 91.44 115.824 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6450,6 +6451,7 @@
 		)
 		(property "Tolerance" "20%"
 			(at 91.44 118.364 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6745,7 +6747,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100R_0201"
+		(property "Value" "100R_0402"
 			(at 197.866 137.922 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7233,7 +7235,7 @@
 				)
 			)
 		)
-		(property "Value" "MCP2221A-I/ML"
+		(property "Value" "MCP2221AT-I/ML"
 			(at 166.37 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8008,10 +8010,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "78e795f7-bc1c-4aac-be9a-8afaa111de58")
 		(property "Reference" "C11"
-			(at 143.51 146.0562 0)
+			(at 143.764 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8021,8 +8022,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.22uF"
-			(at 143.51 148.5962 0)
+		(property "Value" "470nF_0402_X7R"
+			(at 143.764 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8078,6 +8079,7 @@
 		)
 		(property "Voltage" "10V"
 			(at 143.51 151.1362 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8089,6 +8091,7 @@
 		)
 		(property "Tolerance" "10%"
 			(at 143.51 153.6762 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9846,7 +9849,7 @@
 				)
 			)
 		)
-		(property "Value" "MIC5317-3.3YMT-TZ"
+		(property "Value" "MIC5317-3.3YMT-TR"
 			(at 113.03 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -4718,7 +4718,7 @@
 				)
 			)
 		)
-		(property "Value" "MIC5365-1.8YMT-TZ"
+		(property "Value" "MIC5366-1.8YMT-TZ"
 			(at 166.37 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5356,7 +5356,7 @@
 				)
 			)
 		)
-		(property "Value" "MIC5317-3.3YMT-TZ"
+		(property "Value" "MIC5317-3.3YMT-TR"
 			(at 166.37 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5623,7 +5623,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4645fa8a-37e7-4bc0-a447-6fdcd22588e6")
-		(property "Reference" "TP11"
+		(property "Reference" "BAT+"
 			(at 97.028 99.314 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5685,7 +5685,7 @@
 		(instances
 			(project "test-circuits"
 				(path "/7b1b7b91-6618-446c-b915-39ecd9748633/88aee019-a060-45af-8aef-0fb06e52c718"
-					(reference "TP11")
+					(reference "BAT+")
 					(unit 1)
 				)
 			)
@@ -8059,7 +8059,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "dc97fdba-3b77-4a28-abb9-7a78aeabb248")
 		(property "Reference" "L2"
 			(at 149.86 53.34 0)
@@ -8071,8 +8070,8 @@
 				)
 			)
 		)
-		(property "Value" "MLP2016H4R7MT0S1"
-			(at 149.86 55.88 0)
+		(property "Value" "4.7uH_0806"
+			(at 149.86 55.626 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

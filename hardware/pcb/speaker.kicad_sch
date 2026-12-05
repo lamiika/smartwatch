@@ -2208,6 +2208,27 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Low ESR (at 400 kHz) recommended for 1 uF decoupling capacitor, \nMurata GRT155R70J105KE01J has 35 mOhm ESR and about 1 ohm impedance at 400 kHz switching frequency:\n\nhttps://pimapi.murata.com/public/api/pim/v1/characteristics/search/technical?partNum=GRT155R70J105KE01%23&productCategoryId=ceramicCapacitorSMD&displayLanguage=en&languageRegion=en-eu"
+		(exclude_from_sim no)
+		(at 83.058 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78f7e376-20bf-46bc-a392-3cb14046672d")
+	)
+	(text "54 Hz cutoff frequency with 100 nF input capacitors \n(45-67 Hz range with 20% tolerance)\nUse DSP high pass filter\nSpeaker has noticable THD below 300 Hz"
+		(exclude_from_sim no)
+		(at 101.854 143.764 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "db6d78a3-ca28-4036-8398-cce1d84d092e")
+	)
 	(text_box "PAM8013AKR\n\nSynopsis:\n\n	3W MONO CLASS D AUDIO AMPLIFIER\n\nDatasheet:\n\n	https://www.diodes.com/datasheet/download/PAM8013.pdf\n\nVoltage:\n\n	Supply Voltage from 2.8V to 5.5 V.\n\nSD:\n\n	Shutdown control pin. Should not be left disconnected.\n\nShutdown current: \n	<1 uA\n\nPeak current draw: 300 mA\n"
 		(exclude_from_sim no)
 		(at 104.14 36.9976 0)
@@ -2935,10 +2956,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2a4dc39c-beb2-4a72-877b-eb469d712848")
 		(property "Reference" "C27"
-			(at 102.8763 113.03 90)
+			(at 102.87 114.554 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2947,9 +2967,8 @@
 				)
 			)
 		)
-		(property "Value" "1nF_0201_4V"
-			(at 99.06 119.38 0)
-			(hide yes)
+		(property "Value" "100nF_0201_X7R"
+			(at 103.378 116.586 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2981,7 +3000,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Description" "100nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 102.87 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2992,7 +3011,7 @@
 				)
 			)
 		)
-		(property "Specifications" "1nF, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Specifications" "100nF, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 110.744 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3002,16 +3021,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "Display" "1nF"
-			(at 102.8763 115.57 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(property "Manufacturer" "Murata"
@@ -3292,7 +3301,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10uF_0402"
 			(at 100.33 104.1399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3812,7 +3821,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "200pF"
+		(property "Value" "200pF_0402"
 			(at 203.2 126.9935 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3869,6 +3878,7 @@
 		)
 		(property "Voltage" "50V"
 			(at 203.2 129.5335 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3880,6 +3890,7 @@
 		)
 		(property "Tolerance" "10%"
 			(at 203.2 132.0735 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4004,7 +4015,7 @@
 				)
 			)
 		)
-		(property "Value" "BLM18PG121SN1D"
+		(property "Value" "FB_0603_BLM18PG121SN1D"
 			(at 182.88 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4182,7 +4193,7 @@
 				)
 			)
 		)
-		(property "Value" "BLM18PG121SN1D"
+		(property "Value" "FB_0603_BLM18PG121SN1D"
 			(at 182.88 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4361,7 +4372,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1uF_0402"
 			(at 115.57 104.1399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4525,7 +4536,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "200pF"
+		(property "Value" "200pF_0402"
 			(at 203.2 109.2135 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4582,6 +4593,7 @@
 		)
 		(property "Voltage" "50V"
 			(at 203.2 111.7535 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4593,6 +4605,7 @@
 		)
 		(property "Tolerance" "10%"
 			(at 203.2 114.2935 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4627,7 +4640,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c35eca09-cc70-4527-a87b-b37d1cd15edb")
 		(property "Reference" "C26"
 			(at 102.8763 125.73 90)
@@ -4639,9 +4651,8 @@
 				)
 			)
 		)
-		(property "Value" "1nF_0201_4V"
-			(at 99.06 132.08 0)
-			(hide yes)
+		(property "Value" "100nF_0201_X7R"
+			(at 102.362 128.524 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4673,7 +4684,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Description" "100nF, 0201, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 102.87 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -4684,7 +4695,7 @@
 				)
 			)
 		)
-		(property "Specifications" "1nF, Min. 16V 10%, X7R or X5R or X6S or similar"
+		(property "Specifications" "100nF, Min. 16V 10%, X7R or X5R or X6S or similar"
 			(at 110.744 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -4694,16 +4705,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "Display" "1nF"
-			(at 102.8763 128.27 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(property "Manufacturer" "Murata"
