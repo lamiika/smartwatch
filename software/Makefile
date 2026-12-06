@@ -14,3 +14,4 @@ install: depends SiFli-SDK
 
 SiFli-SDK:
 	git clone --recursive -b release/v2.4 https://github.com/OpenSiFli/$@
+

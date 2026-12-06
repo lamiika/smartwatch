@@ -1,0 +1,34 @@
+# README summary for software documentation
+
+## Devices
+
+* MCU: Sifli SF32LB525 UC6
+
+## Install SDK
+
+The SDK installation commands are described within the `Makefile`. Simply run the command `make` on a Debian based distribution.
+
+More about the installation process from [here](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/install/script/unix.html).
+
+The getting started documentation can be found from [here](https://github.com/OpenSiFli/SiFli-SDK/blob/main/README_EN.md).
+
+## Build commands
+
+Note that you'll have to be within the `project` directory to use these commands.
+
+The flash script will be generated with `project/<board>/uart_download.sh` file.
+The flash script uses the `sftool` for firmware uploads.
+
+### Build firmware
+
+```bash
+scons --board=sf32lb52-lcd_n16r8 -j8
+
+```
+
+### Configure menuconfig
+
+
+```bash
+scons --board=sf32lb52-lcd_n16r8 --menuconfig
+```
