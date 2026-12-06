@@ -1,0 +1,16 @@
+export PATH := $(PATH):$(HOME)/.local/bin
+
+.PHONY: all
+all: depends
+
+.PHONY: depends
+depends: SiFli-SDK
+	sudo apt-get install git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0 pipx
+	pipx install uv
+
+.PHONY: install
+install: depends SiFli-SDK
+	cd SiFli-SDK && ./install.sh
+
+SiFli-SDK:
+	git clone --recursive -b release/v2.4 https://github.com/OpenSiFli/$@
