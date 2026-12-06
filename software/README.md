@@ -1,16 +1,31 @@
 # README summary for software documentation
 
-## Devices
+## Platform
 
 * MCU: Sifli SF32LB525 UC6
 
+## I2C Devices
+
+* PPG MAX30101EFD+T
+* Barometer BMP581
+* Magnetometer BMM350
+* IMU LSM6DSV
+
+## UART Devices
+
+* GNSS MAX-M10M-20B, PA28 RX, PA26 TX 
+
+## Other Devices
+
+* Timepulse, pin PA27
+
 ## Install SDK
 
-The SDK installation commands are described within the `Makefile`. Simply run the command `make` on a Debian based distribution.
+The SDK installation commands are described within the `Makefile`. Simply run the command `make` on a Debian based distribution for installation.
 
-More about the installation process from [here](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/install/script/unix.html).
+More about the installation process can be found from [here](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/install/script/unix.html).
 
-The getting started documentation can be found from [here](https://github.com/OpenSiFli/SiFli-SDK/blob/main/README_EN.md).
+The "getting started" documentation can be found from [here](https://github.com/OpenSiFli/SiFli-SDK/blob/main/README_EN.md).
 
 ## Build commands
 
@@ -28,7 +43,12 @@ scons --board=sf32lb52-lcd_n16r8 -j8
 
 ### Configure menuconfig
 
-
 ```bash
 scons --board=sf32lb52-lcd_n16r8 --menuconfig
+```
+
+### Build local simulation binary
+
+```bash
+scons --board=pc -j8
 ```
