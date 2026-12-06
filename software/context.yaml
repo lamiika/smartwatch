@@ -1,0 +1,162 @@
+board:
+  mcu: SF32LB525_UC6
+  peripherals_summary:
+    bluetooth_antenna: in_use
+    crystal_32_768khz:
+      in1: PA22
+      in2: PA23
+
+  software_toolchain:
+    sdk:
+      name: SiFli-SDK
+      repository: https://github.com/OpenSiFli/SiFli-SDK
+      docs: https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html
+      rtos: RT-Thread
+      supported_middleware:
+        - LVGL (v8 / v9)
+        - BLE 5.2 Stack
+        - FinSH Console & ulog
+      setup_scripts:
+        linux_macos: "install.sh / export.sh"
+        windows: "install.ps1 / export.ps1"
+    compiler_and_build:
+      architecture: ARM Cortex-M33 (STAR-MC1)
+      compiler: arm-none-eabi-gcc (bundled via SDK install script)
+      build_system: SCons / CMake
+    flashing_and_debugging:
+      primary_flasher:
+        name: sftool
+        interface: UART (via MCP2221AT-I/ML on PA18/PA19)
+        target_memory: External QSPI NOR Flash (XT25F128FWOIGT-W)
+        docs: https://wiki.sifli.com/en/tools/SFTool.html
+      optional_vendor_tools:
+        - name: Sifli_EQ
+          purpose: Audio DSP / equalizer tuning (e.g., 300 Hz speaker HPF)
+        - name: Sifli_Trace
+          purpose: System log and trace capture
+        - name: Sifli_RfTool
+          purpose: Bluetooth LE RF testing and calibration
+        - name: GraphicsTool
+          purpose: Image and asset conversion for CO5300 display
+        - name: Segger Ozone / J-Link
+          purpose: SWD hardware debugging (if SWD pads are exposed)
+
+  buses:
+    i2c_sensors:
+      scl: PA29
+      sda: PA30
+      pullup_load_switch: SR_Q1
+      devices:
+        - name: Magnetometer
+          part_number: BMM350
+          interrupt: PA24
+        - name: Barometer
+          part_number: BMP581
+          interrupt: PA25
+        - name: IMU
+          part_number: LSM6DSV
+          interrupt: PA39
+        - name: PPG_Heart_Rate
+          part_number: MAX30101EFD+T
+          interrupt: PA40
+          status: unused_in_firmware
+
+  components:
+    display:
+      module: GLO132-D-M2003
+      driver_ic: CO5300
+      interface: QSPI
+      pins:
+        reset: PA0
+        vci_en: PA1
+        te: PA2
+        cs: PA3
+        clk: PA4
+        io0: PA5
+        io1: PA6
+        io2: PA7
+        io3: PA8
+        load_switch_display_touch: PA9
+
+    touch_controller:
+      ic: CST820
+      pins:
+        sda: PA41
+        scl: PA42
+        int: PA43
+        reset: PA44
+
+    nor_flash:
+      part_number: XT25F128FWOIGT-W
+      pins:
+        cs_n: PA12
+        io1: PA13
+        io2: PA14
+        io0: PA15
+        sck: PA16
+        io3: PA17
+
+    microphone:
+      part_number: IM68D121JV01XTMA1
+      pins:
+        clk: PA10
+        data: PA11
+
+    debug_uart_bridge:
+      part_number: MCP2221AT-I/ML
+      interface: USB-C
+      pins:
+        mcu_tx_to_bridge_rx: PA18
+        mcu_rx_to_bridge_tx: PA19
+        reset_n: SR_Q3
+
+    gnss:
+      part_number: MAX-M10M-20B
+      pins:
+        mcu_rx_from_gnss_tx: PA26
+        timepulse: PA27
+        mcu_tx_to_gnss_rx: PA28
+        load_switch: SR_Q5
+        extint: SR_Q6
+        reset: SR_Q7
+
+    haptics_lra:
+      driver: DRV8601DRBR
+      pins:
+        pwm_input: PA20
+        enable: SR_Q4
+      parameters:
+        target_frequency_hz: 240000
+        max_duty_cycle: 0.90 # Absolute hardware max is 0.915
+
+    audio_speaker:
+      amplifier: PAM8013AKR
+      speaker_part: CMS-151125-18S-X8
+      pins:
+        inp: DACP
+        inn: DACN
+        enable: SR_Q2
+      dsp_requirements:
+        high_pass_filter_min_hz: 300
+
+    shift_register:
+      part_number: 74HC595BQ,115
+      pins:
+        ds: PA31
+        stcp: PA32
+        shcp: PA33
+      outputs:
+        Q1: LOAD_I2C_S (I2C pull-up resistor load switch)
+        Q2: SD_SPEAKER (PAM8013AKR enable)
+        Q3: DBG_RST_N (MCP2221AT-I/ML reset)
+        Q4: LRA_EN (DRV8601DRBR enable)
+        Q5: LOAD_GNSS (GNSS power load switch)
+        Q6: GNSS_EXTINT
+        Q7: GNSS_RESET
+
+    buttons:
+      SW1: PA34
+      SW2: PA35
+      SW3: PA36
+      SW4: PA37
+      SW5: PA38

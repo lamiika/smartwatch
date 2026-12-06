@@ -15,3 +15,6 @@ install: depends SiFli-SDK
 SiFli-SDK:
 	git clone --recursive -b release/v2.4 https://github.com/OpenSiFli/$@
 
+.PHONY: update
+update:
+	cp -va customer/boards/sf32lb52-custom SiFli-SDK/customer/boards/sf32lb52-custom
