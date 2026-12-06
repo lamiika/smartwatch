@@ -47,8 +47,14 @@ scons --board=sf32lb52-lcd_n16r8 -j8
 scons --board=sf32lb52-lcd_n16r8 --menuconfig
 ```
 
-### Build local simulation binary
+### Build local binary (Windows only)
 
 ```bash
 scons --board=pc -j8
 ```
+
+## Dev boards
+
+See [SF32LB52-DevKit-LCD](https://wiki.sifli.com/en/board/sf32lb52x/SF32LB52-DevKit-LCD.html).
+
+The list of supported boards can be found from [here](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/supported_boards/index.html).
