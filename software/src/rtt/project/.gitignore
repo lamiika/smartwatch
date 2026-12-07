@@ -1,3 +1,6 @@
 .sconsign.dblite
 __pycache__/
 build_pc_hcpu/
+*.tmp
+log.txt
+build_*

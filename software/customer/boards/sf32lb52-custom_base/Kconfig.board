@@ -1,0 +1,7 @@
+config ASIC
+    bool
+    default y
+
+config TOUCH_IRQ_PIN
+    int
+    default 43

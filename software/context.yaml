@@ -106,8 +106,8 @@ board:
       part_number: MCP2221AT-I/ML
       interface: USB-C
       pins:
-        mcu_tx_to_bridge_rx: PA18
-        mcu_rx_to_bridge_tx: PA19
+        mcu_rx_to_bridge_tx: PA18
+        mcu_tx_to_bridge_rx: PA19
         reset_n: SR_Q3
 
     gnss:

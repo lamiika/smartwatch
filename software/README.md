@@ -13,7 +13,7 @@
 
 ## UART Devices
 
-* GNSS MAX-M10M-20B, PA28 RX, PA26 TX 
+* GNSS MAX-M10M-20B, PA28 RX, PA26 TX
 
 ## Other Devices
 
@@ -37,15 +37,17 @@ The flash script uses the `sftool` for firmware uploads.
 ### Build firmware
 
 ```bash
-scons --board=sf32lb52-lcd_n16r8 -j8
+scons --board=sf32lb52-custom -j8
 
 ```
 
 ### Configure menuconfig
 
 ```bash
-scons --board=sf32lb52-lcd_n16r8 --menuconfig
+scons --board=sf32lb52-custom --menuconfig
 ```
+
+Use `/` inside the editor for searching keywords.
 
 ### Build local binary (Windows only)
 

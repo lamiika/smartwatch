@@ -1,0 +1,11 @@
+config BSP_USING_BOARD_SF32LB52_CUSTOM
+    bool
+    select SOC_SF32LB52X
+    select BF0_HCPU
+    select LCD_USING_CO5300
+    select BSP_LCDC_USING_QADSPI
+    select BSP_USING_ROUND_TYPE_LCD
+    select TSC_USING_CST816
+    default y
+
+rsource "../Kconfig.board"

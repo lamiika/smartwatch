@@ -17,4 +17,8 @@ SiFli-SDK:
 
 .PHONY: update
 update:
-	cp -va customer/boards/sf32lb52-custom SiFli-SDK/customer/boards/sf32lb52-custom
+	cp -va customer/boards/sf32lb52-custom* SiFli-SDK/customer/boards/
+
+.PHONY: clean
+clean:
+	rm -rvf SiFli-SDK/customer/boards/sf32lb52-custom*
