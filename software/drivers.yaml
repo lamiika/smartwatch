@@ -1,0 +1,221 @@
+drivers:
+  target_mcu: SF32LB525_UC6
+  sdk: SiFli-SDK (RT-Thread)
+
+  initialization_order:
+    - shift_register
+    - debug_uart_bridge
+    - nor_flash
+    - display
+    - touch_controller
+    - buttons
+    - i2c_sensors
+    - gnss
+    - audio_speaker
+    - microphone
+    - haptics_lra
+
+  built_in_sdk:
+    nor_flash:
+      part_number: XT25F128FWOIGT-W
+      driver: mtd_nor (MPI2 QSPI)
+      kconfig:
+        - BSP_ENABLE_MPI2
+        - RT_USING_MTD_NOR
+      pins: [PA12, PA13, PA14, PA15, PA16, PA17]
+      notes: "Configured at boot by BSP; holds code and filesystem."
+
+    display:
+      module: GLO132-D-M2003
+      driver_ic: CO5300
+      driver: lcd_co5300 (QADSPI)
+      kconfig:
+        - BSP_USING_LCD
+        - LCD_USING_CO5300
+        - BSP_LCDC_USING_QADSPI
+        - BSP_USING_ROUND_TYPE_LCD
+      pins:
+        reset: PA0
+        vci_en: PA1
+        te: PA2
+        cs: PA3
+        clk: PA4
+        io: [PA5, PA6, PA7, PA8]
+        load_switch: PA9
+      notes: "Ensure PA9 and PA1 are high in BSP_LCD_PowerUp() before pulsing PA0."
+
+    touch_controller:
+      ic: CST820
+      driver: tsc_cst816
+      bus: i2c2
+      kconfig:
+        - BSP_USING_TOUCHD
+        - TSC_USING_CST816
+        - BSP_USING_I2C2
+      pins:
+        sda: PA41
+        scl: PA42
+        int: PA43
+        reset: PA44
+      notes: "Shares power rail PA9 with display; compatible with CST816 register protocol."
+
+    debug_uart_bridge:
+      part_number: MCP2221AT-I/ML
+      driver: uart1 (1000000 baud)
+      kconfig:
+        - BSP_USING_UART1
+        - BSP_UART1_RX_USING_DMA
+      pins:
+        rx: PA18
+        tx: PA19
+        reset_n: SR_Q3
+      dependencies: [shift_register]
+      notes: "SR_Q3 (DBG_RST_N) must remain 1 at all times to keep USB-UART active."
+
+    audio_speaker:
+      amplifier: PAM8013AKR
+      speaker_part: CMS-151125-18S-X8
+      driver: aud_codec / aud_prc
+      kconfig:
+        - BSP_ENABLE_AUD_CODEC
+        - BSP_ENABLE_AUD_PRC
+      pins:
+        inp: DACP
+        inn: DACN
+        enable: SR_Q2
+      dependencies: [shift_register]
+      constraints:
+        high_pass_filter_min_hz: 300
+      notes: "Generate >=300 Hz HPF coefficients with Sifli_EQ and load into AUD_PRC biquad EQ before playback; gate SR_Q2 only while active."
+
+    microphone:
+      part_number: IM68D121JV01XTMA1
+      driver: pdm1
+      kconfig:
+        - BSP_USING_PDM
+        - BSP_USING_PDM1
+      pins:
+        clk: PA10
+        data: PA11
+
+    buttons:
+      driver: rt_pin (GPIO + IRQ)
+      kconfig:
+        - BSP_USING_GPIO
+        - BSP_USING_KEY1
+      pins:
+        SW1: PA34
+        SW2: PA35
+        SW3: PA36
+        SW4: PA37
+        SW5: PA38
+      notes: "Implement 20-30 ms software debounce timer for SW1-SW5."
+
+  custom_glue:
+    shift_register:
+      part_number: 74HC595BQ,115
+      target_files: [drv_74hc595.c, drv_74hc595.h]
+      underlying_api: rt_pin (bit-bang GPIO)
+      pins:
+        ds: PA31
+        stcp: PA32
+        shcp: PA33
+      default_boot_mask: 0b00001000 # Q3 (DBG_RST_N) = 1, all other outputs = 0 (matches bsp_power.c)
+      outputs:
+        Q1: LOAD_I2C_S
+        Q2: SD_SPEAKER
+        Q3: DBG_RST_N
+        Q4: LRA_EN
+        Q5: LOAD_GNSS
+        Q6: GNSS_EXTINT
+        Q7: GNSS_RESET
+      notes: "Must be mutex-protected with a shadow byte so Q3 is never accidentally cleared."
+
+    haptics_lra:
+      driver_ic: DRV8601DRBR
+      target_files: [drv_haptics.c, drv_haptics.h]
+      underlying_api: rt_device_pwm (PWM2)
+      kconfig:
+        - BSP_USING_PWM
+        - BSP_USING_PWM2
+      pins:
+        pwm: PA20
+        enable: SR_Q4
+      dependencies: [shift_register]
+      constraints:
+        pwm_frequency_hz: 240000
+        soft_max_duty_cycle: 0.90
+        hard_max_duty_cycle: 0.915
+      notes: "Enforce hard clamp at 0.90 duty cycle in driver API; enable SR_Q4 only during vibration."
+
+    gnss:
+      part_number: MAX-M10M-20B
+      target_files: [drv_gnss.c, drv_gnss.h]
+      underlying_api: uart2 (9600 baud) + minmea (NMEA parser)
+      kconfig:
+        - BSP_USING_UART2
+        - BSP_UART2_RX_USING_DMA
+      pins:
+        rx: PA26
+        timepulse: PA27
+        tx: PA28
+        load_switch: SR_Q5
+        extint: SR_Q6
+        reset: SR_Q7
+      dependencies: [shift_register]
+      notes: "Enable SR_Q5 (LOAD_GNSS = 1); verify on hardware whether SR_Q7 (GNSS_RESET) is active-high (inverted to RESET_N) or active-low before reading uart2."
+
+  manual_import:
+    imu:
+      part_number: LSM6DSV
+      vendor: STMicroelectronics
+      upstream_repo: https://github.com/STMicroelectronics/lsm6dsv-pid
+      upstream_files: [lsm6dsv_reg.c, lsm6dsv_reg.h]
+      wrapper_files: [drv_lsm6dsv.c, drv_lsm6dsv.h]
+      bus: i2c1
+      kconfig: [BSP_USING_I2C1]
+      pins:
+        scl: PA29
+        sda: PA30
+        int: PA39
+      dependencies: [shift_register]
+      notes: "Requires SR_Q1 (LOAD_I2C_S) = 1 for bus pull-ups; bind read/write callbacks to rt_i2c_transfer."
+
+    barometer:
+      part_number: BMP581
+      vendor: Bosch Sensortec
+      upstream_repo: https://github.com/boschsensortec/BMP5_SensorAPI
+      upstream_files: [bmp5.c, bmp5.h, bmp5_defs.h]
+      wrapper_files: [drv_bmp581.c, drv_bmp581.h]
+      bus: i2c1
+      kconfig: [BSP_USING_I2C1]
+      pins:
+        scl: PA29
+        sda: PA30
+        int: PA25
+      dependencies: [shift_register]
+      notes: "Requires SR_Q1 (LOAD_I2C_S) = 1; bind bosch intf_ptr callbacks to rt_i2c_transfer."
+
+    magnetometer:
+      part_number: BMM350
+      vendor: Bosch Sensortec
+      upstream_repo: https://github.com/boschsensortec/BMM350_SensorAPI
+      upstream_files: [bmm350.c, bmm350.h, bmm350_defs.h]
+      wrapper_files: [drv_bmm350.c, drv_bmm350.h]
+      bus: i2c1
+      kconfig: [BSP_USING_I2C1]
+      pins:
+        scl: PA29
+        sda: PA30
+        int: PA24
+      dependencies: [shift_register]
+      notes: "Requires SR_Q1 (LOAD_I2C_S) = 1; bmm350_init() executes OTP read and magnetic reset."
+
+  unused:
+    ppg_heart_rate:
+      part_number: MAX30101EFD+T
+      pins:
+        scl: PA29
+        sda: PA30
+        int: PA40
+      notes: "Excluded from firmware build per board specification."
