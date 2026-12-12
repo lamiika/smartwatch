@@ -4,9 +4,14 @@ export PATH := $(PATH):$(HOME)/.local/bin
 all: depends
 
 .PHONY: depends
-depends: SiFli-SDK
+depends: SiFli-SDK probe-rs
 	sudo apt-get install git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0 pipx
 	pipx install uv
+
+.PHONY: probe-rs
+probe-rs:
+	sudo apt-get install cargo seergdb
+	cargo install probe-rs-tools
 
 .PHONY: install
 install: depends SiFli-SDK
