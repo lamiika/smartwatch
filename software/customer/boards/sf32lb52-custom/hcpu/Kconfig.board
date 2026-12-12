@@ -8,4 +8,16 @@ config BSP_USING_BOARD_SF32LB52_CUSTOM
     select TSC_USING_CST816
     default y
 
+config LCD_HOR_RES_MAX
+    int
+    default 466
+
+config LCD_VER_RES_MAX
+    int
+    default 466
+
+config LCD_DPI
+    int
+    default 315
+
 rsource "../Kconfig.board"

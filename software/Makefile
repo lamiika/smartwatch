@@ -1,7 +1,17 @@
-export PATH := $(PATH):$(HOME)/.local/bin
+SHELL=/bin/bash
+export PATH := $(PATH):$(HOME)/.local/bin:$(HOME)/.cargo/bin
 
 .PHONY: all
 all: depends
+
+.PHONY: build
+build:
+	find customer |& tee files.txt
+	cd src/rtt/project/ && scons --board=sf32lb52-custom -j8 |& tee ../../../log.txt
+
+.PHONY: menuconfig
+menuconfig:
+	cd src/rtt/project/ && scons --board=sf32lb52-custom --menuconfig
 
 .PHONY: depends
 depends: SiFli-SDK probe-rs

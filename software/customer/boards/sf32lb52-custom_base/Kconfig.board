@@ -5,3 +5,7 @@ config ASIC
 config TOUCH_IRQ_PIN
     int
     default 43
+
+config TOUCH_RESET_PIN
+    int
+    default 44
