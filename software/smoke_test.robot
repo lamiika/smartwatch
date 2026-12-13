@@ -51,7 +51,6 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
 04. Verify Display & Touch Power Rail And CST820 Touch (Built-in)
     [Documentation]    Enable PA9 load switch and probe CST820 (0x15) on PA41/PA42
     [Tags]    builtin    i2c    touch
-    # Assert PA9 (load_switch_display_touch) high before probing CST820
     Send FinSH Command    pin mode PA9 0
     Send FinSH Command    pin write PA9 1
     Sleep    0.1s
@@ -61,11 +60,8 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
 05. Verify Sensor I2C Bus Devices (Built-in)
     [Documentation]    Probe BMM350, BMP581, LSM6DSV, and MAX30101 (0x57) on PA29/PA30
     [Tags]    builtin    i2c    sensors
-    # Note: Requires SR_Q1 (LOAD_I2C_S) enabled in boot init or via Test 08 first
     ${resp}=    Send FinSH Command    i2c probe ${I2C_SENSOR_BUS}
-    # MAX30101EFD+T is unused_in_firmware, so only verify hardware I2C ACK on 0x57
     Should Contain    ${resp}    0x57
-    # Verify active sensors respond (BMM350: 0x14/0x15, BMP581: 0x46/0x47, LSM6DSV: 0x6A/0x6B)
     Should Contain Any    ${resp}    0x14    0x15    0x46    0x47    0x6a    0x6b
 
 06. Verify RT-Thread Sensor Framework Drivers (Built-in)
@@ -87,7 +83,6 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
 08. Verify 74HC595 Shift Register Power Rails (Custom FinSH Hook)
     [Documentation]    Toggle Q1-Q7 via PA31(DS)/PA32(STCP)/PA33(SHCP) while keeping Q3 (DBG_RST_N) HIGH
     [Tags]    custom    power
-    # Bitmask 0x8E = Q1(1: I2C pullup), Q2(0: Spk off), Q3(1: DBG_RST_N active-low safe), Q7(1: GNSS reset deasserted)
     ${resp}=    Send FinSH Command    sr_write 0x8E
     Should Contain    ${resp}    OK
 
@@ -131,7 +126,9 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
 Connect To Target
     IF    '${TARGET}' == 'sim'
         Create File    ${SIM_LOG}    ${EMPTY}
-        ${proc}=    Start Process    ${SIM_EXE}    stdin=PIPE    stdout=${SIM_LOG}    stderr=STDOUT    alias=${SIM_HANDLE}
+        ${sim_abs}=    Normalize Path    ${SIM_EXE}
+        ${sim_dir}     ${sim_bin}=    Split Path    ${sim_abs}
+        ${proc}=    Start Process    ${sim_abs}    cwd=${sim_dir}    stdin=PIPE    stdout=${SIM_LOG}    stderr=STDOUT    alias=${SIM_HANDLE}
         Wait Until Prompt Appears    10s
     ELSE
         Add Port    ${SERIAL_PORT}    baudrate=${BAUD_RATE}    bytesize=8    parity=N    stopbits=1    timeout=${TIMEOUT}
@@ -177,4 +174,3 @@ Wait Until Prompt Appears
         END
         Sleep    0.05s
     END
-

@@ -6,7 +6,7 @@
 #include "stdlib.h"
 
 /* =========================================================================
- * Custom FinSH Hardware Hook Commands (Tests 08 - 12)
+ * Custom FinSH Hardware Hook Commands (Tests 08 - 12, 14)
  * ========================================================================= */
 
 static int cmd_sr_write(int argc, char **argv)
@@ -61,8 +61,7 @@ static int cmd_ble_status(int argc, char **argv)
 MSH_CMD_EXPORT_ALIAS(cmd_ble_status, ble_status, Check SiFli BLE 5.2 controller status);
 
 /* =========================================================================
- * PC Simulator Stubs for Built-in RT-Thread Shell Commands (Tests 02 - 07)
- * (Note: 'version' and 'free' in Test 01 are already built into PC FinSH)
+ * PC Simulator Stubs for Built-in RT-Thread Shell Commands (Tests 02 - 07, 13)
  * ========================================================================= */
 #ifdef BSP_USING_PC_SIMULATOR
 
@@ -80,7 +79,6 @@ static int sim_pin(int argc, char **argv)
 {
     if (argc >= 3 && strcmp(argv[1], "read") == 0)
     {
-        /* Simulate unpressed active-high button state (1) for PA34-PA38 */
         rt_kprintf("%s: 1\n", argv[2]);
     }
     else if (argc >= 3 && strcmp(argv[1], "mode") == 0)
@@ -101,12 +99,10 @@ static int sim_i2c(int argc, char **argv)
     {
         if (strcmp(argv[2], "i2c2") == 0)
         {
-            /* CST820 Touch Controller on PA41/PA42 */
             rt_kprintf("Probing i2c2: found device at 0x15\n");
         }
         else if (strcmp(argv[2], "i2c1") == 0)
         {
-            /* BMM350 (0x14), BMP581 (0x46), MAX30101 (0x57), LSM6DSV (0x6a) */
             rt_kprintf("Probing i2c1: found devices at 0x14 0x46 0x57 0x6a\n");
         }
     }
@@ -132,7 +128,6 @@ static int sim_pwm(int argc, char **argv)
         {
             long period = atol(argv[4]);
             long pulse  = atol(argv[5]);
-            /* Enforce hard 91.5% / soft 90% LRA duty cycle safety limit */
             if (period > 0 && ((double)pulse / (double)period) > 0.90)
             {
                 rt_kprintf("error: duty cycle exceeds 90%% LRA safety limit\n");
@@ -160,6 +155,11 @@ MSH_CMD_EXPORT_ALIAS(sim_pwm, pwm, [SIM] PWM test command);
  */
 int main(void)
 {
+#ifdef BSP_USING_PC_SIMULATOR
+    /* Disable stdout block buffering when redirected to Robot Framework log file */
+    setvbuf(stdout, NULL, _IONBF, 0);
+#endif
+
     rt_kprintf("SF32LB525_UC6 Firmware Booted.\n");
 
     while (1)
@@ -168,4 +168,3 @@ int main(void)
     }
     return 0;
 }
-
