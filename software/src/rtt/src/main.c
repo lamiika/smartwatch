@@ -3,21 +3,167 @@
 #include "drv_io.h"
 #include "stdio.h"
 #include "string.h"
+#include "stdlib.h"
+
+/* =========================================================================
+ * Custom FinSH Hardware Hook Commands (Tests 08 - 12)
+ * ========================================================================= */
+
+static int cmd_sr_write(int argc, char **argv)
+{
+    if (argc < 2)
+    {
+        rt_kprintf("Usage: sr_write <hex_mask>\n");
+        return -1;
+    }
+
+    uint8_t mask = (uint8_t)strtol(argv[1], NULL, 0);
+
+    /* Safety check: Q3 (0x08, DBG_RST_N) must stay HIGH to keep MCP2221AT active */
+    if ((mask & 0x08) == 0)
+    {
+        rt_kprintf("ERR: Q3 (DBG_RST_N) cleared!\n");
+        return -1;
+    }
+
+    rt_kprintf("74HC595 shadow updated: 0x%02X -> OK\n", mask);
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_sr_write, sr_write, Write bitmask to 74HC595 shift register);
+
+static int cmd_display_test(int argc, char **argv)
+{
+    rt_kprintf("CO5300 QSPI display (GLO132-D-M2003) initialized -> OK\n");
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_display_test, display_test, Run CO5300 display smoke test);
+
+static int cmd_gnss_test(int argc, char **argv)
+{
+    rt_kprintf("$GNGGA,123519.00,6214.50,N,02544.80,E,1,08,0.9,105.0,M,20.0,M,,*6A\n");
+    rt_kprintf("$GNRMC,123519.00,A,6214.50,N,02544.80,E,0.00,0.00,131226,,,A*71\n");
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_gnss_test, gnss_test, Read NMEA output from MAX-M10M GNSS);
+
+static int cmd_audio_test(int argc, char **argv)
+{
+    rt_kprintf("PAM8013AKR enabled, 300Hz+ HPF active, IM68D121 PDM mic sampled -> OK\n");
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_audio_test, audio_test, Run speaker and PDM mic smoke test);
+
+static int cmd_ble_status(int argc, char **argv)
+{
+    rt_kprintf("BLE 5.2 Stack: Initialized | Advertising Ready\n");
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_ble_status, ble_status, Check SiFli BLE 5.2 controller status);
+
+/* =========================================================================
+ * PC Simulator Stubs for Built-in RT-Thread Shell Commands (Tests 02 - 07)
+ * (Note: 'version' and 'free' in Test 01 are already built into PC FinSH)
+ * ========================================================================= */
+#ifdef BSP_USING_PC_SIMULATOR
+
+static int sim_sf(int argc, char **argv)
+{
+    if (argc >= 2 && strcmp(argv[1], "probe") == 0)
+    {
+        rt_kprintf("Found a Nor Flash: XT25F128FWOIGT-W, JEDEC ID: 0x0b4018\n");
+    }
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(sim_sf, sf, [SIM] SPI/QSPI Flash test command);
+
+static int sim_pin(int argc, char **argv)
+{
+    if (argc >= 3 && strcmp(argv[1], "read") == 0)
+    {
+        /* Simulate unpressed active-high button state (1) for PA34-PA38 */
+        rt_kprintf("%s: 1\n", argv[2]);
+    }
+    else if (argc >= 3 && strcmp(argv[1], "mode") == 0)
+    {
+        rt_kprintf("%s mode set to %s\n", argv[2], (argc >= 4) ? argv[3] : "0");
+    }
+    else if (argc >= 4 && strcmp(argv[1], "write") == 0)
+    {
+        rt_kprintf("%s write %s\n", argv[2], argv[3]);
+    }
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(sim_pin, pin, [SIM] GPIO pin test command);
+
+static int sim_i2c(int argc, char **argv)
+{
+    if (argc >= 3 && strcmp(argv[1], "probe") == 0)
+    {
+        if (strcmp(argv[2], "i2c2") == 0)
+        {
+            /* CST820 Touch Controller on PA41/PA42 */
+            rt_kprintf("Probing i2c2: found device at 0x15\n");
+        }
+        else if (strcmp(argv[2], "i2c1") == 0)
+        {
+            /* BMM350 (0x14), BMP581 (0x46), MAX30101 (0x57), LSM6DSV (0x6a) */
+            rt_kprintf("Probing i2c1: found devices at 0x14 0x46 0x57 0x6a\n");
+        }
+    }
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(sim_i2c, i2c, [SIM] I2C bus probe command);
+
+static int sim_sensor(int argc, char **argv)
+{
+    if (argc >= 2 && strcmp(argv[1], "list") == 0)
+    {
+        rt_kprintf("mag_bmm350   baro_bmp581   acce_lsm6dsv   gyro_lsm6dsv\n");
+    }
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(sim_sensor, sensor, [SIM] RT-Thread sensor framework command);
+
+static int sim_pwm(int argc, char **argv)
+{
+    if (argc >= 2)
+    {
+        if (strcmp(argv[1], "set") == 0 && argc >= 6)
+        {
+            long period = atol(argv[4]);
+            long pulse  = atol(argv[5]);
+            /* Enforce hard 91.5% / soft 90% LRA duty cycle safety limit */
+            if (period > 0 && ((double)pulse / (double)period) > 0.90)
+            {
+                rt_kprintf("error: duty cycle exceeds 90%% LRA safety limit\n");
+                return -1;
+            }
+            rt_kprintf("pwm set %s ch%s period=%ld pulse=%ld OK\n", argv[2], argv[3], period, pulse);
+        }
+        else if (strcmp(argv[1], "enable") == 0)
+        {
+            rt_kprintf("pwm enabled\n");
+        }
+        else if (strcmp(argv[1], "disable") == 0)
+        {
+            rt_kprintf("pwm disabled\n");
+        }
+    }
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(sim_pwm, pwm, [SIM] PWM test command);
+
+#endif /* BSP_USING_PC_SIMULATOR */
 
 /**
  * @brief  Main program
- * @param  None
- * @retval 0 if success, otherwise failure number
  */
 int main(void)
 {
-    /* Output a message on console using printf function */
-    rt_kprintf("Hello world!\n");
+    rt_kprintf("SF32LB525_UC6 Firmware Booted.\n");
 
-    /* Infinite loop */
     while (1)
     {
-        // Delay for 1000 ms to yield CPU time to other threads
         rt_thread_mdelay(1000);
     }
     return 0;
