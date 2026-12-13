@@ -3,20 +3,16 @@
 #include "stdlib.h"
 #include "sim_ui.h"
 
+#if defined(PKG_USING_LITTLEVGL2RTT) || defined(PKG_USING_LVGL) || defined(BSP_USING_LVGL) || defined(LVGL_V7) || defined(LVGL_V8)
+
 #if __has_include("lvgl.h")
 #include "lvgl.h"
-#define HAS_LVGL_HEADER 1
 #elif __has_include("lvgl/lvgl.h")
 #include "lvgl/lvgl.h"
-#define HAS_LVGL_HEADER 1
-#else
-#define HAS_LVGL_HEADER 0
 #endif
 
-#if HAS_LVGL_HEADER
-#if __has_include("littlevgl2rtt.h")
-#include "littlevgl2rtt.h"
-#endif
+/* SiFli-SDK / RT-Thread LVGL display & SDL2 window initializer */
+extern rt_err_t littlevgl2rtt_init(const char *name);
 
 typedef struct
 {
@@ -120,11 +116,8 @@ static void ui_thread_entry(void *parameter)
 {
     (void)parameter;
 
-#if __has_include("littlevgl2rtt.h")
+    /* Initialize LVGL + SiFli PC SDL2 LCD window */
     littlevgl2rtt_init("lcd");
-#else
-    lv_init();
-#endif
 
     ui_build_screen();
 
@@ -190,7 +183,7 @@ void sim_ui_start(void)
 
 void sim_ui_start(void)
 {
-    rt_kprintf("[UI] LVGL headers not in include path; check PKG_USING_LITTLEVGL2RTT in rtconfig.h.\n");
+    rt_kprintf("[UI] LVGL not enabled in rtconfig.h.\n");
 }
 
 #endif
