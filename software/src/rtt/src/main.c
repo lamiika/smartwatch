@@ -176,6 +176,7 @@ static void sim_pipe_stdin_entry(void *parameter)
 
         if (len > 0)
         {
+            rt_kprintf("%s\n", line);
             msh_exec(line, len);
         }
 
