@@ -33,6 +33,8 @@ MSH_CMD_EXPORT_ALIAS(cmd_sr_write, sr_write, Write bitmask to 74HC595 shift regi
 
 static int cmd_display_test(int argc, char **argv)
 {
+    (void)argc;
+    (void)argv;
     rt_kprintf("CO5300 QSPI display (GLO132-D-M2003) initialized -> OK\n");
     return 0;
 }
@@ -40,6 +42,8 @@ MSH_CMD_EXPORT_ALIAS(cmd_display_test, display_test, Run CO5300 display smoke te
 
 static int cmd_gnss_test(int argc, char **argv)
 {
+    (void)argc;
+    (void)argv;
     rt_kprintf("$GNGGA,123519.00,6214.50,N,02544.80,E,1,08,0.9,105.0,M,20.0,M,,*6A\n");
     rt_kprintf("$GNRMC,123519.00,A,6214.50,N,02544.80,E,0.00,0.00,131226,,,A*71\n");
     return 0;
@@ -48,6 +52,8 @@ MSH_CMD_EXPORT_ALIAS(cmd_gnss_test, gnss_test, Read NMEA output from MAX-M10M GN
 
 static int cmd_audio_test(int argc, char **argv)
 {
+    (void)argc;
+    (void)argv;
     rt_kprintf("PAM8013AKR enabled, 300Hz+ HPF active, IM68D121 PDM mic sampled -> OK\n");
     return 0;
 }
@@ -55,6 +61,8 @@ MSH_CMD_EXPORT_ALIAS(cmd_audio_test, audio_test, Run speaker and PDM mic smoke t
 
 static int cmd_ble_status(int argc, char **argv)
 {
+    (void)argc;
+    (void)argv;
     rt_kprintf("BLE 5.2 Stack: Initialized | Advertising Ready\n");
     return 0;
 }
@@ -63,7 +71,7 @@ MSH_CMD_EXPORT_ALIAS(cmd_ble_status, ble_status, Check SiFli BLE 5.2 controller 
 /* =========================================================================
  * PC Simulator Stubs for Built-in RT-Thread Shell Commands (Tests 02 - 07, 13)
  * ========================================================================= */
-#ifdef BSP_USING_PC_SIMULATOR
+#if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 
 static int sim_sf(int argc, char **argv)
 {
@@ -148,16 +156,17 @@ static int sim_pwm(int argc, char **argv)
 }
 MSH_CMD_EXPORT_ALIAS(sim_pwm, pwm, [SIM] PWM test command);
 
-#endif /* BSP_USING_PC_SIMULATOR */
+#endif /* defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32) */
 
 /**
  * @brief  Main program
  */
 int main(void)
 {
-#ifdef BSP_USING_PC_SIMULATOR
-    /* Disable stdout block buffering when redirected to Robot Framework log file */
+#if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
+    /* Disable stdout/stdin block buffering when redirected to Robot Framework log file */
     setvbuf(stdout, NULL, _IONBF, 0);
+    setvbuf(stdin, NULL, _IONBF, 0);
 #endif
 
     rt_kprintf("SF32LB525_UC6 Firmware Booted.\n");

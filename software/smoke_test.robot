@@ -9,16 +9,16 @@ Suite Teardown    Disconnect From Target
 
 *** Variables ***
 ${TARGET}            sim                 # Use 'sim' for Windows PC simulator, or pass -v TARGET:hw for physical board
-${SIM_EXE}           build_pc_hcpu/main.exe
+${SIM_EXE}           src/rtt/project/build_pc_hcpu/main.exe
 ${SIM_LOG}           ${OUTPUT DIR}/sim_stdout.log
 ${SIM_HANDLE}        sim_proc
 
-${SERIAL_PORT}       COM3                # MCP2221AT-I/ML on PA18/PA19 (e.g., COM3 on Windows, /dev/ttyACM0 on Linux)
+${SERIAL_PORT}       COM3                # MCP2221AT-I/ML on PA18/PA19
 ${BAUD_RATE}         1000000             # Standard SiFli-SDK FinSH console baud rate
 ${PROMPT}            msh >
 ${TIMEOUT}           5s
 
-# RT-Thread Device Names (verify against your board's rtconfig.h / pinmux)
+# RT-Thread Device Names
 ${I2C_SENSOR_BUS}    i2c1                # PA29 (SCL) / PA30 (SDA)
 ${I2C_TOUCH_BUS}     i2c2                # PA41 (SDA) / PA42 (SCL)
 ${PWM_LRA_DEV}       pwm2                # PA20 (DRV8601DRBR PWM input)
@@ -26,7 +26,7 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
 
 *** Test Cases ***
 01. Verify System Boot And FinSH Console (Built-in)
-    [Documentation]    Verify RT-Thread kernel and FinSH shell over MCP2221AT UART (PA18/PA19) or PC Simulator
+    [Documentation]    Verify RT-Thread kernel and FinSH shell over MCP2221AT UART or PC Simulator
     [Tags]    builtin    core
     ${resp}=    Send FinSH Command    version
     Should Contain    ${resp}    RT-Thread
@@ -127,8 +127,11 @@ Connect To Target
     IF    '${TARGET}' == 'sim'
         Create File    ${SIM_LOG}    ${EMPTY}
         ${sim_abs}=    Normalize Path    ${SIM_EXE}
+        File Should Exist    ${sim_abs}    msg=Simulator executable not found at ${sim_abs}
         ${sim_dir}     ${sim_bin}=    Split Path    ${sim_abs}
         ${proc}=    Start Process    ${sim_abs}    cwd=${sim_dir}    stdin=PIPE    stdout=${SIM_LOG}    stderr=STDOUT    alias=${SIM_HANDLE}
+        Sleep    0.5s
+        Write To Stdin    \r\n    handle=${SIM_HANDLE}
         Wait Until Prompt Appears    10s
     ELSE
         Add Port    ${SERIAL_PORT}    baudrate=${BAUD_RATE}    bytesize=8    parity=N    stopbits=1    timeout=${TIMEOUT}
@@ -147,9 +150,9 @@ Disconnect From Target
 Send FinSH Command
     [Arguments]    ${cmd}
     IF    '${TARGET}' == 'sim'
-        ${before}=    Get File    ${SIM_LOG}
+        ${before}=    Get File    ${SIM_LOG}    encoding_errors=ignore
         ${offset}=    Get Length    ${before}
-        Write To Stdin    ${cmd}\n    handle=${SIM_HANDLE}
+        Write To Stdin    ${cmd}\r\n    handle=${SIM_HANDLE}
         ${output}=    Wait Until Prompt Appears    ${TIMEOUT}    ${offset}
     ELSE
         Write Data    ${cmd}\r\n    encoding=UTF-8
@@ -162,7 +165,7 @@ Wait Until Prompt Appears
     [Arguments]    ${timeout}    ${start_offset}=0
     ${deadline}=    Evaluate    time.time() + float('${timeout}'.rstrip('s'))    modules=time
     WHILE    True
-        ${content}=    Get File    ${SIM_LOG}
+        ${content}=    Get File    ${SIM_LOG}    encoding_errors=ignore
         ${chunk}=      Get Substring    ${content}    ${start_offset}
         ${has_prompt}=    Run Keyword And Return Status    Should Contain    ${chunk}    ${PROMPT}
         IF    ${has_prompt}
