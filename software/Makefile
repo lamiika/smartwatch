@@ -1,5 +1,6 @@
 SHELL=/bin/bash
 export PATH := $(PATH):$(HOME)/.local/bin:$(HOME)/.cargo/bin
+CUSTOMER=$(PWD)/customer/boards/ # cannot be used without making paths not relative
 
 .PHONY: all
 all: depends-debian
