@@ -3,7 +3,7 @@
 #include "stdlib.h"
 #include "sim_ui.h"
 
-#if defined(PKG_USING_LVGL) || defined(BSP_USING_LVGL)
+#if defined(PKG_USING_LVGL) || defined(BSP_USING_LVGL) || defined(LVGL_V7) || defined(PKG_USING_LITTLEVGL2RTT)
 #include "lvgl.h"
 #if __has_include("littlevgl2rtt.h")
 #include "littlevgl2rtt.h"
@@ -39,7 +39,11 @@ static void apply_screen_color(int idx)
 
     if (g_scr_bg != NULL)
     {
+#if defined(LVGL_V7)
+        lv_obj_set_style_local_bg_color(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(g_colors[idx].hex));
+#else
         lv_obj_set_style_bg_color(g_scr_bg, lv_color_hex(g_colors[idx].hex), LV_PART_MAIN);
+#endif
     }
     if (g_lbl_color != NULL)
     {
@@ -50,22 +54,35 @@ static void apply_screen_color(int idx)
 static void ui_build_screen(void)
 {
     g_scr_bg = lv_scr_act();
+#if defined(LVGL_V7)
+    lv_obj_set_style_local_bg_opa(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, LV_OPA_COVER);
+    lv_obj_set_style_local_bg_color(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(g_colors[0].hex));
+#else
     lv_obj_set_style_bg_opa(g_scr_bg, LV_OPA_COVER, LV_PART_MAIN);
     lv_obj_set_style_bg_color(g_scr_bg, lv_color_hex(g_colors[0].hex), LV_PART_MAIN);
+#endif
 
-    g_lbl_color = lv_label_create(g_scr_bg);
+    g_lbl_color = lv_label_create(g_scr_bg, NULL);
+#if defined(LVGL_V7)
+    lv_obj_set_style_local_text_color(g_lbl_color, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0xFFFFFF));
+#else
     lv_obj_set_style_text_color(g_lbl_color, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+#endif
     lv_label_set_text_fmt(g_lbl_color, "COLOR: %s", g_colors[0].name);
-    lv_obj_align(g_lbl_color, LV_ALIGN_TOP_MID, 0, 65);
+    lv_obj_align(g_lbl_color, NULL, LV_ALIGN_IN_TOP_MID, 0, 65);
 
-    g_lbl_sensors = lv_label_create(g_scr_bg);
+    g_lbl_sensors = lv_label_create(g_scr_bg, NULL);
+#if defined(LVGL_V7)
+    lv_obj_set_style_local_text_color(g_lbl_sensors, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0xFFFFFF));
+#else
     lv_obj_set_style_text_color(g_lbl_sensors, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
-    lv_obj_set_style_text_align(g_lbl_sensors, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
+#endif
+    lv_label_set_align(g_lbl_sensors, LV_LABEL_ALIGN_CENTER);
     lv_label_set_text(g_lbl_sensors,
                       "IMU (LSM6DSV): 0.01, -0.02, 9.81 m/s2\n"
                       "BARO (BMP581): 1013.2 hPa | 22.4 C\n"
                       "MAG (BMM350):  Heading 000 deg");
-    lv_obj_align(g_lbl_sensors, LV_ALIGN_CENTER, 0, 10);
+    lv_obj_align(g_lbl_sensors, NULL, LV_ALIGN_CENTER, 0, 10);
 }
 
 static void ui_update_simulated_sensors(uint32_t tick_sec)
@@ -119,7 +136,11 @@ static void ui_thread_entry(void *parameter)
             ui_update_simulated_sensors(now_ms / 1000);
         }
 
+#if defined(LVGL_V7)
+        lv_task_handler();
+#else
         lv_timer_handler();
+#endif
         rt_thread_mdelay(10);
     }
 }
@@ -152,30 +173,11 @@ void sim_ui_start(void)
     }
 }
 
-#else /* Headless fallback if LVGL is not enabled in rtconfig.h */
-
-static const char *g_fallback_colors[] = { "RED", "GREEN", "BLUE", "DARK_GRAY" };
-static int g_fallback_idx = 0;
-
-static int cmd_screen_color(int argc, char **argv)
-{
-    if (argc >= 2)
-    {
-        g_fallback_idx = atoi(argv[1]) % 4;
-    }
-    else
-    {
-        g_fallback_idx = (g_fallback_idx + 1) % 4;
-    }
-    rt_kprintf("SCREEN_COLOR (headless): %s -> OK\n", g_fallback_colors[g_fallback_idx]);
-    return 0;
-}
-MSH_CMD_EXPORT_ALIAS(cmd_screen_color, screen_color, Get or set simulated screen color index);
+#else
 
 void sim_ui_start(void)
 {
-    rt_kprintf("[UI] LVGL not enabled in rtconfig.h; running headless.\n");
+    rt_kprintf("[UI] LVGL not enabled in rtconfig.h.\n");
 }
 
 #endif
-
