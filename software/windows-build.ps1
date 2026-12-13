@@ -1,1 +1,3 @@
-scons --board=pc -j8; if ($?) { .\build_pc\bf0_ap.exe }
+cd src\rtt\project
+scons --board=pc -j8
+cd ..\..\..\
