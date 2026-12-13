@@ -129,9 +129,9 @@ Connect To Target
         ${sim_abs}=    Normalize Path    ${SIM_EXE}
         File Should Exist    ${sim_abs}    msg=Simulator executable not found at ${sim_abs}
         ${sim_dir}     ${sim_bin}=    Split Path    ${sim_abs}
-        ${proc}=    Start Process    ${sim_abs}    cwd=${sim_dir}    stdin=PIPE    stdout=${SIM_LOG}    stderr=STDOUT    alias=${SIM_HANDLE}
+        Start Process    ${sim_abs}    cwd=${sim_dir}    stdin=PIPE    stdout=${SIM_LOG}    stderr=STDOUT    alias=${SIM_HANDLE}
         Sleep    0.5s
-        Write To Stdin    \r\n    handle=${SIM_HANDLE}
+        Send To Sim Stdin    \r\n
         Wait Until Prompt Appears    10s
     ELSE
         Add Port    ${SERIAL_PORT}    baudrate=${BAUD_RATE}    bytesize=8    parity=N    stopbits=1    timeout=${TIMEOUT}
@@ -147,12 +147,17 @@ Disconnect From Target
         Close All Ports
     END
 
+Send To Sim Stdin
+    [Arguments]    ${text}
+    ${proc}=    Get Process Object    ${SIM_HANDLE}
+    Evaluate    ($proc.stdin.write($text.encode('utf-8')), $proc.stdin.flush())
+
 Send FinSH Command
     [Arguments]    ${cmd}
     IF    '${TARGET}' == 'sim'
         ${before}=    Get File    ${SIM_LOG}    encoding_errors=ignore
         ${offset}=    Get Length    ${before}
-        Write To Stdin    ${cmd}\r\n    handle=${SIM_HANDLE}
+        Send To Sim Stdin    ${cmd}\r\n
         ${output}=    Wait Until Prompt Appears    ${TIMEOUT}    ${offset}
     ELSE
         Write Data    ${cmd}\r\n    encoding=UTF-8
