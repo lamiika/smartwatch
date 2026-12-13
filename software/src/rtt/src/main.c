@@ -5,6 +5,10 @@
 #include "string.h"
 #include "stdlib.h"
 
+#if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
+#include "msh.h"
+#endif
+
 /* =========================================================================
  * Custom FinSH Hardware Hook Commands (Tests 08 - 12, 14)
  * ========================================================================= */
@@ -69,7 +73,7 @@ static int cmd_ble_status(int argc, char **argv)
 MSH_CMD_EXPORT_ALIAS(cmd_ble_status, ble_status, Check SiFli BLE 5.2 controller status);
 
 /* =========================================================================
- * PC Simulator Stubs for Built-in RT-Thread Shell Commands (Tests 02 - 07, 13)
+ * PC Simulator Stubs & Pipe Stdin Bridge (Tests 02 - 07, 13)
  * ========================================================================= */
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 
@@ -156,6 +160,30 @@ static int sim_pwm(int argc, char **argv)
 }
 MSH_CMD_EXPORT_ALIAS(sim_pwm, pwm, [SIM] PWM test command);
 
+/* Bridge standard C stdin pipe (used by Robot Framework Process library) to FinSH msh_exec */
+static void sim_pipe_stdin_entry(void *parameter)
+{
+    (void)parameter;
+    char line[256];
+
+    while (fgets(line, sizeof(line), stdin) != NULL)
+    {
+        size_t len = strlen(line);
+        while (len > 0 && (line[len - 1] == '\r' || line[len - 1] == '\n'))
+        {
+            line[--len] = '\0';
+        }
+
+        if (len > 0)
+        {
+            msh_exec(line, len);
+        }
+
+        rt_kprintf("msh />");
+        fflush(stdout);
+    }
+}
+
 #endif /* defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32) */
 
 /**
@@ -167,6 +195,17 @@ int main(void)
     /* Disable stdout/stdin block buffering when redirected to Robot Framework log file */
     setvbuf(stdout, NULL, _IONBF, 0);
     setvbuf(stdin, NULL, _IONBF, 0);
+
+    rt_thread_t tid = rt_thread_create("sim_in",
+                                       sim_pipe_stdin_entry,
+                                       RT_NULL,
+                                       4096,
+                                       20,
+                                       10);
+    if (tid != RT_NULL)
+    {
+        rt_thread_startup(tid);
+    }
 #endif
 
     rt_kprintf("SF32LB525_UC6 Firmware Booted.\n");
