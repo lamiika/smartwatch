@@ -3,8 +3,17 @@
 #include "stdlib.h"
 #include "sim_ui.h"
 
-#if defined(PKG_USING_LVGL) || defined(BSP_USING_LVGL) || defined(LVGL_V7) || defined(PKG_USING_LITTLEVGL2RTT)
+#if __has_include("lvgl.h")
 #include "lvgl.h"
+#define HAS_LVGL_HEADER 1
+#elif __has_include("lvgl/lvgl.h")
+#include "lvgl/lvgl.h"
+#define HAS_LVGL_HEADER 1
+#else
+#define HAS_LVGL_HEADER 0
+#endif
+
+#if HAS_LVGL_HEADER
 #if __has_include("littlevgl2rtt.h")
 #include "littlevgl2rtt.h"
 #endif
@@ -57,32 +66,36 @@ static void ui_build_screen(void)
 #if defined(LVGL_V7)
     lv_obj_set_style_local_bg_opa(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, LV_OPA_COVER);
     lv_obj_set_style_local_bg_color(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(g_colors[0].hex));
-#else
-    lv_obj_set_style_bg_opa(g_scr_bg, LV_OPA_COVER, LV_PART_MAIN);
-    lv_obj_set_style_bg_color(g_scr_bg, lv_color_hex(g_colors[0].hex), LV_PART_MAIN);
-#endif
-
     g_lbl_color = lv_label_create(g_scr_bg, NULL);
-#if defined(LVGL_V7)
     lv_obj_set_style_local_text_color(g_lbl_color, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0xFFFFFF));
-#else
-    lv_obj_set_style_text_color(g_lbl_color, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
-#endif
     lv_label_set_text_fmt(g_lbl_color, "COLOR: %s", g_colors[0].name);
     lv_obj_align(g_lbl_color, NULL, LV_ALIGN_IN_TOP_MID, 0, 65);
 
     g_lbl_sensors = lv_label_create(g_scr_bg, NULL);
-#if defined(LVGL_V7)
     lv_obj_set_style_local_text_color(g_lbl_sensors, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0xFFFFFF));
-#else
-    lv_obj_set_style_text_color(g_lbl_sensors, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
-#endif
     lv_label_set_align(g_lbl_sensors, LV_LABEL_ALIGN_CENTER);
     lv_label_set_text(g_lbl_sensors,
                       "IMU (LSM6DSV): 0.01, -0.02, 9.81 m/s2\n"
                       "BARO (BMP581): 1013.2 hPa | 22.4 C\n"
                       "MAG (BMM350):  Heading 000 deg");
     lv_obj_align(g_lbl_sensors, NULL, LV_ALIGN_CENTER, 0, 10);
+#else
+    lv_obj_set_style_bg_opa(g_scr_bg, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(g_scr_bg, lv_color_hex(g_colors[0].hex), LV_PART_MAIN);
+    g_lbl_color = lv_label_create(g_scr_bg);
+    lv_obj_set_style_text_color(g_lbl_color, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+    lv_label_set_text_fmt(g_lbl_color, "COLOR: %s", g_colors[0].name);
+    lv_obj_align(g_lbl_color, LV_ALIGN_TOP_MID, 0, 65);
+
+    g_lbl_sensors = lv_label_create(g_scr_bg);
+    lv_obj_set_style_text_color(g_lbl_sensors, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+    lv_obj_set_style_text_align(g_lbl_sensors, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
+    lv_label_set_text(g_lbl_sensors,
+                      "IMU (LSM6DSV): 0.01, -0.02, 9.81 m/s2\n"
+                      "BARO (BMP581): 1013.2 hPa | 22.4 C\n"
+                      "MAG (BMM350):  Heading 000 deg");
+    lv_obj_align(g_lbl_sensors, LV_ALIGN_CENTER, 0, 10);
+#endif
 }
 
 static void ui_update_simulated_sensors(uint32_t tick_sec)
@@ -177,7 +190,7 @@ void sim_ui_start(void)
 
 void sim_ui_start(void)
 {
-    rt_kprintf("[UI] LVGL not enabled in rtconfig.h.\n");
+    rt_kprintf("[UI] LVGL headers not in include path; check PKG_USING_LITTLEVGL2RTT in rtconfig.h.\n");
 }
 
 #endif
