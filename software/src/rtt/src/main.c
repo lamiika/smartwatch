@@ -10,10 +10,6 @@
 #include "msh.h"
 #endif
 
-/* =========================================================================
- * Custom FinSH Hardware Hook Commands (Tests 08 - 12, 14)
- * ========================================================================= */
-
 static int cmd_sr_write(int argc, char **argv)
 {
     if (argc < 2)
@@ -24,7 +20,6 @@ static int cmd_sr_write(int argc, char **argv)
 
     uint8_t mask = (uint8_t)strtol(argv[1], NULL, 0);
 
-    /* Safety check: Q3 (0x08, DBG_RST_N) must stay HIGH to keep MCP2221AT active */
     if ((mask & 0x08) == 0)
     {
         rt_kprintf("ERR: Q3 (DBG_RST_N) cleared!\n");
@@ -73,9 +68,6 @@ static int cmd_ble_status(int argc, char **argv)
 }
 MSH_CMD_EXPORT_ALIAS(cmd_ble_status, ble_status, Check SiFli BLE 5.2 controller status);
 
-/* =========================================================================
- * PC Simulator Stubs & Pipe Stdin Bridge (Tests 02 - 07, 13)
- * ========================================================================= */
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 
 static int sim_sf(int argc, char **argv)
@@ -161,7 +153,6 @@ static int sim_pwm(int argc, char **argv)
 }
 MSH_CMD_EXPORT_ALIAS(sim_pwm, pwm, [SIM] PWM test command);
 
-/* Bridge standard C stdin pipe (used by Robot Framework Process library) to FinSH msh_exec */
 static void sim_pipe_stdin_entry(void *parameter)
 {
     (void)parameter;
@@ -186,15 +177,11 @@ static void sim_pipe_stdin_entry(void *parameter)
     }
 }
 
-#endif /* defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32) */
+#endif
 
-/**
- * @brief  Main program
- */
 int main(void)
 {
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
-    /* Disable stdout/stdin block buffering when redirected to Robot Framework log file */
     setvbuf(stdout, NULL, _IONBF, 0);
     setvbuf(stdin, NULL, _IONBF, 0);
 
@@ -213,9 +200,6 @@ int main(void)
     sim_ui_start();
     rt_kprintf("SF32LB525_UC6 Firmware Booted.\n");
 
-    while (1)
-    {
-        rt_thread_mdelay(1000);
-    }
+    sim_ui_loop();
     return 0;
 }

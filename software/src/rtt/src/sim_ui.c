@@ -1,3 +1,4 @@
+#include "rtconfig.h"
 #include "rtthread.h"
 #include <stdint.h>
 #include <stdio.h>
@@ -28,6 +29,7 @@ static volatile int g_color_idx   = 0;
 static lv_obj_t    *g_scr_bg      = NULL;
 static lv_obj_t    *g_lbl_color   = NULL;
 static lv_obj_t    *g_lbl_sensors = NULL;
+static int          g_ui_ready    = 0;
 
 static void apply_screen_color(int idx)
 {
@@ -86,17 +88,45 @@ static void ui_update_simulated_sensors(uint32_t tick_sec)
                           az_frac, press_dec, heading);
 }
 
-static void ui_thread_entry(void *parameter)
+static int cmd_screen_color(int argc, char **argv)
 {
-    (void)parameter;
+    if (argc >= 2)
+    {
+        int idx = atoi(argv[1]);
+        if (idx < 0 || idx >= (int)COLOR_COUNT)
+        {
+            rt_kprintf("ERR: index must be 0..%d\n", (int)COLOR_COUNT - 1);
+            return -1;
+        }
+        apply_screen_color(idx);
+    }
+    rt_kprintf("SCREEN_COLOR: %s (0x%06X) -> OK\n",
+               g_colors[g_color_idx].name,
+               (unsigned int)g_colors[g_color_idx].hex);
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_screen_color, screen_color, Get or set simulated screen color index);
 
+void sim_ui_start(void)
+{
     if (littlevgl2rtt_init("lcd") != RT_EOK)
     {
         rt_kprintf("[UI] littlevgl2rtt_init(\"lcd\") failed!\n");
         return;
     }
-
     ui_build_screen();
+    g_ui_ready = 1;
+}
+
+void sim_ui_loop(void)
+{
+    if (!g_ui_ready)
+    {
+        while (1)
+        {
+            rt_thread_mdelay(1000);
+        }
+    }
 
     uint32_t last_switch_ms = rt_tick_get_millisecond();
     uint32_t last_sensor_ms = last_switch_ms;
@@ -124,39 +154,19 @@ static void ui_thread_entry(void *parameter)
     }
 }
 
-static int cmd_screen_color(int argc, char **argv)
-{
-    if (argc >= 2)
-    {
-        int idx = atoi(argv[1]);
-        if (idx < 0 || idx >= (int)COLOR_COUNT)
-        {
-            rt_kprintf("ERR: index must be 0..%d\n", (int)COLOR_COUNT - 1);
-            return -1;
-        }
-        apply_screen_color(idx);
-    }
-    rt_kprintf("SCREEN_COLOR: %s (0x%06X) -> OK\n",
-               g_colors[g_color_idx].name,
-               (unsigned int)g_colors[g_color_idx].hex);
-    return 0;
-}
-MSH_CMD_EXPORT_ALIAS(cmd_screen_color, screen_color, Get or set simulated screen color index);
-
-void sim_ui_start(void)
-{
-    rt_thread_t tid = rt_thread_create("lvgl_ui", ui_thread_entry, RT_NULL, 8192, 21, 10);
-    if (tid != RT_NULL)
-    {
-        rt_thread_startup(tid);
-    }
-}
-
 #else
 
 void sim_ui_start(void)
 {
     rt_kprintf("[UI] LVGL not enabled in rtconfig.h.\n");
+}
+
+void sim_ui_loop(void)
+{
+    while (1)
+    {
+        rt_thread_mdelay(1000);
+    }
 }
 
 #endif
