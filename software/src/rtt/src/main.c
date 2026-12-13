@@ -4,6 +4,7 @@
 #include "stdio.h"
 #include "string.h"
 #include "stdlib.h"
+#include "sim_ui.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "msh.h"
@@ -209,6 +210,7 @@ int main(void)
     }
 #endif
 
+    sim_ui_start();
     rt_kprintf("SF32LB525_UC6 Firmware Booted.\n");
 
     while (1)
