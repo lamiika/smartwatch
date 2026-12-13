@@ -4,13 +4,9 @@
 #include <stdlib.h>
 #include "sim_ui.h"
 
-#if defined(PKG_USING_LITTLEVGL2RTT) || defined(PKG_USING_LVGL) || defined(BSP_USING_LVGL) || defined(LVGL_V7) || defined(LVGL_V8) || defined(LVGL_V9)
+#if defined(PKG_USING_LITTLEVGL2RTT) || defined(PKG_USING_LVGL) || defined(BSP_USING_LVGL) || defined(LVGL_V7) || defined(LVGL_V8)
 
-#if defined(LV_LVGL_H_INCLUDE_SIMPLE)
 #include "lvgl.h"
-#else
-#include "lvgl/lvgl.h"
-#endif
 
 extern rt_err_t littlevgl2rtt_init(const char *name);
 
@@ -44,7 +40,7 @@ static void apply_screen_color(int idx)
 
     if (g_scr_bg != NULL)
     {
-#if defined(LVGL_VERSION_MAJOR) && (LVGL_VERSION_MAJOR == 7)
+#if defined(LVGL_V7)
         lv_obj_set_style_local_bg_color(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(g_colors[idx].hex));
 #else
         lv_obj_set_style_bg_color(g_scr_bg, lv_color_hex(g_colors[idx].hex), LV_PART_MAIN);
@@ -59,7 +55,7 @@ static void apply_screen_color(int idx)
 static void ui_build_screen(void)
 {
     g_scr_bg = lv_scr_act();
-#if defined(LVGL_VERSION_MAJOR) && (LVGL_VERSION_MAJOR == 7)
+#if defined(LVGL_V7)
     lv_obj_set_style_local_bg_opa(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, LV_OPA_COVER);
     lv_obj_set_style_local_bg_color(g_scr_bg, LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(g_colors[0].hex));
     g_lbl_color = lv_label_create(g_scr_bg, NULL);
@@ -141,7 +137,7 @@ static void ui_thread_entry(void *parameter)
             ui_update_simulated_sensors(now_ms / 1000);
         }
 
-#if defined(LVGL_VERSION_MAJOR) && (LVGL_VERSION_MAJOR == 7)
+#if defined(LVGL_V7)
         lv_task_handler();
 #else
         lv_timer_handler();
