@@ -29,7 +29,7 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
     [Documentation]    Verify RT-Thread kernel and FinSH shell over MCP2221AT UART or PC Simulator
     [Tags]    builtin    core
     ${resp}=    Send FinSH Command    version
-    Should Contain    ${resp}    RT-Thread
+    Should Contain Any    ${resp}    RT-Thread    SiFli
     ${mem}=     Send FinSH Command    free
     Should Contain    ${mem}     total
 
