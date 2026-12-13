@@ -91,7 +91,17 @@ static void ui_thread_entry(void *parameter)
 {
     (void)parameter;
 
-    littlevgl2rtt_init("lcd");
+    /* Wait for BSP LCD driver ("lcd") to finish registering */
+    while (rt_device_find("lcd") == RT_NULL)
+    {
+        rt_thread_mdelay(20);
+    }
+
+    if (littlevgl2rtt_init("lcd") != RT_EOK)
+    {
+        rt_kprintf("[UI] littlevgl2rtt_init(\"lcd\") failed!\n");
+        return;
+    }
 
     ui_build_screen();
 
@@ -142,7 +152,7 @@ MSH_CMD_EXPORT_ALIAS(cmd_screen_color, screen_color, Get or set simulated screen
 
 void sim_ui_start(void)
 {
-    rt_thread_t tid = rt_thread_create("lvgl_ui", ui_thread_entry, RT_NULL, 8192, 15, 10);
+    rt_thread_t tid = rt_thread_create("lvgl_ui", ui_thread_entry, RT_NULL, 8192, 21, 10);
     if (tid != RT_NULL)
     {
         rt_thread_startup(tid);
