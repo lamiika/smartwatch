@@ -16,14 +16,14 @@ menuconfig:
 
 .PHONY: debian
 debian: SiFli-SDK probe-rs
-	sh ./debian-depends-install.sh
+	sh ./debian-depends.sh
 
 .PHONY: probe-rs
 probe-rs:
 	cargo install probe-rs-tools
 
 .PHONY: install
-install: depends-debian SiFli-SDK
+install: debian SiFli-SDK
 	cd SiFli-SDK && ./install.sh
 
 .PHONY: update
