@@ -15,7 +15,7 @@ ${SIM_HANDLE}        sim_proc
 
 ${SERIAL_PORT}       COM3                # MCP2221AT-I/ML on PA18/PA19
 ${BAUD_RATE}         1000000             # Standard SiFli-SDK FinSH console baud rate
-${PROMPT}            msh >
+${PROMPT}            msh />
 ${TIMEOUT}           5s
 
 # RT-Thread Device Names
