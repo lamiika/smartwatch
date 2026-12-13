@@ -6,9 +6,8 @@
 
 #if defined(PKG_USING_LITTLEVGL2RTT) || defined(PKG_USING_LVGL) || defined(BSP_USING_LVGL)
 
+#include "littlevgl2rtt.h"
 #include "lvgl.h"
-
-extern rt_err_t littlevgl2rtt_init(const char *name);
 
 typedef struct
 {
@@ -91,12 +90,6 @@ static void ui_thread_entry(void *parameter)
 {
     (void)parameter;
 
-    /* Wait for BSP LCD driver ("lcd") to finish registering */
-    while (rt_device_find("lcd") == RT_NULL)
-    {
-        rt_thread_mdelay(20);
-    }
-
     if (littlevgl2rtt_init("lcd") != RT_EOK)
     {
         rt_kprintf("[UI] littlevgl2rtt_init(\"lcd\") failed!\n");
@@ -126,8 +119,8 @@ static void ui_thread_entry(void *parameter)
             ui_update_simulated_sensors(now_ms / 1000);
         }
 
-        lv_timer_handler();
-        rt_thread_mdelay(10);
+        uint32_t ms = lv_task_handler();
+        rt_thread_mdelay(ms > 0 ? ms : 10);
     }
 }
 
