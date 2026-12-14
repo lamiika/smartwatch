@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontSize 13
+skinparam padding 14
+skinparam nodesep 35
+skinparam ranksep 55
+
+rectangle "<b>1. Sources & Board Config</b>\n• main.c & drv_*.c\n• SConscript & rtconfig.h\n• sf32lb52-custom pinmux" as S1 #E2E8F0
+
+rectangle "<b>2. Dual-Toolchain Build (SCons)</b>\n• ARM Target: arm-none-eabi-gcc\n• PC Simulator: MinGW / GCC\n• Resolves SDK HAL & linker scripts" as S2 #DBEAFE
+
+rectangle "<b>3. Compiled Artifacts</b>\n• ARM: build_sf32lb52-custom_hcpu\n  (.elf / .bin + bootloader + ftab)\n• Sim: build_pc_hcpu/main.exe" as S3 #DCFCE7
+
+rectangle "<b>4. Smoke Verification</b>\n• Python + Robot Framework\n• Sim: stdio pipe (TARGET=sim)\n• HW: Serial UART @ 1 Mbps (TARGET=hw)" as S4 #FEF3C7
+
+S1 --> S2 : scons --board=...
+S2 --> S3 : Compile & Link
+S3 --> S4 : Run 14 smoke tests
+S4 -[#DC2626,dashed]-> S1 : Fix build / test errors
+@enduml
+

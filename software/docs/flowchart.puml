@@ -1,0 +1,75 @@
+@startuml
+title SF32LB525_UC6 Program Execution State Machine (main.c)
+
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontSize 13
+skinparam state {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontName sans-serif
+}
+
+[*] --> BootInit : Power-On / main() entry
+
+state "1. Sequential Driver Initialization" as BootInit #E2E8F0 {
+  [*] --> InitPower
+  InitPower --> InitActuators : drv_74hc595_init()\n(Shadow = 0x08, Q3 DBG_RST_N = 1)
+  InitActuators --> InitComms : drv_haptics_init()\ndrv_gnss_init()\ndrv_buttons_init()
+  InitComms --> InitUiRadio : drv_audio_init()\ndrv_sensors_init() (Q1 = 1)\ndrv_display_init()\ndrv_ble_init()
+  InitUiRadio --> [*] : Print "SF32LB525_UC6 Firmware Booted."
+}
+
+state TargetBuild <<choice>>
+BootInit --> TargetBuild
+
+TargetBuild --> SimRuntime : #if PC_SIMULATOR / _WIN32
+TargetBuild --> HwRuntime : #else (Target ARM Hardware)
+
+state "2A. PC Simulator Runtime" as SimRuntime #DBEAFE {
+  state "sim_in Thread (Stdin Pipe)" as SimPipe {
+    [*] --> WaitStdin : setvbuf(_IONBF) & start thread
+    WaitStdin --> ExecMsh : fgets(line) != NULL
+    ExecMsh --> PrintPrompt : msh_exec(line)
+    PrintPrompt --> WaitStdin : Print "msh />" & fflush(stdout)
+  }
+  --
+  state "Main Thread (UI Loop)" as SimUI {
+    [*] --> StartUI : sim_ui_start()
+    StartUI --> LoopUI : sim_ui_loop()
+    LoopUI --> LoopUI : Process UI events
+  }
+}
+
+state "2B. Target Hardware Runtime" as HwRuntime #DCFCE7 {
+  [*] --> SchedulerIdle : main() returns 0\n(RT-Thread scheduler active)
+  SchedulerIdle --> UartCmd : UART RX @ 1,000,000 baud
+  UartCmd --> SchedulerIdle : msh_exec() & print "msh />"
+}
+
+SimRuntime --> CommandDispatch : MSH command invoked
+HwRuntime --> CommandDispatch : MSH command invoked
+
+state "3. FinSH Command & Safety Guard Execution" as CommandDispatch #FEF3C7 {
+  state CmdRoute <<choice>>
+  [*] --> CmdRoute
+
+  CmdRoute --> CmdSR : sr_write <mask>
+  CmdRoute --> CmdPWM : haptics_pwm <cmd>
+  CmdRoute --> CmdSmoke : display_test / gnss_test /\naudio_test / ble_status
+  CmdRoute --> CmdSimMock : [SIM] sf / pin / i2c / sensor / pwm
+
+  CmdSR : Verify bit 3 (Q3) == 1\nUpdate 74HC595 or return ERR
+  CmdPWM : Verify duty <= 90%\nSet PWM2 CH2 & Q4 or return error
+  CmdSmoke : Run driver check & print output
+  CmdSimMock : Return simulated peripheral state
+
+  CmdSR --> [*]
+  CmdPWM --> [*]
+  CmdSmoke --> [*]
+  CmdSimMock --> [*]
+}
+
+CommandDispatch --> SimRuntime : Return to FinSH prompt
+CommandDispatch --> HwRuntime : Return to FinSH prompt
+@enduml

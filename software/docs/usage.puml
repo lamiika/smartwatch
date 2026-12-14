@@ -1,0 +1,61 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam packageStyle rectangle
+skinparam defaultFontSize 13
+
+title SF32LB525_UC6 Board — User & Tester Interaction Use Case Diagram
+
+actor "Developer / Tester" as User
+actor "CI Runner\n(Robot Framework)" as CI
+
+rectangle "SF32LB525_UC6 Board Interface (FinSH & Physical I/O)" {
+
+  package "Available FinSH Shell Commands (Current Firmware)" {
+    usecase "Toggle Peripheral Power Rails\n(sr_write <mask>)" as UC_SR
+    usecase "Control & Clamp LRA Haptics\n(haptics_pwm set/enable/disable)" as UC_HAP
+    usecase "Read GNSS NMEA Stream\n(gnss_test)" as UC_GNSS
+    usecase "Test Speaker & PDM Mic\n(audio_test)" as UC_AUD
+    usecase "Check BLE 5.2 Controller\n(ble_status)" as UC_BLE
+    usecase "Run Display Init Hook\n(display_test)" as UC_DISP_CMD
+    usecase "Inspect OS, Flash, GPIO & I2C\n(version, free, sf, pin, i2c, sensor)" as UC_SYS
+  }
+
+  package "Physical & Simulator User Interfaces" {
+    usecase "Interact with PC Simulator Window\n(sim_ui LVGL Desktop View)" as UC_SIM_UI
+    usecase "Press Physical Buttons\n(SW1–SW5)" as UC_BTN
+  }
+
+  package "Pending Physical Board Verification (Delayed Hardware)" #FEF2F2 {
+    usecase "Verify Physical AMOLED Panel\n(CO5300 Visual & Touch Test)" as UC_LCD_HW
+    usecase "Verify Live RF, Audio & Sensor Silicon\n(Antenna, Speaker, GPS Fix)" as UC_SILICON_HW
+  }
+}
+
+' User Interactions
+User --> UC_SR
+User --> UC_HAP
+User --> UC_GNSS
+User --> UC_AUD
+User --> UC_BLE
+User --> UC_DISP_CMD
+User --> UC_SYS
+User --> UC_SIM_UI
+User --> UC_BTN
+
+' Automated CI Interactions
+CI --> UC_SR
+CI --> UC_HAP
+CI --> UC_GNSS
+CI --> UC_AUD
+CI --> UC_BLE
+CI --> UC_DISP_CMD
+CI --> UC_SYS
+
+' Pending Hardware Dependencies
+UC_DISP_CMD ..> UC_LCD_HW : "<<extend>>\n(Awaiting physical PCB)"
+UC_GNSS ..> UC_SILICON_HW : "<<extend>>\n(Awaiting physical PCB)"
+UC_AUD ..> UC_SILICON_HW : "<<extend>>\n(Awaiting physical PCB)"
+@enduml
+
