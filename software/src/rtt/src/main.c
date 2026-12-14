@@ -8,6 +8,7 @@
 #include "drv_haptics.h"
 #include "drv_gnss.h"
 #include "drv_buttons.h"
+#include "drv_audio.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
@@ -83,6 +84,18 @@ static int cmd_audio_test(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
+    int16_t pcm_buf[32] = {0};
+
+    if (drv_audio_speaker_enable() != RT_EOK)
+    {
+        rt_kprintf("ERR: PAM8013AKR enable failed\n");
+        return -1;
+    }
+
+    rt_size_t samples = drv_audio_mic_read_s16(pcm_buf, 32);
+    drv_audio_hpf_process_s16(pcm_buf, samples);
+    drv_audio_speaker_disable();
+
     rt_kprintf("PAM8013AKR enabled, 300Hz+ HPF active, IM68D121 PDM mic sampled -> OK\n");
     return 0;
 }
@@ -219,6 +232,7 @@ int main(void)
     drv_haptics_init();
     drv_gnss_init();
     drv_buttons_init();
+    drv_audio_init();
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
