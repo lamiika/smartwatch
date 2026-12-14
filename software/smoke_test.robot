@@ -22,7 +22,7 @@ ${TIMEOUT}           5s
 ${I2C_SENSOR_BUS}    i2c1                # PA29 (SCL) / PA30 (SDA)
 ${I2C_TOUCH_BUS}     i2c2                # PA41 (SDA) / PA42 (SCL)
 ${PWM_LRA_DEV}       pwm2                # PA20 (DRV8601DRBR PWM input)
-${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
+${PWM_LRA_CH}        2                   # GPTIM1_CH2 mapped to PA20 in bsp_pinmux.c
 
 *** Test Cases ***
 01. Verify System Boot And FinSH Console (Built-in)
@@ -70,15 +70,15 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
     ${list}=    Send FinSH Command    sensor list
     Should Contain Any    ${list}    mag    baro    acce    gyro
 
-07. Verify LRA Haptics PWM Output (Built-in)
+07. Verify LRA Haptics PWM Output (Custom FinSH Hook)
     [Documentation]    Verify 240 kHz PWM on PA20 (4166 ns period, 2083 ns pulse = 50% duty, <=90% limit)
-    [Tags]    builtin    pwm    haptics
-    ${set}=    Send FinSH Command    pwm set ${PWM_LRA_DEV} ${PWM_LRA_CH} 4166 2083
+    [Tags]    custom    pwm    haptics
+    ${set}=    Send FinSH Command    haptics_pwm set ${PWM_LRA_DEV} ${PWM_LRA_CH} 4166 2083
     Should Not Contain    ${set}    error
-    ${en}=     Send FinSH Command    pwm enable ${PWM_LRA_DEV} ${PWM_LRA_CH}
+    ${en}=     Send FinSH Command    haptics_pwm enable ${PWM_LRA_DEV} ${PWM_LRA_CH}
     Should Not Contain    ${en}     error
     Sleep    0.2s
-    Send FinSH Command    pwm disable ${PWM_LRA_DEV} ${PWM_LRA_CH}
+    Send FinSH Command    haptics_pwm disable ${PWM_LRA_DEV} ${PWM_LRA_CH}
 
 08. Verify 74HC595 Shift Register Power Rails (Custom FinSH Hook)
     [Documentation]    Toggle Q1-Q7 via PA31(DS)/PA32(STCP)/PA33(SHCP) while keeping Q3 (DBG_RST_N) HIGH
@@ -113,7 +113,7 @@ ${PWM_LRA_CH}        1                   # PWM channel mapped to PA20
 13. Verify LRA Duty Cycle Hardware Clamp Rejection (Safety Spec)
     [Documentation]    Verify driver rejects >90% duty cycle (e.g., 95% = 3958/4166 ns) per DRV8601DRBR spec
     [Tags]    safety    pwm    haptics
-    ${resp}=    Send FinSH Command    pwm set ${PWM_LRA_DEV} ${PWM_LRA_CH} 4166 3958
+    ${resp}=    Send FinSH Command    haptics_pwm set ${PWM_LRA_DEV} ${PWM_LRA_CH} 4166 3958
     Should Contain    ${resp}    error
 
 14. Verify 74HC595 Rejects Clearing Q3 DBG_RST_N (Safety Spec)

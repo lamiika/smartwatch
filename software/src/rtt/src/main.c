@@ -36,6 +36,57 @@ static int cmd_sr_write(int argc, char **argv)
 }
 MSH_CMD_EXPORT_ALIAS(cmd_sr_write, sr_write, Write bitmask to 74HC595 shift register);
 
+static int cmd_haptics_pwm(int argc, char **argv)
+{
+    if (argc < 2)
+    {
+        rt_kprintf("Usage: haptics_pwm <set|enable|disable> ...\n");
+        return -1;
+    }
+
+    if (strcmp(argv[1], "set") == 0)
+    {
+        if (argc < 6)
+        {
+            rt_kprintf("Usage: haptics_pwm set <dev> <ch> <period_ns> <pulse_ns>\n");
+            return -1;
+        }
+
+        uint32_t period = (uint32_t)strtoul(argv[4], NULL, 0);
+        uint32_t pulse  = (uint32_t)strtoul(argv[5], NULL, 0);
+
+        if (drv_haptics_set_raw(period, pulse) != RT_EOK)
+        {
+            rt_kprintf("error: duty cycle exceeds 90%% LRA safety limit\n");
+            return -1;
+        }
+
+        rt_kprintf("pwm set %s ch%s period=%lu pulse=%lu OK\n",
+                   argv[2], argv[3], (unsigned long)period, (unsigned long)pulse);
+        return 0;
+    }
+    else if (strcmp(argv[1], "enable") == 0)
+    {
+        if (drv_haptics_enable() != RT_EOK)
+        {
+            rt_kprintf("error: haptics enable failed\n");
+            return -1;
+        }
+        rt_kprintf("pwm enabled\n");
+        return 0;
+    }
+    else if (strcmp(argv[1], "disable") == 0)
+    {
+        drv_haptics_disable();
+        rt_kprintf("pwm disabled\n");
+        return 0;
+    }
+
+    rt_kprintf("error: unknown subcommand %s\n", argv[1]);
+    return -1;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_haptics_pwm, haptics_pwm, Control DRV8601 LRA haptics with 90% safety clamp);
+
 static int cmd_display_test(int argc, char **argv)
 {
     (void)argc;
@@ -171,32 +222,7 @@ MSH_CMD_EXPORT_ALIAS(sim_sensor, sensor, [SIM] RT-Thread sensor framework comman
 
 static int sim_pwm(int argc, char **argv)
 {
-    if (argc >= 2)
-    {
-        if (strcmp(argv[1], "set") == 0 && argc >= 6)
-        {
-            uint32_t period = (uint32_t)strtoul(argv[4], NULL, 0);
-            uint32_t pulse  = (uint32_t)strtoul(argv[5], NULL, 0);
-            if (drv_haptics_set_raw(period, pulse) != RT_EOK)
-            {
-                rt_kprintf("error: duty cycle exceeds 90%% LRA safety limit\n");
-                return -1;
-            }
-            rt_kprintf("pwm set %s ch%s period=%lu pulse=%lu OK\n",
-                       argv[2], argv[3], (unsigned long)period, (unsigned long)pulse);
-        }
-        else if (strcmp(argv[1], "enable") == 0)
-        {
-            drv_haptics_enable();
-            rt_kprintf("pwm enabled\n");
-        }
-        else if (strcmp(argv[1], "disable") == 0)
-        {
-            drv_haptics_disable();
-            rt_kprintf("pwm disabled\n");
-        }
-    }
-    return 0;
+    return cmd_haptics_pwm(argc, argv);
 }
 MSH_CMD_EXPORT_ALIAS(sim_pwm, pwm, [SIM] PWM test command);
 
