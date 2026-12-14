@@ -10,6 +10,8 @@
 #include "drv_buttons.h"
 #include "drv_audio.h"
 #include "drv_sensors.h"
+#include "drv_display.h"
+#include "drv_ble.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
@@ -92,6 +94,13 @@ static int cmd_display_test(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
+
+    if (drv_display_init() != RT_EOK || !drv_display_is_ready())
+    {
+        rt_kprintf("ERR: CO5300 display init failed\n");
+        return -1;
+    }
+
     rt_kprintf("CO5300 QSPI display (GLO132-D-M2003) initialized -> OK\n");
     return 0;
 }
@@ -157,6 +166,13 @@ static int cmd_ble_status(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
+
+    if (drv_ble_init() != RT_EOK || !drv_ble_is_ready())
+    {
+        rt_kprintf("ERR: BLE 5.2 Stack initialization failed\n");
+        return -1;
+    }
+
     rt_kprintf("BLE 5.2 Stack: Initialized | Advertising Ready\n");
     return 0;
 }
@@ -267,6 +283,8 @@ int main(void)
     drv_buttons_init();
     drv_audio_init();
     drv_sensors_init();
+    drv_display_init();
+    drv_ble_init();
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
