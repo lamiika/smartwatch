@@ -54,14 +54,14 @@ podman-build:
 	podman run --rm \
 		-e UV_OFFLINE=1 \
 		-v $(PWD):/workspace:Z $(IMAGE) \
-		bash -c "source ./SiFli-SDK/export.sh --offline && make update build"
+		bash -c "source ./SiFli-SDK/export.sh --offline && make clean update build"
 
 .PHONY: podman-menuconfig
 podman-menuconfig:
 	podman run --rm -it \
 		-e UV_OFFLINE=1 \
 		-v $(PWD):/workspace:Z $(IMAGE) \
-		bash -c "source ./SiFli-SDK/export.sh --offline && make update menuconfig"
+		bash -c "source ./SiFli-SDK/export.sh --offline && make clean update menuconfig"
 
 .PHONY: podman-flash
 podman-flash:
