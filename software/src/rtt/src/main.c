@@ -4,9 +4,10 @@
 #include "stdio.h"
 #include "string.h"
 #include "stdlib.h"
-#include "sim_ui.h"
+#include "drv_74hc595.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
+#include "sim_ui.h"
 #include "msh.h"
 #endif
 
@@ -20,13 +21,13 @@ static int cmd_sr_write(int argc, char **argv)
 
     uint8_t mask = (uint8_t)strtol(argv[1], NULL, 0);
 
-    if ((mask & 0x08) == 0)
+    if (drv_74hc595_write(mask) != RT_EOK)
     {
         rt_kprintf("ERR: Q3 (DBG_RST_N) cleared!\n");
         return -1;
     }
 
-    rt_kprintf("74HC595 shadow updated: 0x%02X -> OK\n", mask);
+    rt_kprintf("74HC595 shadow updated: 0x%02X -> OK\n", drv_74hc595_get_shadow());
     return 0;
 }
 MSH_CMD_EXPORT_ALIAS(cmd_sr_write, sr_write, Write bitmask to 74HC595 shift register);
@@ -181,6 +182,8 @@ static void sim_pipe_stdin_entry(void *parameter)
 
 int main(void)
 {
+    drv_74hc595_init();
+
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
     setvbuf(stdin, NULL, _IONBF, 0);
