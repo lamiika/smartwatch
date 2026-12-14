@@ -9,6 +9,7 @@
 #include "drv_gnss.h"
 #include "drv_buttons.h"
 #include "drv_audio.h"
+#include "drv_sensors.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
@@ -203,7 +204,13 @@ static int sim_i2c(int argc, char **argv)
         }
         else if (strcmp(argv[2], "i2c1") == 0)
         {
-            rt_kprintf("Probing i2c1: found devices at 0x14 0x46 0x57 0x6a\n");
+            uint8_t mask = drv_sensors_get_detected_mask();
+            rt_kprintf("Probing i2c1: found devices at");
+            if (mask & SENSOR_FOUND_BMM350)   rt_kprintf(" 0x14");
+            if (mask & SENSOR_FOUND_BMP581)   rt_kprintf(" 0x46");
+            if (mask & SENSOR_FOUND_MAX30101) rt_kprintf(" 0x57");
+            if (mask & SENSOR_FOUND_LSM6DSV)  rt_kprintf(" 0x6a");
+            rt_kprintf("\n");
         }
     }
     return 0;
@@ -259,6 +266,7 @@ int main(void)
     drv_gnss_init();
     drv_buttons_init();
     drv_audio_init();
+    drv_sensors_init();
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
