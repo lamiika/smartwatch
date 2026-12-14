@@ -6,72 +6,36 @@ RT-Thread firmware and Hardware Abstraction Layer (HAL) for the **SF32LB525_UC6*
 
 ## Architecture & Execution Flow
 
-```plantuml
-@startuml
-title SF32LB525_UC6 Firmware Execution & Driver Architecture
+```mermaid
+flowchart TD
+    Start([Start: main]) --> Init1["drv_74hc595_init()<br/>(PA31-PA33 shift register, default 0x08 -> Q3 DBG_RST_N=1)"]
+    Init1 --> Init2["drv_haptics_init()<br/>(PWM2 CH2 @ 240 kHz, Q4 LRA_EN=0)"]
+    Init2 --> Init3["drv_gnss_init()<br/>(UART2 @ 9600 baud, Q5-Q7 off)"]
+    Init3 --> Init4["drv_buttons_init()<br/>(SW1 PA34 pull-down, SW2-SW5 PA35-PA38 pull-up)"]
+    Init4 --> Init5["drv_audio_init()<br/>(PAM8013AKR Q2 off, 300 Hz HPF reset, PDM1 mic)"]
+    Init5 --> Init6["drv_sensors_init()<br/>(Q1 I2C1 pull-ups on, probe & register BMM350/BMP581/MAX30101/LSM6DSV)"]
+    Init6 --> Init7["drv_display_init()<br/>(PA9 load switch -> PA1 VCI -> PA0 reset -> CO5300 LCD)"]
+    Init7 --> Init8["drv_ble_init()<br/>(Enable SiFli BLE 5.2 stack)"]
 
-start
+    Init8 --> SimCheck{"PC Simulator Build?<br/>(BSP_USING_PC_SIMULATOR / _WIN32)"}
 
-partition "1. Hardware & Driver Initialization (main.c)" {
-  :drv_74hc595_init()\n(PA31-PA33 shift register, default 0x08 -> Q3 DBG_RST_N=1);
-  :drv_haptics_init()\n(PWM2 CH2 @ 240 kHz, Q4 LRA_EN=0);
-  :drv_gnss_init()\n(UART2 @ 9600 baud, Q5-Q7 power rails off);
-  :drv_buttons_init()\n(SW1 PA34 pull-down, SW2-SW5 PA35-PA38 pull-up);
-  :drv_audio_init()\n(PAM8013AKR Q2 off, 300 Hz HPF reset, PDM1 mic);
-  :drv_sensors_init()\n(Q1 I2C1 pull-ups on, probe & register BMM350/BMP581/MAX30101/LSM6DSV);
-  :drv_display_init()\n(PA9 load switch -> PA1 VCI -> PA0 reset -> CO5300 LCD);
-  :drv_ble_init()\n(Enable SiFli BLE 5.2 stack);
-}
+    SimCheck -- Yes --> SimSetup["Disable stdio buffering (setvbuf _IONBF)<br/>Spawn 'sim_in' thread<br/>Print 'SF32LB525_UC6 Firmware Booted.'"]
+    SimSetup --> SimIn["sim_in Thread:<br/>Read stdin line -> msh_exec() -> print 'msh />'"]
+    SimSetup --> SimUI["Main Thread:<br/>sim_ui_start() -> sim_ui_loop()"]
 
-if (PC Simulator Build?\n(BSP_USING_PC_SIMULATOR / SOC_SIMULATOR / _WIN32)) then (Yes)
-  :Disable stdout/stdin buffering (setvbuf _IONBF);
-  :Spawn "sim_in" thread (sim_pipe_stdin_entry);
-  :Print "SF32LB525_UC6 Firmware Booted.";
+    SimCheck -- No (Target HW) --> HwBoot["Print 'SF32LB525_UC6 Firmware Booted.'<br/>Return from main() -> RT-Thread FinSH UART active"]
 
-  fork
-    partition "sim_in Thread (Stdin Pipe)" {
-      while (fgets(line, stdin) != NULL?) is (Line received)
-        :Strip trailing CR/LF;
-        if (Line not empty?) then (Yes)
-          :msh_exec(line);
-        endif
-        :Print "msh />" & fflush(stdout);
-      endwhile (EOF)
-    }
-  fork again
-    partition "Main Thread (UI Loop)" {
-      :sim_ui_start();
-      :sim_ui_loop();
-    }
-  end fork
-else (No - Target Hardware)
-  :Print "SF32LB525_UC6 Firmware Booted.";
-  :Return from main()\n(RT-Thread scheduler & FinSH UART console active);
-endif
+    subgraph FinSH ["FinSH Shell & Hardware Safety Guards (MSH)"]
+        CmdSR["sr_write &lt;mask&gt;"] --> CheckQ3{"Bit 3 (Q3 DBG_RST_N) == 1?"}
+        CheckQ3 -- Yes --> SROk["Update 74HC595 shadow & shift out"]
+        CheckQ3 -- No --> SRErr["Reject with ERR (keeps USB-UART alive)"]
 
-partition "2. FinSH Shell & Safety Guards (MSH)" {
-  split
-    :sr_write <mask>;
-    if (Bit 3 (Q3 DBG_RST_N) == 1?) then (Yes)
-      :Update 74HC595 shadow & shift out;
-    else (No)
-      :Reject with ERR (keeps USB-UART bridge alive);
-    endif
-  split again
-    :haptics_pwm <set|enable|disable>;
-    if (Duty cycle <= 90%?) then (Yes)
-      :Configure PWM2 CH2 & gate SR_Q4;
-    else (No)
-      :Reject with error (DRV8601 safety limit);
-    endif
-  split again
-    :display_test / gnss_test / audio_test / ble_status;
-    :Execute respective hardware/simulator smoke test;
-  end split
-}
+        CmdHap["haptics_pwm &lt;set|enable|disable&gt;"] --> CheckDuty{"Duty cycle &lt;= 90%?"}
+        CheckDuty -- Yes --> HapOk["Configure PWM2 CH2 & gate SR_Q4"]
+        CheckDuty -- No --> HapErr["Reject with error (DRV8601 safety limit)"]
 
-stop
-@enduml
+        CmdTests["display_test / gnss_test / audio_test / ble_status"] --> RunTests["Execute respective driver smoke test"]
+    end
 ```
 
 ---
@@ -113,4 +77,3 @@ robot -d logs smoke_test.robot
 # Run against physical board on COM3
 robot -d logs -v TARGET:hw -v SERIAL_PORT:COM3 smoke_test.robot
 ```
-
