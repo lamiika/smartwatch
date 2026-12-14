@@ -16,6 +16,8 @@
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
 #include "msh.h"
+#else
+#include "rtdevice.h"
 #endif
 
 static int cmd_sr_write(int argc, char **argv)
@@ -273,10 +275,27 @@ static void sim_pipe_stdin_entry(void *parameter)
     }
 }
 
+#else
+
+static void set_console_baudrate(rt_uint32_t baud)
+{
+    rt_device_t dev = rt_console_get_device();
+    if (dev != RT_NULL)
+    {
+        struct serial_configure cfg = RT_SERIAL_CONFIG_DEFAULT;
+        cfg.baud_rate = baud;
+        rt_device_control(dev, RT_DEVICE_CTRL_CONFIG, &cfg);
+    }
+}
+
 #endif
 
 int main(void)
 {
+#if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
+    //set_console_baudrate(BAUD_RATE_115200);
+#endif
+
     drv_74hc595_init();
     drv_haptics_init();
     drv_gnss_init();

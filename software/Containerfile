@@ -50,5 +50,8 @@ RUN pipx install uv
 COPY SiFli-SDK ${SIFLI_SDK_PATH}
 RUN cd ${SIFLI_SDK_PATH} && ./install.sh
 
+RUN apt-get update && apt-get install -y --no-install-recommends minicom
+RUN printf "pu rtscts           No\npu xonxoff          No\npu addcarreturn     Yes\npu linewrap         Yes\n" > /etc/minicom/minirc.sifli
+
 WORKDIR /workspace
 CMD ["bash"]

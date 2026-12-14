@@ -4,6 +4,8 @@ CUSTOMER=$(PWD)/customer/boards/ # cannot be used without making paths not relat
 
 IMAGE ?= sf32lb52-dev
 SERIAL_PORT ?= /dev/ttyACM0
+BAUDRATE ?= 1000000
+BAUDRATE ?= 115200
 BOARD := sf32lb52-custom
 PROJECT_DIR := src/rtt/project
 BUILD_OUT := $(PROJECT_DIR)/build_$(BOARD)_hcpu
@@ -19,6 +21,10 @@ build:
 .PHONY: menuconfig
 menuconfig:
 	cd $(PROJECT_DIR) && scons --board=$(BOARD) --menuconfig
+
+.PHONY: minicom
+minicom:
+	minicom -D $(SERIAL_PORT) -b $(BAUDRATE) -o -w
 
 .PHONY: debian
 debian: SiFli-SDK probe-rs
@@ -41,7 +47,7 @@ clean:
 	rm -rvf SiFli-SDK/customer/boards/$(BOARD)*
 
 SiFli-SDK:
-	git clone --recursive -b release/v2.4 https://github.com@
+	git clone --recursive -b release/v2.4 https://github.com
 
 # --- Podman CI Targets ---
 
@@ -71,3 +77,12 @@ podman-flash:
 		-e UV_OFFLINE=1 \
 		-v $(PWD):/workspace:Z $(IMAGE) \
 		bash -c "source ./SiFli-SDK/export.sh --offline && ./$(BUILD_OUT)/uart_download.sh -p $(SERIAL_PORT)"
+
+.PHONY: podman-minicom
+podman-minicom:
+	podman run --rm -it \
+		--device=$(SERIAL_PORT):$(SERIAL_PORT) \
+		--group-add=keep-groups \
+		-e TERM=$(TERM) \
+		$(IMAGE) \
+		minicom -D $(SERIAL_PORT) -b $(BAUDRATE) -o -w sifli
