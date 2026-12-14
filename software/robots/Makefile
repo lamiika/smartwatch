@@ -3,7 +3,7 @@
 .PHONY: run
 run:
 	. ./venv/bin/activate
-	robot -d logs main.robot
+	robot -d logs hello_world.robot
 
 .PHONY: install
 install: venv
