@@ -7,6 +7,7 @@
 #include "drv_74hc595.h"
 #include "drv_haptics.h"
 #include "drv_gnss.h"
+#include "drv_buttons.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
@@ -112,7 +113,9 @@ static int sim_pin(int argc, char **argv)
 {
     if (argc >= 3 && strcmp(argv[1], "read") == 0)
     {
-        rt_kprintf("%s: 1\n", argv[2]);
+        uint8_t pin = (uint8_t)strtoul(argv[2], NULL, 0);
+        int val = drv_buttons_read_raw_pin(pin);
+        rt_kprintf("%s: %d\n", argv[2], val);
     }
     else if (argc >= 3 && strcmp(argv[1], "mode") == 0)
     {
@@ -215,6 +218,7 @@ int main(void)
     drv_74hc595_init();
     drv_haptics_init();
     drv_gnss_init();
+    drv_buttons_init();
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
