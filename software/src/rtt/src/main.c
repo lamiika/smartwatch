@@ -6,6 +6,7 @@
 #include "stdlib.h"
 #include "drv_74hc595.h"
 #include "drv_haptics.h"
+#include "drv_gnss.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
@@ -46,8 +47,33 @@ static int cmd_gnss_test(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
-    rt_kprintf("$GNGGA,123519.00,6214.50,N,02544.80,E,1,08,0.9,105.0,M,20.0,M,,*6A\n");
-    rt_kprintf("$GNRMC,123519.00,A,6214.50,N,02544.80,E,0.00,0.00,131226,,,A*71\n");
+    char line1[128] = {0};
+    char line2[128] = {0};
+
+    if (drv_gnss_power_on() != RT_EOK)
+    {
+        rt_kprintf("ERR: GNSS power on failed\n");
+        return -1;
+    }
+
+    rt_size_t len1 = drv_gnss_read_nmea_line(line1, sizeof(line1), 1500);
+    rt_size_t len2 = drv_gnss_read_nmea_line(line2, sizeof(line2), 1500);
+
+    if (len1 == 0 && len2 == 0)
+    {
+        rt_kprintf("ERR: No NMEA data received from MAX-M10M\n");
+        return -1;
+    }
+
+    if (len1 > 0)
+    {
+        rt_kprintf("%s\n", line1);
+    }
+    if (len2 > 0)
+    {
+        rt_kprintf("%s\n", line2);
+    }
+
     return 0;
 }
 MSH_CMD_EXPORT_ALIAS(cmd_gnss_test, gnss_test, Read NMEA output from MAX-M10M GNSS);
@@ -188,6 +214,7 @@ int main(void)
 {
     drv_74hc595_init();
     drv_haptics_init();
+    drv_gnss_init();
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
