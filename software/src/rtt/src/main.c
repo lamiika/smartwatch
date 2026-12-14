@@ -5,6 +5,7 @@
 #include "string.h"
 #include "stdlib.h"
 #include "drv_74hc595.h"
+#include "drv_haptics.h"
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
@@ -132,21 +133,24 @@ static int sim_pwm(int argc, char **argv)
     {
         if (strcmp(argv[1], "set") == 0 && argc >= 6)
         {
-            long period = atol(argv[4]);
-            long pulse  = atol(argv[5]);
-            if (period > 0 && ((double)pulse / (double)period) > 0.90)
+            uint32_t period = (uint32_t)strtoul(argv[4], NULL, 0);
+            uint32_t pulse  = (uint32_t)strtoul(argv[5], NULL, 0);
+            if (drv_haptics_set_raw(period, pulse) != RT_EOK)
             {
                 rt_kprintf("error: duty cycle exceeds 90%% LRA safety limit\n");
                 return -1;
             }
-            rt_kprintf("pwm set %s ch%s period=%ld pulse=%ld OK\n", argv[2], argv[3], period, pulse);
+            rt_kprintf("pwm set %s ch%s period=%lu pulse=%lu OK\n",
+                       argv[2], argv[3], (unsigned long)period, (unsigned long)pulse);
         }
         else if (strcmp(argv[1], "enable") == 0)
         {
+            drv_haptics_enable();
             rt_kprintf("pwm enabled\n");
         }
         else if (strcmp(argv[1], "disable") == 0)
         {
+            drv_haptics_disable();
             rt_kprintf("pwm disabled\n");
         }
     }
@@ -183,6 +187,7 @@ static void sim_pipe_stdin_entry(void *parameter)
 int main(void)
 {
     drv_74hc595_init();
+    drv_haptics_init();
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
