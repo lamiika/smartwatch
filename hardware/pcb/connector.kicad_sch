@@ -2868,7 +2868,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "symbols:UJ20-C-H-G-MSMT-2B-P16-TR"
+		(symbol "symbols:UJ20-C-H-G-SMT-2A-P16-TR"
 			(pin_names
 				(offset 1.016)
 			)
@@ -2888,18 +2888,18 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "UJ20-C-H-G-MSMT-2B-P16-TR"
-				(at -7.62 -36.322 0)
+			(property "Value" "UJ20-C-H-G-SMT-2A-P16-TR"
+				(at -7.62 -38.1 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left top)
+					(justify left bottom)
 				)
 			)
-			(property "Footprint" "footprints:SAMESKY_UJ20-C-H-G-MSMT-2B-P16-TR"
+			(property "Footprint" "footprints:UJ20-C-H-G-SMT-2A-P16-TR:SAMESKY_UJ20-C-H-G-SMT-2A-P16-TR"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2911,29 +2911,7 @@
 					(justify bottom)
 				)
 			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MAXIMUM_PACKAGE_HEIGHT" "2.36mm"
+			(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/UJ20-C-H-G-SMT-2A-P16-TR_Same_Sky.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2945,7 +2923,7 @@
 					(justify bottom)
 				)
 			)
-			(property "CREATOR" "DIZAR"
+			(property "Description" "USB-C (USB TYPE-C) USB 2.0 Receptacle Connector 24 (16+8 Dummy) Position Surface Mount, Right Angle; Through Hole"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2957,55 +2935,7 @@
 					(justify bottom)
 				)
 			)
-			(property "NOTES" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "STANDARD" "Manufacturer Recommendations"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "PARTREV" "1.0"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "VERIFIER" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "UNIT" "mm"
+			(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/UJ20-C-H-G-SMT-2A-P16-TR_Same_Sky.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3029,7 +2959,79 @@
 					(justify bottom)
 				)
 			)
-			(symbol "UJ20-C-H-G-MSMT-2B-P16-TR_0_0"
+			(property "MAXIMUM_PACKAGE_HEIGHT" "3.20mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MPN" "UJ20-C-H-G-SMT-2A-P16-TR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "PARTREV" "1.0"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "SOURCE_URL" "https://www.snapeda.com/parts/UJ20-C-H-G-SMT-2A-P16-TR/Same+Sky/view-part/"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "STANDARD" "Manufacturer Recommendations"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "UNIT" "mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(symbol "UJ20-C-H-G-SMT-2A-P16-TR_0_0"
 				(rectangle
 					(start -7.62 -35.56)
 					(end 7.62 22.86)
@@ -3051,7 +3053,79 @@
 							)
 						)
 					)
-					(number "A1/B12"
+					(number "A1_B12"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 20.32 180)
+					(length 5.08)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "A4_B9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 5.08)
+					(name "CC1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "A5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 10.16 180)
+					(length 5.08)
+					(name "DP1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "A6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 12.7 180)
+					(length 5.08)
+					(name "DN1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "A7"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -3087,7 +3161,79 @@
 							)
 						)
 					)
-					(number "B1/A12"
+					(number "B1_A12"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 17.78 180)
+					(length 5.08)
+					(name "VBUS__1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "B4_A9"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -10.16 180)
+					(length 5.08)
+					(name "CC2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "B5"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 2.54 180)
+					(length 5.08)
+					(name "DP2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "B6"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 5.08 180)
+					(length 5.08)
+					(name "DN2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "B7"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -3106,6 +3252,24 @@
 						)
 					)
 					(number "B8"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -25.4 180)
+					(length 5.08)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "SH1"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -3160,170 +3324,6 @@
 						)
 					)
 					(number "SH4"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-			)
-			(symbol "UJ20-C-H-G-MSMT-2B-P16-TR_1_0"
-				(pin power_out line
-					(at 12.7 20.32 180)
-					(length 5.08)
-					(name "VBUS"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "A4/B9"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -2.54 180)
-					(length 5.08)
-					(name "CC1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "A5"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 10.16 180)
-					(length 5.08)
-					(name "DP1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "A6"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 12.7 180)
-					(length 5.08)
-					(name "DN1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "A7"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 17.78 180)
-					(length 5.08)
-					(name "VBUS__1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "B4/A9"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -10.16 180)
-					(length 5.08)
-					(name "CC2"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "B5"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 2.54 180)
-					(length 5.08)
-					(name "DP2"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "B6"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 5.08 180)
-					(length 5.08)
-					(name "DN2"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "B7"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 12.7 -25.4 180)
-					(length 5.08)
-					(name "SHIELD"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "SH1"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -4786,7 +4786,7 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 59.69) (xy 78.74 101.6)
+			(xy 78.74 59.69) (xy 78.74 60.96)
 		)
 		(stroke
 			(width 0)
@@ -5606,6 +5606,16 @@
 	)
 	(wire
 		(pts
+			(xy 78.74 71.12) (xy 78.74 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3359779-8bd9-4780-b6b4-8d133953bb3b")
+	)
+	(wire
+		(pts
 			(xy 68.58 170.18) (xy 72.39 170.18)
 		)
 		(stroke
@@ -5673,6 +5683,16 @@
 			(type default)
 		)
 		(uuid "aa3f1ec8-2028-4b19-a84e-4f93ba3df14a")
+	)
+	(wire
+		(pts
+			(xy 210.82 115.57) (xy 214.63 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acc1a293-e3c1-424a-867e-a229589a7b0c")
 	)
 	(wire
 		(pts
@@ -5856,7 +5876,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 115.57) (xy 214.63 115.57)
+			(xy 195.58 115.57) (xy 200.66 115.57)
 		)
 		(stroke
 			(width 0)
@@ -7844,6 +7864,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 205.74 115.57 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ae6a10e-d278-4ec8-b12d-177bf717a412")
+		(property "Reference" "JP5"
+			(at 197.866 110.236 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at 197.866 112.776 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "footprints:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 205.74 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 205.74 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "aec50479-7992-4792-a182-52c714bee025")
+		)
+		(pin "1"
+			(uuid "ab4a162d-6700-4df6-b47f-8ecbf84c1b0b")
+		)
+		(instances
+			(project "test-circuits"
+				(path "/7b1b7b91-6618-446c-b915-39ecd9748633/1542ac5e-3152-4bd7-8aa8-f00a88303213"
+					(reference "JP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint_Square")
 		(at 99.06 125.73 180)
 		(unit 1)
@@ -7917,6 +8018,87 @@
 			(project "test-circuits"
 				(path "/7b1b7b91-6618-446c-b915-39ecd9748633/1542ac5e-3152-4bd7-8aa8-f00a88303213"
 					(reference "D+1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 78.74 66.04 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "67050f48-88bd-429a-bf9e-fa76b40269f5")
+		(property "Reference" "JP12"
+			(at 86.868 65.024 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SolderJumper_2_Bridged"
+			(at 105.41 67.564 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "footprints:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+			(at 78.74 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+			(at 83.82 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "335348a3-b5a1-4157-9258-533744a28ad4")
+		)
+		(pin "2"
+			(uuid "2ed801f2-ac55-4673-aeae-7cc2a09ec5a1")
+		)
+		(instances
+			(project "test-circuits"
+				(path "/7b1b7b91-6618-446c-b915-39ecd9748633/1542ac5e-3152-4bd7-8aa8-f00a88303213"
+					(reference "JP12")
 					(unit 1)
 				)
 			)
@@ -8197,7 +8379,7 @@
 		)
 	)
 	(symbol
-		(lib_id "symbols:UJ20-C-H-G-MSMT-2B-P16-TR")
+		(lib_id "symbols:UJ20-C-H-G-SMT-2A-P16-TR")
 		(at 55.88 139.7 0)
 		(unit 1)
 		(body_style 1)
@@ -8218,7 +8400,7 @@
 				)
 			)
 		)
-		(property "Value" "UJ20-C-H-G-MSMT-2B-P16-TR"
+		(property "Value" "UJ20-C-H-G-SMT-2A-P16-TR"
 			(at 55.88 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8228,7 +8410,7 @@
 				)
 			)
 		)
-		(property "Footprint" "footprints:SAMESKY_UJ20-C-H-G-MSMT-2B-P16-TR"
+		(property "Footprint" "footprints:UJ20-C-H-G-SMT-2A-P16-TR:SAMESKY_UJ20-C-H-G-SMT-2A-P16-TR"
 			(at 55.88 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -8240,7 +8422,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/UJ20-C-H-G-SMT-2A-P16-TR_Same_Sky.pdf"
 			(at 55.88 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -8249,9 +8431,10 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify bottom)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "USB-C (USB TYPE-C) USB 2.0 Receptacle Connector 24 (16+8 Dummy) Position Surface Mount, Right Angle; Through Hole"
 			(at 55.88 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -8260,9 +8443,10 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify bottom)
 			)
 		)
-		(property "MAXIMUM_PACKAGE_HEIGHT" "2.36mm"
+		(property "MAXIMUM_PACKAGE_HEIGHT" "3.20mm"
 			(at 55.88 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -8358,6 +8542,42 @@
 				(justify bottom)
 			)
 		)
+		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/UJ20-C-H-G-SMT-2A-P16-TR_Same_Sky.pdf"
+			(at 55.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MPN" "UJ20-C-H-G-SMT-2A-P16-TR"
+			(at 55.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "SOURCE_URL" "https://www.snapeda.com/parts/UJ20-C-H-G-SMT-2A-P16-TR/Same+Sky/view-part/"
+			(at 55.88 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
 		(pin "SH2"
 			(uuid "35c93ba7-4fec-46e7-b42a-31932b082080")
 		)
@@ -8367,13 +8587,13 @@
 		(pin "A7"
 			(uuid "3fd22dff-0e5f-4b5a-b0dc-f46e2407b18e")
 		)
-		(pin "A1/B12"
+		(pin "B4_A9"
 			(uuid "faefa9eb-209e-4f41-a93c-d2654c2e5186")
 		)
 		(pin "A5"
 			(uuid "5fa06d01-9867-443d-b7ef-ca85dab95039")
 		)
-		(pin "A4/B9"
+		(pin "A4_B9"
 			(uuid "bfff5ca6-12d2-4098-9552-aa39b48a9583")
 		)
 		(pin "B8"
@@ -8385,7 +8605,7 @@
 		(pin "B5"
 			(uuid "cfc69245-65ed-403d-9fdc-67c0ac33693b")
 		)
-		(pin "B4/A9"
+		(pin "B1_A12"
 			(uuid "7156af01-dded-4ff9-88c0-5a4f6677ba66")
 		)
 		(pin "A6"
@@ -8394,7 +8614,7 @@
 		(pin "SH1"
 			(uuid "6bdf5fad-3450-4c64-8e99-5633b8dbf173")
 		)
-		(pin "B1/A12"
+		(pin "A1_B12"
 			(uuid "60c9aad1-3b2d-45cc-9a33-886f09f1ad2c")
 		)
 		(pin "B7"
