@@ -20,13 +20,6 @@
 #else
 #include "rtdevice.h"
 
-/*
- * Mandatory Console TX Pacing for MCP2221AT-I/ML USB-UART Bridge:
- *  - 64-byte bridge RX FIFO with no hardware flow control
- *  - Chunk writes to <= 32 bytes with 2 ms non-blocking thread yield
- *  - Skip yield inside ISRs or before scheduler start
- *  - Linked via -Wl,--wrap=rt_hw_console_output to override drv_common.c
- */
 #define CONSOLE_TX_CHUNK_BYTES   32U
 #define CONSOLE_TX_PACE_MS       2
 
@@ -85,7 +78,7 @@ static int cmd_sr_write(int argc, char **argv)
         return -1;
     }
 
-    rt_kprintf("74HC595 shadow updated: 0x%02X -> OK\n", drv_74hc595_get_shadow());
+    rt_kprintf("74HC595 shadow: 0x%02X -> OK\n", drv_74hc595_get_shadow());
     return 0;
 }
 MSH_CMD_EXPORT_ALIAS(cmd_sr_write, sr_write, Write bitmask to 74HC595 shift register);
@@ -111,12 +104,12 @@ static int cmd_haptics_pwm(int argc, char **argv)
 
         if (drv_haptics_set_raw(period, pulse) != RT_EOK)
         {
-            rt_kprintf("error: duty cycle exceeds 90%% LRA safety limit\n");
+            rt_kprintf("error: duty > 90%% limit\n");
             return -1;
         }
 
-        rt_kprintf("pwm set %s ch%s period=%lu pulse=%lu OK\n",
-                   argv[2], argv[3], (unsigned long)period, (unsigned long)pulse);
+        rt_kprintf("pwm set %s ch%s %lu/%lu OK\n",
+                   argv[2], argv[3], (unsigned long)pulse, (unsigned long)period);
         return 0;
     }
     else if (strcmp(argv[1], "enable") == 0)
@@ -148,11 +141,11 @@ static int cmd_display_test(int argc, char **argv)
 
     if (drv_display_init() != RT_EOK || !drv_display_is_ready())
     {
-        rt_kprintf("ERR: CO5300 display init failed\n");
+        rt_kprintf("ERR: CO5300 init failed\n");
         return -1;
     }
 
-    rt_kprintf("CO5300 QSPI display (GLO132-D-M2003) initialized -> OK\n");
+    rt_kprintf("CO5300 QSPI display -> OK\n");
     return 0;
 }
 MSH_CMD_EXPORT_ALIAS(cmd_display_test, display_test, Run CO5300 display smoke test);
@@ -175,7 +168,7 @@ static int cmd_gnss_test(int argc, char **argv)
 
     if (len1 == 0 && len2 == 0)
     {
-        rt_kprintf("ERR: No NMEA data received from MAX-M10M\n");
+        rt_kprintf("ERR: No NMEA data\n");
         return -1;
     }
 
@@ -208,7 +201,7 @@ static int cmd_audio_test(int argc, char **argv)
     drv_audio_spk_write_s16(pcm_buf, samples);
     drv_audio_speaker_disable();
 
-    rt_kprintf("PAM8013AKR enabled, 300Hz+ HPF active, IM68D121 PDM mic sampled -> OK\n");
+    rt_kprintf("Audio & PDM mic -> OK\n");
     return 0;
 }
 MSH_CMD_EXPORT_ALIAS(cmd_audio_test, audio_test, Run speaker and PDM mic smoke test);
@@ -220,11 +213,11 @@ static int cmd_ble_status(int argc, char **argv)
 
     if (drv_ble_init() != RT_EOK || !drv_ble_is_ready())
     {
-        rt_kprintf("ERR: BLE 5.2 Stack initialization failed\n");
+        rt_kprintf("ERR: BLE init failed\n");
         return -1;
     }
 
-    rt_kprintf("BLE 5.2 Stack: Initialized | Advertising Ready\n");
+    rt_kprintf("BLE 5.2: Initialized Ready\n");
     return 0;
 }
 MSH_CMD_EXPORT_ALIAS(cmd_ble_status, ble_status, Check SiFli BLE 5.2 controller status);
@@ -327,14 +320,21 @@ static void sim_pipe_stdin_entry(void *parameter)
 
 int main(void)
 {
+    rt_kprintf("\n[BOOT 1] main\n");
     drv_74hc595_init();
+    rt_kprintf("[BOOT 2] 595\n");
     drv_haptics_init();
+    rt_kprintf("[BOOT 3] hapt\n");
     drv_gnss_init();
+    rt_kprintf("[BOOT 4] gnss\n");
     drv_buttons_init();
+    rt_kprintf("[BOOT 5] btn\n");
     drv_audio_init();
+    rt_kprintf("[BOOT 6] aud\n");
     drv_sensors_init();
-    drv_display_init();
-    drv_ble_init();
+    rt_kprintf("[BOOT 7] sens\n");
+    /* Note: defer drv_display_init() and drv_ble_init() to FinSH commands
+       so a hanging LCD/BLE init cannot block shell startup */
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
@@ -352,7 +352,7 @@ int main(void)
     }
 #endif
 
-    rt_kprintf("SF32LB525_UC6 Firmware Booted.\n");
+    rt_kprintf("SF32LB525_UC6 Ready.\n");
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     sim_ui_start();

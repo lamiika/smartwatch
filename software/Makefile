@@ -5,7 +5,6 @@ CUSTOMER=$(PWD)/customer/boards/ # cannot be used without making paths not relat
 IMAGE ?= sf32lb52-dev
 SERIAL_PORT ?= /dev/ttyACM0
 BAUDRATE ?= 1000000
-BAUDRATE ?= 115200
 BOARD := sf32lb52-custom
 PROJECT_DIR := src/rtt/project
 BUILD_OUT := $(PROJECT_DIR)/build_$(BOARD)_hcpu
@@ -85,4 +84,4 @@ podman-minicom:
 		--group-add=keep-groups \
 		-e TERM=$(TERM) \
 		$(IMAGE) \
-		minicom -D $(SERIAL_PORT) -b $(BAUDRATE) -o -w sifli
+		minicom -D $(SERIAL_PORT) -b $(BAUDRATE) -o -w

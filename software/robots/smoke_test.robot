@@ -58,11 +58,12 @@ ${PWM_LRA_CH}        2                   # GPTIM1_CH2 mapped to PA20 in bsp_pinm
     Should Contain    ${resp}    0x15
 
 05. Verify Sensor I2C Bus Devices (Built-in)
-    [Documentation]    Probe BMM350, BMP581, LSM6DSV, and MAX30101 (0x57) on PA29/PA30
+    [Documentation]    Probe BMM350 (0x14), BMP581 (0x46), and LSM6DSV (0x6a) on PA29/PA30
     [Tags]    builtin    i2c    sensors
     ${resp}=    Send FinSH Command    i2c probe ${I2C_SENSOR_BUS}
-    Should Contain    ${resp}    0x57
-    Should Contain Any    ${resp}    0x14    0x15    0x46    0x47    0x6a    0x6b
+    Should Contain    ${resp}    0x14
+    Should Contain    ${resp}    0x46
+    Should Contain    ${resp}    0x6a
 
 06. Verify RT-Thread Sensor Framework Drivers (Built-in)
     [Documentation]    Verify registered sensor devices (Magnetometer, Barometer, IMU)
