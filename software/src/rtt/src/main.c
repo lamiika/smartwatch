@@ -179,10 +179,16 @@ static int cmd_display_test(int argc, char **argv)
         return -1;
     }
 
+    if (drv_display_fill_color_bars() != RT_EOK)
+    {
+        rt_kprintf("ERR: CO5300 color bar draw failed\n");
+        return -1;
+    }
+
     rt_kprintf("CO5300 QSPI display -> OK\n");
     return 0;
 }
-MSH_CMD_EXPORT_ALIAS(cmd_display_test, display_test, Run CO5300 display smoke test);
+MSH_CMD_EXPORT_ALIAS(cmd_display_test, display_test, Run CO5300 display smoke test with RGB color bars);
 
 static int cmd_gnss_test(int argc, char **argv)
 {
