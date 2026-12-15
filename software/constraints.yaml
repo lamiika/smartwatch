@@ -1,0 +1,57 @@
+constraints:
+  target_mcu: SF32LB525_UC6
+
+  programming_and_uart1:
+    baud_rate: 1000000
+    immutable_baud: true
+    reason: >
+      sftool and the SF32LB525 ROM bootloader expect 1,000,000 baud on UART1 (PA18/PA19).
+      Lowering UART1 baud rate in firmware breaks sftool soft-reset/sync and prevents reflashing.
+    bridge_ic: MCP2221AT-I/ML
+    bridge_flow_control: none
+    bridge_rx_fifo_bytes: 64
+    bridge_reset_pin: SR_Q3
+    bridge_reset_rule: >
+      SR_Q3 (DBG_RST_N) must remain logic 1 at all times, including during 74HC595 init;
+      pulsing low disconnects USB and aborts flashing.
+    console_tx_pacing:
+      required: true
+      max_burst_bytes: 32
+      inter_chunk_delay_ms: 2
+      mechanism: non_blocking_thread_yield # rt_thread_mdelay(2) in rt_hw_console_output; never busy-wait
+      isr_guard: true # Skip delay when rt_interrupt_get_nest() > 0 or rt_thread_self() == NULL
+      dma_tx_kconfig: BSP_UART1_TX_USING_DMA
+
+  realtime_and_dma:
+    dma_architecture:
+      uart1_tx: dedicated_channel
+      uart1_rx: dedicated_channel # BSP_UART1_RX_USING_DMA
+      pdm1_mic: dedicated_channel # IM68D121JV01XTMA1 (PA10/PA11) via BSP_USING_PDM1
+      aud_prc_speaker: dedicated_channel # PAM8013AKR (DACP/DACN) via BSP_ENABLE_AUD_PRC
+    logging_rules:
+      - Never call rt_kprintf() inside high-priority audio/DSP threads or ISRs (32-byte pacing yields the calling thread for 2 ms).
+      - Keep console prints in FinSH shell commands or low-priority background tasks.
+
+  hardware_safety_limits:
+    haptics_lra:
+      driver: DRV8601DRBR
+      pwm_frequency_hz: 240000
+      soft_max_duty_cycle: 0.90
+      hard_max_duty_cycle: 0.915
+      gating: Enable SR_Q4 (LRA_EN) only during active vibration.
+    audio_speaker:
+      amplifier: PAM8013AKR
+      speaker: CMS-151125-18S-X8
+      high_pass_filter_min_hz: 300
+      gating: Enable SR_Q2 (SD_SPEAKER) only during active playback.
+    shift_register:
+      part_number: 74HC595BQ,115
+      boot_mask: 0b00001000 # Q3 = 1
+      concurrency: Mutex-protected shadow byte required to prevent accidental Q3 clear.
+    display_and_touch:
+      shared_load_switch: PA9
+      power_sequence: Assert PA9 and PA1 high before pulsing PA0 reset.
+    i2c_sensors:
+      pullup_enable: SR_Q1 # Must be 1 before probing/reading i2c1 (BMM350, BMP581, LSM6DSV)
+      excluded_devices: [MAX30101EFD+T]
+

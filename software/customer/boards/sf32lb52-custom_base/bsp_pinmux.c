@@ -187,13 +187,11 @@ static void BSP_PIN_Common(void)
     HAL_PIN_Set(PAD_PA19, USART1_TXD, PIN_PULLUP, 1);   // MCU TX - Bridge RX
 
     // Haptics LRA PWM (DRV8601DRBR)
-    // Verify exact timer channel macro (e.g., GPTIM1_CH2 vs GPTIM2_CH1) in bf0_pin_const.h
     HAL_PIN_Set(PAD_PA20, GPTIM1_CH2, PIN_NOPULL, 1);
 
     // PA22 (XTAL32K_XI) & PA23 (XTAL32K_XO) handled automatically by PMU
 
     // Sensor I2C Bus (BMM350, BMP581, LSM6DSV, MAX30101)
-    // External pull-ups are switched via SR_Q1 (LOAD_I2C_S)
     HAL_PIN_Set(PAD_PA29, I2C1_SCL, PIN_NOPULL, 1);
     HAL_PIN_Set(PAD_PA30, I2C1_SDA, PIN_NOPULL, 1);
 
@@ -214,7 +212,6 @@ static void BSP_PIN_Common(void)
     HAL_PIN_Set(PAD_PA33, GPIO_A33, PIN_PULLDOWN, 1);   // SHCP (Shift Clock)
 
     // User Buttons (SW1 - SW5)
-    // Note: Keep PA34 pull-down compatible with UART boot/download mode if used
     HAL_PIN_Set(PAD_PA34, GPIO_A34, PIN_PULLDOWN, 1);   // SW1
     HAL_PIN_Set(PAD_PA35, GPIO_A35, PIN_PULLUP,   1);   // SW2
     HAL_PIN_Set(PAD_PA36, GPIO_A36, PIN_PULLUP,   1);   // SW3
@@ -243,8 +240,6 @@ void BSP_PIN_LCD(void)
     HAL_PIN_Set(PAD_PA06, LCDC1_SPI_DIO1, PIN_NOPULL, 1);
     HAL_PIN_Set(PAD_PA07, LCDC1_SPI_DIO2, PIN_NOPULL, 1);
     HAL_PIN_Set(PAD_PA08, LCDC1_SPI_DIO3, PIN_NOPULL, 1);
-
-    BSP_PIN_Touch();
 #endif /* BSP_LCDC_USING_QADSPI */
 }
 
@@ -252,6 +247,7 @@ void BSP_PIN_Init(void)
 {
     BSP_PIN_Common();
     BSP_PIN_LCD();
+    BSP_PIN_Touch();
 }
 
 

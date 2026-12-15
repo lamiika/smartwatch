@@ -269,11 +269,30 @@ void HAL_PreInit(void)
 #endif
 }
 
+static void BSP_74HC595_BootInit(void)
+{
+    /* PA31 = DS, PA32 = STCP, PA33 = SHCP; latch 0x08 (Q3 = DBG_*RST = 1, all else 0) */
+    const uint8_t boot_mask = 0x08;
+    BSP_GPIO_Set(32, 0, 1); /* STCP low */
+    for (int i = 7; i >= 0; i--)
+    {
+        BSP_GPIO_Set(33, 0, 1); /* SHCP low */
+        BSP_GPIO_Set(31, (boot_mask >> i) & 1U, 1);
+        HAL_Delay_us(1);
+        BSP_GPIO_Set(33, 1, 1); /* SHCP rising edge */
+        HAL_Delay_us(1);
+    }
+    BSP_GPIO_Set(32, 1, 1); /* STCP rising edge to latch outputs */
+    HAL_Delay_us(1);
+    BSP_GPIO_Set(32, 0, 1);
+}
+
 extern void BSP_PIN_Init(void);
 // Called in HAL_MspInit
 void BSP_IO_Init(void)
 {
     BSP_PIN_Init();
+    BSP_74HC595_BootInit();
     BSP_Power_Up(true);
 }
 
