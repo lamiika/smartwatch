@@ -7,7 +7,7 @@ CPPPATH = [cwd]
 
 LINKFLAGS = []
 if not GetDepend(['BSP_USING_PC_SIMULATOR', 'SOC_SIMULATOR']) and os.environ.get('BSP_USING_PC_SIMULATOR') != '1':
-    LINKFLAGS = ['-Wl,--wrap=rt_hw_console_output']
+    LINKFLAGS = ['-Wl,--wrap=rt_hw_console_output', '-Wl,--wrap=rt_kprintf']
 
 group = DefineGroup('Applications', src, depend = [''], CPPPATH = CPPPATH, LINKFLAGS = LINKFLAGS)
 

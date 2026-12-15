@@ -140,3 +140,66 @@ uint8_t drv_sensors_get_detected_mask(void)
     }
     return detected_mask;
 }
+
+static int cmd_sensors_status(int argc, char **argv)
+{
+    (void)argc;
+    (void)argv;
+
+    /* Force fresh probe if not yet initialized */
+    uint8_t mask = drv_sensors_get_detected_mask();
+
+    rt_kprintf("I2C1 Sensors (SR_Q1=1):\n");
+    rt_kprintf("  BMM350  (0x14): %s\n", (mask & SENSOR_FOUND_BMM350)  ? "FOUND" : "MISSING");
+    rt_kprintf("  BMP581  (0x46): %s\n", (mask & SENSOR_FOUND_BMP581)  ? "FOUND" : "MISSING");
+    rt_kprintf("  LSM6DSV (0x6A): %s\n", (mask & SENSOR_FOUND_LSM6DSV) ? "FOUND" : "MISSING");
+
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_sensors_status, sensors_status, Probe and display status of I2C1 sensors);
+
+#if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
+static int cmd_i2c_scan(int argc, char **argv)
+{
+    const char *bus_name = (argc >= 2) ? argv[1] : SENSORS_I2C_BUS_NAME;
+    struct rt_i2c_bus_device *bus = (struct rt_i2c_bus_device *)rt_device_find(bus_name);
+
+    if (bus == RT_NULL)
+    {
+        rt_kprintf("ERR: bus %s not found\n", bus_name);
+        return -1;
+    }
+
+    if (rt_strcmp(bus_name, SENSORS_I2C_BUS_NAME) == 0)
+    {
+        drv_74hc595_set_bits(SR_BIT_Q1_LOAD_I2C_S);
+        rt_thread_mdelay(10);
+    }
+
+    rt_kprintf("Scanning %s:", bus_name);
+    int found = 0;
+    for (uint8_t addr = 0x08; addr <= 0x77; addr++)
+    {
+        uint8_t dummy = 0;
+        struct rt_i2c_msg msg;
+        msg.addr  = addr;
+        msg.flags = RT_I2C_RD;
+        msg.buf   = &dummy;
+        msg.len   = 1;
+
+        if (rt_i2c_transfer(bus, &msg, 1) == 1)
+        {
+            rt_kprintf(" 0x%02X", addr);
+            found++;
+        }
+    }
+
+    if (found == 0)
+    {
+        rt_kprintf(" (none)");
+    }
+    rt_kprintf("\n");
+    return 0;
+}
+MSH_CMD_EXPORT_ALIAS(cmd_i2c_scan, i2c_scan, Scan 7-bit I2C addresses on i2c1 or i2c2);
+#endif

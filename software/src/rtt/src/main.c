@@ -3,6 +3,7 @@
 #include "bf0_hal.h"
 #include "drv_io.h"
 #include "stdio.h"
+#include "stdarg.h"
 #include "string.h"
 #include "stdlib.h"
 #include "drv_74hc595.h"
@@ -20,10 +21,15 @@
 #else
 #include "rtdevice.h"
 
-#define CONSOLE_TX_CHUNK_BYTES   32U
-#define CONSOLE_TX_PACE_MS       2
+/*
+ * Mandatory Console TX Pacing for MCP2221AT-I/ML USB-UART Bridge:
+ *  - 64-byte bridge RX FIFO with no hardware flow control
+ *  - 16-byte bursts + 3 ms yield guarantees zero FIFO overrun on Linux/Windows USB
+ */
+#define CONSOLE_TX_CHUNK_BYTES   16U
+#define CONSOLE_TX_PACE_MS       3
 
-void __wrap_rt_hw_console_output(const char *str)
+static void paced_console_write(const char *str)
 {
     rt_device_t dev = rt_console_get_device();
     if (dev == RT_NULL || str == RT_NULL)
@@ -53,12 +59,40 @@ void __wrap_rt_hw_console_output(const char *str)
             dev->open_flag = old_flag;
             idx = 0;
 
-            if (can_yield && *str != '\0')
+            if (can_yield)
             {
                 rt_thread_mdelay(CONSOLE_TX_PACE_MS);
             }
+            else
+            {
+                rt_hw_us_delay(500);
+            }
         }
     }
+}
+
+void __wrap_rt_hw_console_output(const char *str)
+{
+    paced_console_write(str);
+}
+
+int __wrap_rt_kprintf(const char *fmt, ...)
+{
+    va_list args;
+    char log_buf[256];
+
+    va_start(args, fmt);
+    int length = rt_vsnprintf(log_buf, sizeof(log_buf) - 1, fmt, args);
+    va_end(args);
+
+    if (length > (int)(sizeof(log_buf) - 1))
+    {
+        length = (int)(sizeof(log_buf) - 1);
+    }
+    log_buf[length] = '\0';
+
+    paced_console_write(log_buf);
+    return length;
 }
 #endif
 
@@ -320,21 +354,12 @@ static void sim_pipe_stdin_entry(void *parameter)
 
 int main(void)
 {
-    rt_kprintf("\n[BOOT 1] main\n");
     drv_74hc595_init();
-    rt_kprintf("[BOOT 2] 595\n");
     drv_haptics_init();
-    rt_kprintf("[BOOT 3] hapt\n");
     drv_gnss_init();
-    rt_kprintf("[BOOT 4] gnss\n");
     drv_buttons_init();
-    rt_kprintf("[BOOT 5] btn\n");
     drv_audio_init();
-    rt_kprintf("[BOOT 6] aud\n");
     drv_sensors_init();
-    rt_kprintf("[BOOT 7] sens\n");
-    /* Note: defer drv_display_init() and drv_ble_init() to FinSH commands
-       so a hanging LCD/BLE init cannot block shell startup */
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
     setvbuf(stdout, NULL, _IONBF, 0);
