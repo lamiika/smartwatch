@@ -88,7 +88,7 @@ rt_err_t drv_sensors_init(void)
         return RT_EOK;
     }
 
-    /* Enable SR_Q1 (LOAD_I2C_S) so I2C1 pull-up resistors are powered */
+    /* Enable SR_Q1 (LOAD_I2C_S) so I2C1 pull-up resistors are powered before probing */
     drv_74hc595_set_bits(SR_BIT_Q1_LOAD_I2C_S);
     rt_thread_mdelay(10);
 
@@ -111,17 +111,12 @@ rt_err_t drv_sensors_init(void)
     {
         detected_mask |= SENSOR_FOUND_BMP581;
     }
-    if (sensor_i2c_read_reg(SENSORS_ADDR_MAX30101, 0xFF, &chip_id) == RT_EOK)
-    {
-        detected_mask |= SENSOR_FOUND_MAX30101;
-    }
     if (sensor_i2c_read_reg(SENSORS_ADDR_LSM6DSV, 0x0F, &chip_id) == RT_EOK)
     {
         detected_mask |= SENSOR_FOUND_LSM6DSV;
     }
 
 #ifdef RT_USING_SENSOR
-    /* Register sensor devices with RT-Thread sensor framework for `sensor list` */
     sensor_register_stub(&dev_bmm350_mag,   "bmm350",  RT_SENSOR_CLASS_MAG,  RT_SENSOR_VENDOR_BOSCH,  2000, -2000, 10);
     sensor_register_stub(&dev_bmp581_baro,  "bmp581",  RT_SENSOR_CLASS_BARO, RT_SENSOR_VENDOR_BOSCH,  125000, 30000, 10);
     sensor_register_stub(&dev_lsm6dsv_acce, "lsm6dsv", RT_SENSOR_CLASS_ACCE, RT_SENSOR_VENDOR_STM,    16000, -16000, 5);
@@ -130,7 +125,6 @@ rt_err_t drv_sensors_init(void)
 #else
     detected_mask = SENSOR_FOUND_BMM350 |
                     SENSOR_FOUND_BMP581 |
-                    SENSOR_FOUND_MAX30101 |
                     SENSOR_FOUND_LSM6DSV;
 #endif
 

@@ -39,7 +39,7 @@ static void sr_shift_out_hw(uint8_t data)
 #endif
 }
 
-rt_err_t drv_74hc595_init(void)
+int drv_74hc595_init(void)
 {
     if (sr_initialized)
     {
@@ -68,6 +68,7 @@ rt_err_t drv_74hc595_init(void)
 
     return RT_EOK;
 }
+INIT_BOARD_EXPORT(drv_74hc595_init);
 
 rt_err_t drv_74hc595_write(uint8_t mask)
 {

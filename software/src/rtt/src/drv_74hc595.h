@@ -15,7 +15,7 @@
 
 #define SR_BOOT_DEFAULT_MASK   (SR_BIT_Q3_DBG_RST_N) /* 0b00001000 = 0x08 */
 
-rt_err_t drv_74hc595_init(void);
+int      drv_74hc595_init(void);
 rt_err_t drv_74hc595_write(uint8_t mask);
 rt_err_t drv_74hc595_set_bits(uint8_t set_mask);
 rt_err_t drv_74hc595_clear_bits(uint8_t clear_mask);

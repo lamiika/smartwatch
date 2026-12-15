@@ -29,10 +29,14 @@ rt_err_t drv_gnss_init(void)
     config.baud_rate = GNSS_UART_BAUDRATE;
     rt_device_control(gnss_uart, RT_DEVICE_CTRL_CONFIG, &config);
 
-    if (rt_device_open(gnss_uart, RT_DEVICE_FLAG_INT_RX) != RT_EOK)
+    /* Use DMA RX per BSP_UART2_RX_USING_DMA; fall back to INT_RX if DMA is disabled */
+    if (rt_device_open(gnss_uart, RT_DEVICE_FLAG_DMA_RX) != RT_EOK)
     {
-        rt_kprintf("ERR: failed to open %s!\n", GNSS_UART_DEV_NAME);
-        return -RT_ERROR;
+        if (rt_device_open(gnss_uart, RT_DEVICE_FLAG_INT_RX) != RT_EOK)
+        {
+            rt_kprintf("ERR: failed to open %s!\n", GNSS_UART_DEV_NAME);
+            return -RT_ERROR;
+        }
     }
 #endif
 
@@ -151,4 +155,3 @@ rt_size_t drv_gnss_read_nmea_line(char *buf, size_t buf_size, rt_int32_t timeout
     return strlen(buf);
 #endif
 }
-

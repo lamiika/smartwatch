@@ -4,9 +4,11 @@
 
 #if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
 static rt_device_t mic_dev = RT_NULL;
+static rt_device_t spk_dev = RT_NULL;
 #endif
 
 static rt_bool_t audio_initialized = RT_FALSE;
+static rt_bool_t speaker_enabled   = RT_FALSE;
 static int32_t hpf_prev_x = 0;
 static int32_t hpf_prev_y = 0;
 
@@ -66,10 +68,19 @@ rt_err_t drv_audio_init(void)
     {
         mic_dev = rt_device_find(AUDIO_MIC_DEV_FALLBACK);
     }
-
     if (mic_dev != RT_NULL)
     {
         rt_device_open(mic_dev, RT_DEVICE_OFLAG_RDONLY);
+    }
+
+    spk_dev = rt_device_find(AUDIO_SPK_DEV_PRIMARY);
+    if (spk_dev == RT_NULL)
+    {
+        spk_dev = rt_device_find(AUDIO_SPK_DEV_FALLBACK);
+    }
+    if (spk_dev != RT_NULL)
+    {
+        rt_device_open(spk_dev, RT_DEVICE_OFLAG_WRONLY);
     }
 #endif
 
@@ -85,12 +96,41 @@ rt_err_t drv_audio_speaker_enable(void)
     }
 
     drv_audio_hpf_reset();
-    return drv_74hc595_set_bits(SR_BIT_Q2_SD_SPEAKER);
+    rt_err_t err = drv_74hc595_set_bits(SR_BIT_Q2_SD_SPEAKER);
+    if (err == RT_EOK)
+    {
+        speaker_enabled = RT_TRUE;
+    }
+    return err;
 }
 
 rt_err_t drv_audio_speaker_disable(void)
 {
+    speaker_enabled = RT_FALSE;
     return drv_74hc595_clear_bits(SR_BIT_Q2_SD_SPEAKER);
+}
+
+rt_size_t drv_audio_spk_write_s16(int16_t *samples, size_t count)
+{
+    if (samples == RT_NULL || count == 0 || !speaker_enabled)
+    {
+        return 0;
+    }
+
+    /* Mandatory >= 300 Hz HPF applied in-place before DAC/AMP output */
+    drv_audio_hpf_process_s16(samples, count);
+
+#if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
+    if (spk_dev == RT_NULL)
+    {
+        return 0;
+    }
+
+    rt_size_t written = rt_device_write(spk_dev, 0, samples, count * sizeof(int16_t));
+    return written / sizeof(int16_t);
+#else
+    return count;
+#endif
 }
 
 rt_size_t drv_audio_mic_read_s16(int16_t *buf, size_t max_samples)
@@ -121,4 +161,3 @@ rt_size_t drv_audio_mic_read_s16(int16_t *buf, size_t max_samples)
     return max_samples;
 #endif
 }
-

@@ -1,4 +1,5 @@
 #include "rtthread.h"
+#include "rthw.h"
 #include "bf0_hal.h"
 #include "drv_io.h"
 #include "stdio.h"
@@ -18,6 +19,53 @@
 #include "msh.h"
 #else
 #include "rtdevice.h"
+
+/*
+ * Mandatory Console TX Pacing for MCP2221AT-I/ML USB-UART Bridge:
+ *  - 64-byte bridge RX FIFO with no hardware flow control
+ *  - Chunk writes to <= 32 bytes with 2 ms non-blocking thread yield
+ *  - Skip yield inside ISRs or before scheduler start
+ */
+#define CONSOLE_TX_CHUNK_BYTES   32U
+#define CONSOLE_TX_PACE_MS       2
+
+void rt_hw_console_output(const char *str)
+{
+    rt_device_t dev = rt_console_get_device();
+    if (dev == RT_NULL || str == RT_NULL)
+    {
+        return;
+    }
+
+    rt_bool_t can_yield = (rt_interrupt_get_nest() == 0 && rt_thread_self() != RT_NULL)
+                          ? RT_TRUE : RT_FALSE;
+
+    char buf[CONSOLE_TX_CHUNK_BYTES];
+    size_t idx = 0;
+
+    while (*str != '\0')
+    {
+        if (*str == '\n')
+        {
+            buf[idx++] = '\r';
+        }
+        buf[idx++] = *str++;
+
+        if (idx >= (CONSOLE_TX_CHUNK_BYTES - 1U) || *str == '\0')
+        {
+            rt_uint16_t old_flag = dev->open_flag;
+            dev->open_flag |= RT_DEVICE_FLAG_STREAM;
+            rt_device_write(dev, 0, buf, idx);
+            dev->open_flag = old_flag;
+            idx = 0;
+
+            if (can_yield && *str != '\0')
+            {
+                rt_thread_mdelay(CONSOLE_TX_PACE_MS);
+            }
+        }
+    }
+}
 #endif
 
 static int cmd_sr_write(int argc, char **argv)
@@ -156,7 +204,7 @@ static int cmd_audio_test(int argc, char **argv)
     }
 
     rt_size_t samples = drv_audio_mic_read_s16(pcm_buf, 32);
-    drv_audio_hpf_process_s16(pcm_buf, samples);
+    drv_audio_spk_write_s16(pcm_buf, samples);
     drv_audio_speaker_disable();
 
     rt_kprintf("PAM8013AKR enabled, 300Hz+ HPF active, IM68D121 PDM mic sampled -> OK\n");
@@ -224,10 +272,9 @@ static int sim_i2c(int argc, char **argv)
         {
             uint8_t mask = drv_sensors_get_detected_mask();
             rt_kprintf("Probing i2c1: found devices at");
-            if (mask & SENSOR_FOUND_BMM350)   rt_kprintf(" 0x14");
-            if (mask & SENSOR_FOUND_BMP581)   rt_kprintf(" 0x46");
-            if (mask & SENSOR_FOUND_MAX30101) rt_kprintf(" 0x57");
-            if (mask & SENSOR_FOUND_LSM6DSV)  rt_kprintf(" 0x6a");
+            if (mask & SENSOR_FOUND_BMM350)  rt_kprintf(" 0x14");
+            if (mask & SENSOR_FOUND_BMP581)  rt_kprintf(" 0x46");
+            if (mask & SENSOR_FOUND_LSM6DSV) rt_kprintf(" 0x6a");
             rt_kprintf("\n");
         }
     }
@@ -275,27 +322,10 @@ static void sim_pipe_stdin_entry(void *parameter)
     }
 }
 
-#else
-
-static void set_console_baudrate(rt_uint32_t baud)
-{
-    rt_device_t dev = rt_console_get_device();
-    if (dev != RT_NULL)
-    {
-        struct serial_configure cfg = RT_SERIAL_CONFIG_DEFAULT;
-        cfg.baud_rate = baud;
-        rt_device_control(dev, RT_DEVICE_CTRL_CONFIG, &cfg);
-    }
-}
-
 #endif
 
 int main(void)
 {
-#if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
-    //set_console_baudrate(BAUD_RATE_115200);
-#endif
-
     drv_74hc595_init();
     drv_haptics_init();
     drv_gnss_init();
