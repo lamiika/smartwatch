@@ -5623,7 +5623,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4645fa8a-37e7-4bc0-a447-6fdcd22588e6")
-		(property "Reference" "BAT+"
+		(property "Reference" "BAT+1"
 			(at 97.028 99.314 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5685,7 +5685,7 @@
 		(instances
 			(project "test-circuits"
 				(path "/7b1b7b91-6618-446c-b915-39ecd9748633/88aee019-a060-45af-8aef-0fb06e52c718"
-					(reference "BAT+")
+					(reference "BAT+1")
 					(unit 1)
 				)
 			)

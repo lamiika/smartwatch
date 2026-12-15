@@ -6236,7 +6236,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "symbols:SX20Y048000B31T004"
+		(symbol "symbols:SX20Y048000B31T-8.8"
 			(pin_names
 				(offset 0.635)
 			)
@@ -6255,7 +6255,7 @@
 					)
 				)
 			)
-			(property "Value" "SX20Y048000B31T004"
+			(property "Value" "SX20Y048000B31T-8.8"
 				(at 2.54 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6265,27 +6265,18 @@
 					)
 				)
 			)
-			(property "Footprint" "footprints:SX20Y048000B31T004_2016"
+			(property "Footprint" "footprints:SX20Y048000B31T-8.8_2016"
 				(at 2.794 6.604 0)
 				(show_name no)
 				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
+			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a478ce7b39476b0b89047c480a873357.pdf?productCode=C271653"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6296,7 +6287,18 @@
 					)
 				)
 			)
-			(symbol "SX20Y048000B31T004_1_1"
+			(property "Description" "48 MHz crystal F0 = 48.000000MHz, △F/F0 = -10 ~ 10 ppm, CL = 8.8 pF, ESR = 40 ohms Max TOPR = -20 ~ 75℃, Package = (2016 metric)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SX20Y048000B31T-8.8_1_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -14933,7 +14935,7 @@
 		)
 	)
 	(symbol
-		(lib_id "symbols:SX20Y048000B31T004")
+		(lib_id "symbols:SX20Y048000B31T-8.8")
 		(at 83.82 241.3 0)
 		(unit 1)
 		(body_style 1)
@@ -14945,16 +14947,6 @@
 		(fields_autoplaced yes)
 		(uuid "67af78af-d527-4147-a7e1-32ddcf0f406b")
 		(property "Reference" "Y2"
-			(at 83.82 228.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SX20Y048000B31T004"
 			(at 83.82 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14964,7 +14956,7 @@
 				)
 			)
 		)
-		(property "Footprint" "footprints:SX20Y048000B31T004_2016"
+		(property "Value" "SX20Y048000B31T-8.8"
 			(at 83.82 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14974,8 +14966,9 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 83.82 241.3 0)
+		(property "Footprint" "footprints:SX20Y048000B31T-8.8_2016"
+			(at 86.614 234.696 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14984,7 +14977,18 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a478ce7b39476b0b89047c480a873357.pdf?productCode=C271653"
+			(at 83.82 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "48 MHz crystal F0 = 48.000000MHz, △F/F0 = -10 ~ 10 ppm, CL = 8.8 pF, ESR = 40 ohms Max TOPR = -20 ~ 75℃, Package = (2016 metric)"
 			(at 83.82 241.3 0)
 			(hide yes)
 			(show_name no)
