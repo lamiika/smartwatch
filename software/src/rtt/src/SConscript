@@ -1,8 +1,14 @@
 import os
 from building import *
 
-# Add source code
+cwd = GetCurrentDir()
 src = Glob('*.c')
-group = DefineGroup('Applications', src, depend = [''])
+CPPPATH = [cwd]
+
+LINKFLAGS = []
+if not GetDepend(['BSP_USING_PC_SIMULATOR', 'SOC_SIMULATOR']) and os.environ.get('BSP_USING_PC_SIMULATOR') != '1':
+    LINKFLAGS = ['-Wl,--wrap=rt_hw_console_output']
+
+group = DefineGroup('Applications', src, depend = [''], CPPPATH = CPPPATH, LINKFLAGS = LINKFLAGS)
 
 Return('group')

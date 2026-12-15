@@ -25,11 +25,12 @@
  *  - 64-byte bridge RX FIFO with no hardware flow control
  *  - Chunk writes to <= 32 bytes with 2 ms non-blocking thread yield
  *  - Skip yield inside ISRs or before scheduler start
+ *  - Linked via -Wl,--wrap=rt_hw_console_output to override drv_common.c
  */
 #define CONSOLE_TX_CHUNK_BYTES   32U
 #define CONSOLE_TX_PACE_MS       2
 
-void rt_hw_console_output(const char *str)
+void __wrap_rt_hw_console_output(const char *str)
 {
     rt_device_t dev = rt_console_get_device();
     if (dev == RT_NULL || str == RT_NULL)
