@@ -82,9 +82,9 @@ ${PWM_LRA_CH}        2                   # GPTIM1_CH2 mapped to PA20 in bsp_pinm
     Send FinSH Command    haptics_pwm disable ${PWM_LRA_DEV} ${PWM_LRA_CH}
 
 08. Verify 74HC595 Shift Register Power Rails (Custom FinSH Hook)
-    [Documentation]    Toggle Q1-Q7 via PA31(DS)/PA32(STCP)/PA33(SHCP) while keeping Q3 (DBG_RST_N) HIGH
+    [Documentation]    Keep Q2 (speaker) low and Q3 (debug bridge) high during the shift register check.
     [Tags]    custom    power
-    ${resp}=    Send FinSH Command    sr_write 0x8E
+    ${resp}=    Send FinSH Command    sr_write 0x8A
     Should Contain    ${resp}    OK
 
 09. Verify QSPI Display GLO132-D-M2003 / CO5300 (Custom FinSH Hook)
@@ -99,11 +99,11 @@ ${PWM_LRA_CH}        2                   # GPTIM1_CH2 mapped to PA20 in bsp_pinm
     ${resp}=    Send FinSH Command    gnss_test
     Should Contain Any    ${resp}    $GNGGA    $GNRMC    $GPRMC
 
-11. Verify Audio Speaker PAM8013AKR & PDM Mic IM68D121 (Custom FinSH Hook)
-    [Documentation]    Enable SR_Q2 (SD_SPEAKER), output >=300Hz HPF test tone on DACP/DACN, capture PDM mic (PA10/PA11)
+11. Verify Filtered Speaker Playback (Custom FinSH Hook)
+    [Documentation]    Play one second of filtered 1 kHz PCM and verify the amplifier returns to shutdown.
     [Tags]    custom    audio
     ${resp}=    Send FinSH Command    audio_test
-    Should Contain    ${resp}    OK
+    Should Contain    ${resp}    SPEAKER OK tone=1000Hz samples=16000 hpf=300Hz amp=off
 
 12. Verify BLE 5.2 Stack Initialization (Custom FinSH Hook)
     [Documentation]    Verify SiFli BLE 5.2 controller and antenna readiness

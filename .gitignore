@@ -26,3 +26,4 @@ fp-info-cache
 output/
 
 _restore_backup*
+/software/docs/datasheets/

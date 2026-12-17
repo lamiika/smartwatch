@@ -12,8 +12,8 @@ flowchart TD
     Init1 --> Init2["drv_haptics_init()<br/>(PWM2 CH2 @ 240 kHz, Q4 LRA_EN=0)"]
     Init2 --> Init3["drv_gnss_init()<br/>(UART2 @ 9600 baud, Q5-Q7 off)"]
     Init3 --> Init4["drv_buttons_init()<br/>(SW1 PA34 pull-down, SW2-SW5 PA35-PA38 pull-up)"]
-    Init4 --> Init5["drv_audio_init()<br/>(PAM8013AKR Q2 off, 300 Hz HPF reset, PDM1 mic)"]
-    Init5 --> Init6["drv_sensors_init()<br/>(Q1 I2C1 pull-ups on, probe & register BMM350/BMP581/MAX30101/LSM6DSV)"]
+    Init4 --> Init5["drv_audio_init()<br/>(open audprc and audcodec with PAM8013AKR Q2 off)"]
+    Init5 --> Init6["drv_sensors_init()<br/>(probe BMM350/BMP581/LSM6DSV on I2C1)"]
     Init6 --> Init7["drv_display_init()<br/>(PA9 load switch -> PA1 VCI -> PA0 reset -> CO5300 LCD)"]
     Init7 --> Init8["drv_ble_init()<br/>(Enable SiFli BLE 5.2 stack)"]
 
@@ -48,8 +48,9 @@ flowchart TD
 | **`drv_haptics`** | `DRV8601DRBR` LRA (`PA20` / `PWM2` CH2, `SR_Q4`) | Drives 240 kHz (`4166 ns` period) PWM and gates `SR_Q4` (`LRA_EN`) only while active. Enforces a hard `<= 90%` duty-cycle clamp. |
 | **`drv_gnss`** | u-blox `MAX-M10M-20B` (`UART2` `PA26`/`PA28`, `SR_Q5`–`Q7`) | Controls `LOAD_GNSS` (`Q5`), `EXTINT` (`Q6`), and `RESET` (`Q7`), and reads NMEA sentences at `9600` baud. |
 | **`drv_buttons`** | Physical Buttons `SW1`–`SW5` (`PA34`–`PA38`) | Configures `SW1` (`PA34`) as active-high (`PIN_PULLDOWN`) and `SW2`–`SW5` (`PA35`–`PA38`) as active-low (`PIN_PULLUP`). |
-| **`drv_audio`** | `PAM8013AKR` Amp (`SR_Q2`) & `IM68D121` PDM Mic (`PA10`/`PA11`) | Gates speaker power via `SR_Q2`, captures 16-bit PCM microphone samples, and applies a Q15 fixed-point IIR high-pass filter (`~310 Hz` cutoff at `16 kHz`) to protect the speaker. |
-| **`drv_sensors`** | `I2C1` (`PA29`/`PA30`, `SR_Q1`): `BMM350`, `BMP581`, `MAX30101`, `LSM6DSV` | Powers `I2C1` pull-ups via `SR_Q1`, probes all 4 sensors (`0x14`, `0x46`, `0x57`, `0x6A`), and registers them with RT-Thread's `rt_sensor` framework. |
+| **`drv_audio`** | `DACP/DACN` → `PAM8013AKR` (`SR_Q2`) | Filters each 160-sample mono PCM block with a 300 Hz Butterworth high-pass at 16 kHz. The [speaker diagnostic](../../../docs/speaker.md) uses TX0 DMA and leaves the microphone off. |
+| **`drv_sensors`** | `I2C1` (`PA29`/`PA30`) | Probes BMM350, BMP581 and LSM6DSV in the normal application. The fixed pull-ups bypass U20 via JP7. Sensor fetch callbacks are stubs. |
+| **`drv_imu`** | LSM6DSV at `0x6A` | `imu cal` identifies the compiled fit. `imu read` and `imu stream <1-100>` apply the board correction by default. Append `raw` for uncorrected mg and mdps, or use `imu read both` for a matched pair. See the [IMU build and Robot checks](../../../README.md#imu-bring-up-plan). |
 | **`drv_display`** | `GLO132-D-M2003` / `CO5300` QSPI AMOLED (`466x466`, `PA0`/`PA1`/`PA9`) | Executes the display power-on/reset sequence (`PA9` load switch → `PA1` VCI → `PA0` reset pulse), opens `lcd`, and controls brightness/sleep. |
 | **`drv_ble`** | SiFli BLE 5.2 Controller (`BSP_BLE_SIBLES`) | Enables the BLE stack (`sifli_ble_enable()`) and reports controller readiness. |
 

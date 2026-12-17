@@ -95,8 +95,8 @@ rt_err_t drv_display_fill_color_bars(void)
     uint16_t cf = RTGRAPHIC_PIXEL_FORMAT_RGB565;
     rt_device_control(lcd_dev, RTGRAPHIC_CTRL_SET_MODE, &cf);
 
-    uint16_t width  = (info.width > 0)  ? info.width  : 368U;
-    uint16_t height = (info.height > 0) ? info.height : 448U;
+    uint16_t width  = (info.width > 0)  ? info.width  : LCD_HOR_RES_MAX;
+    uint16_t height = (info.height > 0) ? info.height : LCD_VER_RES_MAX;
     const uint8_t bpp = 2U;
 
     const uint16_t strip_rows = 16U;

@@ -80,6 +80,12 @@ extern int __bss_end;
 
 void SystemClock_Config(void);
 
+#define BSP_LCD_RESET_PIN 0  // PA0, active low
+
+#ifdef APP_CO5300_DISPLAY_TEST
+void BSP_LCD_Blank(void);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

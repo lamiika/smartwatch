@@ -6,6 +6,7 @@
 #include "stdarg.h"
 #include "string.h"
 #include "stdlib.h"
+#ifndef APP_SPEAKER_TEST
 #include "drv_74hc595.h"
 #include "drv_haptics.h"
 #include "drv_gnss.h"
@@ -14,6 +15,7 @@
 #include "drv_sensors.h"
 #include "drv_display.h"
 #include "drv_ble.h"
+#endif
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
 #include "sim_ui.h"
@@ -55,6 +57,11 @@ static void paced_console_write(const char *str)
         {
             rt_uint16_t old_flag = dev->open_flag;
             dev->open_flag |= RT_DEVICE_FLAG_STREAM;
+#ifdef BSP_UART1_TX_USING_DMA
+            /* Before scheduling, the UART DMA queue cannot drain by interrupt. */
+            if (!can_yield)
+                dev->open_flag &= ~RT_DEVICE_FLAG_DMA_TX;
+#endif
             rt_device_write(dev, 0, buf, idx);
             dev->open_flag = old_flag;
             idx = 0;
@@ -96,6 +103,32 @@ int __wrap_rt_kprintf(const char *fmt, ...)
 }
 #endif
 
+#if !defined(APP_LSM6DSV_IMU_TEST)
+static void speaker_ready(void)
+{
+#if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
+    /* SF32LB52x-User Manual V0p8p4.pdf §2.2.1, p. 7 and Table 3-1, p. 25.
+     * Read the latched reset flag without changing the PMU protection. */
+    if (HAL_PMU_GET_WSR() & PMUC_WSR_LOWBAT)
+        rt_kprintf("SPEAKER LOWBAT reset flag set. Check BAT supply before playback.\n");
+#endif
+    rt_kprintf("Speaker ready. Use speaker status, speaker dac or speaker tone.\n");
+}
+#endif
+
+#ifdef APP_SPEAKER_TEST
+int main(void)
+{
+    speaker_ready();
+    return RT_EOK;
+}
+#elif defined(APP_LSM6DSV_IMU_TEST)
+int main(void)
+{
+    rt_kprintf("IMU ready. Use imu cal, imu probe, imu read [raw|both] or imu stream <1-100> [raw].\n");
+    return RT_EOK;
+}
+#else
 static int cmd_sr_write(int argc, char **argv)
 {
     if (argc < 2)
@@ -225,27 +258,6 @@ static int cmd_gnss_test(int argc, char **argv)
 }
 MSH_CMD_EXPORT_ALIAS(cmd_gnss_test, gnss_test, Read NMEA output from MAX-M10M GNSS);
 
-static int cmd_audio_test(int argc, char **argv)
-{
-    (void)argc;
-    (void)argv;
-    int16_t pcm_buf[32] = {0};
-
-    if (drv_audio_speaker_enable() != RT_EOK)
-    {
-        rt_kprintf("ERR: PAM8013AKR enable failed\n");
-        return -1;
-    }
-
-    rt_size_t samples = drv_audio_mic_read_s16(pcm_buf, 32);
-    drv_audio_spk_write_s16(pcm_buf, samples);
-    drv_audio_speaker_disable();
-
-    rt_kprintf("Audio & PDM mic -> OK\n");
-    return 0;
-}
-MSH_CMD_EXPORT_ALIAS(cmd_audio_test, audio_test, Run speaker and PDM mic smoke test);
-
 static int cmd_ble_status(int argc, char **argv)
 {
     (void)argc;
@@ -364,7 +376,6 @@ int main(void)
     drv_haptics_init();
     drv_gnss_init();
     drv_buttons_init();
-    drv_audio_init();
     drv_sensors_init();
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
@@ -383,6 +394,11 @@ int main(void)
     }
 #endif
 
+    /* Open the audio devices on the first speaker command, as in the isolated build. */
+    speaker_ready();
+#ifdef BSP_USING_BOARD_SF32LB52_CUSTOM
+    rt_kprintf("Use mic_test for a three-second voice recording and replay.\n");
+#endif
     rt_kprintf("SF32LB525_UC6 Ready.\n");
 
 #if defined(BSP_USING_PC_SIMULATOR) || defined(SOC_SIMULATOR) || defined(_WIN32)
@@ -392,3 +408,4 @@ int main(void)
 
     return 0;
 }
+#endif /* isolated diagnostic or full application */

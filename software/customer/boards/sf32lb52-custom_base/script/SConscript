@@ -2,7 +2,10 @@ from building import *
 
 cwd = GetCurrentDir()
 
-src = Glob('../*.c')
+if GetDepend('APP_SPEAKER_TEST'):
+    src = ['../bsp_init.c', '../bsp_pinmux.c', '../bsp_power.c']
+else:
+    src = Glob('../*.c')
 
 path =  [os.path.join(cwd, ".."), 
          os.path.join(cwd, '../../include')]

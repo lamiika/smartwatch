@@ -18,5 +18,6 @@
 
 rt_err_t drv_sensors_init(void);
 uint8_t  drv_sensors_get_detected_mask(void);
+rt_err_t drv_imu_probe(uint8_t *id);
 
 #endif /* DRV_SENSORS_H */

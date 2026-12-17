@@ -3,3 +3,18 @@ config CUSTOM_MEM_MAP
     bool 
 	select custom_mem_map
 	default y if !SOC_SIMULATOR
+
+config APP_CO5300_DISPLAY_TEST
+    bool "Enable the custom board CO5300 diagnostic shell command"
+    depends on BSP_USING_BOARD_SF32LB52_CUSTOM && BSP_USING_LCD && FINSH_USING_MSH
+
+config APP_LSM6DSV_IMU_TEST
+    bool "Enable the isolated LSM6DSV shell diagnostic"
+    depends on BSP_USING_BOARD_SF32LB52_CUSTOM && BSP_USING_I2C1 && FINSH_USING_MSH
+    depends on !APP_CO5300_DISPLAY_TEST
+
+config APP_SPEAKER_TEST
+    bool "Enable the isolated PAM8013 speaker diagnostic"
+    depends on BSP_USING_BOARD_SF32LB52_CUSTOM && FINSH_USING_MSH
+    depends on BSP_ENABLE_AUD_CODEC && BSP_ENABLE_AUD_PRC && BSP_AUDPRC_TX0_DMA
+    depends on !APP_CO5300_DISPLAY_TEST && !APP_LSM6DSV_IMU_TEST

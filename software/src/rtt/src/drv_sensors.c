@@ -1,5 +1,4 @@
 #include "drv_sensors.h"
-#include "drv_74hc595.h"
 #include <rtdevice.h>
 
 #if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
@@ -88,12 +87,8 @@ rt_err_t drv_sensors_init(void)
         return RT_EOK;
     }
 
-    /* Enable SR_Q1 (LOAD_I2C_S) so I2C1 pull-up resistors are powered before probing */
-    drv_74hc595_set_bits(SR_BIT_Q1_LOAD_I2C_S);
-    rt_thread_mdelay(10);
-
 #if !defined(BSP_USING_PC_SIMULATOR) && !defined(SOC_SIMULATOR) && !defined(_WIN32)
-    sensor_i2c_bus = (struct rt_i2c_bus_device *)rt_device_find(SENSORS_I2C_BUS_NAME);
+    sensor_i2c_bus = rt_i2c_bus_device_find(SENSORS_I2C_BUS_NAME);
     if (sensor_i2c_bus == RT_NULL)
     {
         rt_kprintf("ERR: %s bus not found!\n", SENSORS_I2C_BUS_NAME);
@@ -111,7 +106,7 @@ rt_err_t drv_sensors_init(void)
     {
         detected_mask |= SENSOR_FOUND_BMP581;
     }
-    if (sensor_i2c_read_reg(SENSORS_ADDR_LSM6DSV, 0x0F, &chip_id) == RT_EOK)
+    if (drv_imu_probe(&chip_id) == RT_EOK)
     {
         detected_mask |= SENSOR_FOUND_LSM6DSV;
     }
@@ -149,7 +144,7 @@ static int cmd_sensors_status(int argc, char **argv)
     /* Force fresh probe if not yet initialized */
     uint8_t mask = drv_sensors_get_detected_mask();
 
-    rt_kprintf("I2C1 Sensors (SR_Q1=1):\n");
+    rt_kprintf("I2C1 Sensors:\n");
     rt_kprintf("  BMM350  (0x14): %s\n", (mask & SENSOR_FOUND_BMM350)  ? "FOUND" : "MISSING");
     rt_kprintf("  BMP581  (0x46): %s\n", (mask & SENSOR_FOUND_BMP581)  ? "FOUND" : "MISSING");
     rt_kprintf("  LSM6DSV (0x6A): %s\n", (mask & SENSOR_FOUND_LSM6DSV) ? "FOUND" : "MISSING");
@@ -168,12 +163,6 @@ static int cmd_i2c_scan(int argc, char **argv)
     {
         rt_kprintf("ERR: bus %s not found\n", bus_name);
         return -1;
-    }
-
-    if (rt_strcmp(bus_name, SENSORS_I2C_BUS_NAME) == 0)
-    {
-        drv_74hc595_set_bits(SR_BIT_Q1_LOAD_I2C_S);
-        rt_thread_mdelay(10);
     }
 
     rt_kprintf("Scanning %s:", bus_name);

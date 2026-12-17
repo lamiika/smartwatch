@@ -1,14 +1,29 @@
 import os
+import rtconfig
 from building import *
 
 cwd = GetCurrentDir()
-src = Glob('*.c')
-CPPPATH = [cwd]
-
 LINKFLAGS = []
-if not GetDepend(['BSP_USING_PC_SIMULATOR', 'SOC_SIMULATOR']) and os.environ.get('BSP_USING_PC_SIMULATOR') != '1':
-    LINKFLAGS = ['-Wl,--wrap=rt_hw_console_output', '-Wl,--wrap=rt_kprintf']
+if GetDepend('APP_CO5300_DISPLAY_TEST'):
+    src = ['display_test.c']
+    LINKFLAGS = ['-Wl,--wrap=HAL_AssertFailed']
+else:
+    if GetDepend('APP_SPEAKER_TEST'):
+        src = ['main.c', 'drv_74hc595.c', 'drv_audio.c', 'speaker_test.c']
+    elif GetDepend('APP_LSM6DSV_IMU_TEST'):
+        src = ['main.c', 'drv_imu.c']
+    else:
+        src = [source for source in Glob('*.c') if source.name != 'display_test.c']
+    if not GetDepend(['BSP_USING_PC_SIMULATOR', 'SOC_SIMULATOR']) and os.environ.get('BSP_USING_PC_SIMULATOR') != '1':
+        LINKFLAGS = ['-Wl,--wrap=rt_hw_console_output', '-Wl,--wrap=rt_kprintf']
+    if GetDepend('BSP_USING_BOARD_SF32LB52_CUSTOM') and not GetDepend('APP_SPEAKER_TEST'):
+        # Pin this physical board's accepted record. Never pick up a new Robot run automatically.
+        record = os.path.join(cwd, '../../../docs/imu/20261217T104717203102Z/calibration.json')
+        GetCurrentEnv().Command(
+            os.path.join('#', rtconfig.OUTPUT_DIR, 'imu_board_calibration.h'),
+            [os.path.join(cwd, 'generate_imu_calibration.py'), os.path.abspath(record)],
+            'python3 $SOURCES $TARGET')
 
-group = DefineGroup('Applications', src, depend = [''], CPPPATH = CPPPATH, LINKFLAGS = LINKFLAGS)
+group = DefineGroup('Applications', src, depend=[''], CPPPATH=[cwd], LINKFLAGS=LINKFLAGS)
 
 Return('group')

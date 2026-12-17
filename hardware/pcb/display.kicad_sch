@@ -9984,7 +9984,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0R_0201"
+		(property "Value" "33R_0201"
 			(at 259.842 184.658 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10552,7 +10552,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "0R_0201"
+		(property "Value" "33R_0201"
 			(at 249.682 177.546 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10960,7 +10960,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0R_0201"
+		(property "Value" "33R_0201"
 			(at 263.652 196.088 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11122,7 +11122,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "0R_0201"
+		(property "Value" "33R_0201"
 			(at 276.352 189.992 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11204,7 +11204,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0R_0201"
+		(property "Value" "33R_0201"
 			(at 256.032 193.548 90)
 			(show_name no)
 			(do_not_autoplace no)

@@ -8,7 +8,7 @@ PA5 IO0
 PA6 IO1
 PA7 IO2
 PA8 IO3
-PA9 LOAD_SWITCH_DISPLAY+TOUCH
+PA9 LOAD_SWITCH_DISPLAY+TOUCH // not in use
 
 Touch CST820
 PA41 SDA
@@ -31,22 +31,24 @@ PA11 DATA
 Debug UART-USB-C bridge MCP2221AT-I/ML
 PA18 RXD
 PA19 TXD
-Demux Q3 *RESET
+Demux Q3 *RESET // not in use
 
 32.768 kHz crystal
 PA22 in1
 PA23 in2
 
-I2C - PPG heart rate (MAX30101EFD+T), Barometer (BMP581), Magnetometer (BMM350), IMU (LSM6DSV)
-PA29 SCL
-PA30 SDA
-Demux Q1 pull-up resistor load switch
+I2C - PPG heart rate (MAX30101EFD+T, not in use), Barometer (BMP581 not in use), Magnetometer (BMM350), IMU (LSM6DSV)
+PA29 I2C1 SCL (R11 pull-up)
+PA30 I2C1 SDA (R12 pull-up)
+On the assembled dev board, JP7 bypasses the unpopulated U20 load switch.
+R11 and R12 connect to VSYS regardless of Q1.
+U2 is an LSM6DSV with CS high and SA0 grounded (7-bit I2C address 0x6A).
 
-GNSS MAX-M10M-20B
+GNSS MAX-M10M-20B // module not in use
 PA26 RXD
 PA27 TIMEPULSE
 PA28 TXD
-Demux Q5 load switch
+Demux Q5 load switch // not in use
 Demux Q6 External Interrupt
 Demux Q7 RESET
 
@@ -56,18 +58,18 @@ Demux Q4 EN
 Target frequency 240 kHz
 Absolute max duty cycle 0.915, use 0.9 or less.
 
-Output demux 74HC595BQ,115
+Output demux shift register 74HC595BQ,115
 PA31 DS
 PA32 STCP
 PA33 SHCP
 Demux has following outputs:
-Q1 - PA29 & PA30 I2C pull-up resistor load switch 
+Q1 - LOAD_I2C_S is unused on this assembly (JP7 bypass, U20 unpopulated)
 Q2 - Speaker amplifier PAM8013AKR enable
-Q3 - Debug (MCP2221AT-I/ML) *RESET
+Q3 - Debug (MCP2221AT-I/ML) *RESET // not in use
 Q4 - LRA_EN
-Q5 - GNSS load switch
-Q6 - GNSS External Interrupt
-Q7 - GNSS RESET
+Q5 - GNSS load switch // not in use
+Q6 - GNSS External Interrupt // module not used
+Q7 - GNSS RESET // module not used
 
 Speaker: MCU DAC -> Class D amplifier PAM8013AKR -> Speaker CMS-151125-18S-X8
 DACP INP
@@ -85,7 +87,7 @@ PA35 button_2
 PA36 button_3
 PA37 button_4
 PA38 button_5
-PA39 IMU
+PA39 LSM6DSV INT1
 PA40 PPG
 PA43 Touch
 

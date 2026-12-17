@@ -43,35 +43,78 @@
  *
  */
 #include "bsp_board.h"
+#ifdef APP_CO5300_DISPLAY_TEST
+#include <rthw.h>
+#include <rtthread.h>
+#endif
 
 
 #ifdef BSP_USING_LCD
-#define LCD_RESET_PIN           (0)         // GPIO_A00 (CO5300 Reset)
 #define LCD_VCI_EN_PIN          (1)         // GPIO_A01 (CO5300 VCI Enable)
-#define LCD_TP_LOAD_SW_PIN      (9)         // GPIO_A09 (Shared Display & Touch Load Switch)
 #define TP_RESET_PIN            (44)        // GPIO_A44 (CST820 Reset)
 
 
 /*************************** LCD (CO5300) ***********************************/
 extern void BSP_PIN_LCD(void);
 
+#ifdef APP_CO5300_DISPLAY_TEST
+// CO5300.pdf §5.6.2 p. 100 and §6.6 p. 116.
+#define LCD_VCI_SETTLE_MS       10
+#define LCD_RESET_RECOVERY_MS   120
+
+static volatile bool lcd_blanked = true;
+
+void BSP_LCD_Blank(void)
+{
+    rt_base_t level = rt_hw_interrupt_disable();
+    lcd_blanked = true;
+    HAL_GPIO_WritePin(hwp_gpio1, BSP_LCD_RESET_PIN, GPIO_PIN_RESET);
+    rt_hw_interrupt_enable(level);
+}
+#endif
+
 void BSP_LCD_Reset(uint8_t high1_low0)
 {
-    BSP_GPIO_Set(LCD_RESET_PIN, high1_low0, 1);
+#ifdef APP_CO5300_DISPLAY_TEST
+    rt_base_t level = rt_hw_interrupt_disable();
+    bool release_reset = high1_low0 && !lcd_blanked;
+    HAL_GPIO_WritePin(hwp_gpio1, BSP_LCD_RESET_PIN, release_reset ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    rt_hw_interrupt_enable(level);
+
+    if (release_reset)
+    {
+        rt_thread_mdelay(LCD_RESET_RECOVERY_MS);
+    }
+#else
+    BSP_GPIO_Set(BSP_LCD_RESET_PIN, high1_low0, 1);
+#endif
 }
 
 void BSP_LCD_PowerDown(void)
 {
-    BSP_GPIO_Set(LCD_RESET_PIN, 0, 1);
+#ifdef APP_CO5300_DISPLAY_TEST
+    // Hold the panel in reset while its bypassed supply rails stay up.
+    BSP_LCD_Blank();
+#else
+    BSP_GPIO_Set(BSP_LCD_RESET_PIN, 0, 1);
     BSP_GPIO_Set(LCD_VCI_EN_PIN, 0, 1);
-    BSP_GPIO_Set(LCD_TP_LOAD_SW_PIN, 0, 1);
+#endif
 }
 
 void BSP_LCD_PowerUp(void)
 {
-    BSP_GPIO_Set(LCD_TP_LOAD_SW_PIN, 1, 1);
+    // PA9 is bypassed on this board.
+    BSP_GPIO_Set(BSP_LCD_RESET_PIN, 0, 1);
+#ifdef APP_CO5300_DISPLAY_TEST
+    // Only a new test can rearm reset, before its deadline timer starts.
+    lcd_blanked = false;
+#endif
     BSP_GPIO_Set(LCD_VCI_EN_PIN, 1, 1);
+#ifdef APP_CO5300_DISPLAY_TEST
+    rt_thread_mdelay(LCD_VCI_SETTLE_MS);
+#else
     HAL_Delay_us(500);      // Wait 500us for power rails to stabilize
+#endif
     BSP_PIN_LCD();
 }
 
@@ -81,7 +124,6 @@ extern void BSP_PIN_Touch(void);
 
 void BSP_TP_PowerUp(void)
 {
-    BSP_GPIO_Set(LCD_TP_LOAD_SW_PIN, 1, 1);
     BSP_PIN_Touch();
     BSP_GPIO_Set(TP_RESET_PIN, 1, 1);
 }
@@ -89,8 +131,6 @@ void BSP_TP_PowerUp(void)
 void BSP_TP_PowerDown(void)
 {
     BSP_GPIO_Set(TP_RESET_PIN, 0, 1);
-    // Note: PA9 is shared with the display load switch, so it is left enabled here
-    // and powered down in BSP_LCD_PowerDown() to avoid cutting display power early.
 }
 
 void BSP_TP_Reset(uint8_t high1_low0)

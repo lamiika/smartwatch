@@ -3,3 +3,6 @@ files.txt
 log.txt
 logs
 venv
+/src/rtt/build_imu/
+/src/rtt/build_speaker/
+/src/rtt/build_main/

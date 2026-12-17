@@ -44,6 +44,20 @@
  */
 #include "bsp_board.h"
 
+#if !defined(APP_CO5300_DISPLAY_TEST) && !defined(APP_LSM6DSV_IMU_TEST) && !defined(APP_SPEAKER_TEST)
+/* SF32LB52x-User Manual V0p8p4.pdf Table 5-1 p.45. PA10 supports PA_TIM
+ * and PA11 supports GPIO input. Neither pad has a native PDM1 function. */
+int board_mic_clock(int running)
+{
+    if (running)
+        return HAL_PIN_Set(PAD_PA10, ATIM1_CH1, PIN_NOPULL, 1);
+    GPIO_InitTypeDef clk = {.Pin = 10, .Mode = GPIO_MODE_OUTPUT, .Pull = GPIO_NOPULL};
+    HAL_GPIO_WritePin(hwp_gpio1, 10, GPIO_PIN_RESET);
+    HAL_GPIO_Init(hwp_gpio1, &clk);
+    return HAL_PIN_Set(PAD_PA10, GPIO_A10, PIN_NOPULL, 1);
+}
+#endif
+
 
 #ifdef BSP_USING_PSRAM1
 /* APS 128p */
@@ -173,27 +187,40 @@ static void BSP_PIN_Common(void)
     HAL_PIN_Set(PAD_PA17, MPI2_DIO3, PIN_PULLUP,   1);
 #endif
 
-    // Display Control & Load Switch (GLO132-D-M2003 / CO5300)
+#ifndef APP_SPEAKER_TEST
+    // Display control (GLO132-D-M2003 / CO5300)
     HAL_PIN_Set(PAD_PA00, GPIO_A0,  PIN_PULLDOWN, 1);   // LCD_RESET
     HAL_PIN_Set(PAD_PA01, GPIO_A1,  PIN_PULLDOWN, 1);   // LCD_VCI_EN
-    HAL_PIN_Set(PAD_PA09, GPIO_A9,  PIN_PULLDOWN, 1);   // LOAD_SWITCH_DISPLAY_TOUCH
-
-    // PDM Microphone (IM68D121JV01XTMA1)
-    HAL_PIN_Set(PAD_PA10, PDM1_CLK,  PIN_NOPULL,   1);
-    HAL_PIN_Set(PAD_PA11, PDM1_DATA, PIN_PULLDOWN, 1);
+#endif
 
     // UART1 - Debug Bridge (MCP2221AT-I/ML)
     HAL_PIN_Set(PAD_PA18, USART1_RXD, PIN_PULLUP, 1);   // MCU RX - Bridge TX
     HAL_PIN_Set(PAD_PA19, USART1_TXD, PIN_PULLUP, 1);   // MCU TX - Bridge RX
 
+    // The shift register keeps the debug bridge out of reset.
+    HAL_PIN_Set(PAD_PA31, GPIO_A31, PIN_PULLDOWN, 1);   // DS (Serial Data)
+    HAL_PIN_Set(PAD_PA32, GPIO_A32, PIN_PULLDOWN, 1);   // STCP (Storage/Latch Clock)
+    HAL_PIN_Set(PAD_PA33, GPIO_A33, PIN_PULLDOWN, 1);   // SHCP (Shift Clock)
+
+#ifdef BSP_USING_I2C1
+    // JP7 bypasses U20. R11 and R12 provide the pull-ups independently of Q1.
+    HAL_PIN_Set(PAD_PA29, I2C1_SCL, PIN_NOPULL, 1);
+    HAL_PIN_Set(PAD_PA30, I2C1_SDA, PIN_NOPULL, 1);
+#endif
+
+#if !defined(APP_CO5300_DISPLAY_TEST) && !defined(APP_LSM6DSV_IMU_TEST) && !defined(APP_SPEAKER_TEST)
+    HAL_PIN_Set(PAD_PA09, GPIO_A9,  PIN_PULLDOWN, 1);   // LOAD_SWITCH_DISPLAY_TOUCH
+
+    // MK1 stays asleep with CLK low until the mic test.
+    board_mic_clock(0);
+    HAL_PIN_Set(PAD_PA11, GPIO_A11, PIN_PULLDOWN, 1);
+    GPIO_InitTypeDef data = {.Pin = 11, .Mode = GPIO_MODE_INPUT, .Pull = GPIO_PULLDOWN};
+    HAL_GPIO_Init(hwp_gpio1, &data);
+
     // Haptics LRA PWM (DRV8601DRBR)
     HAL_PIN_Set(PAD_PA20, GPTIM1_CH2, PIN_NOPULL, 1);
 
     // PA22 (XTAL32K_XI) & PA23 (XTAL32K_XO) handled automatically by PMU
-
-    // Sensor I2C Bus (BMM350, BMP581, LSM6DSV, MAX30101)
-    HAL_PIN_Set(PAD_PA29, I2C1_SCL, PIN_NOPULL, 1);
-    HAL_PIN_Set(PAD_PA30, I2C1_SDA, PIN_NOPULL, 1);
 
     // Sensor Interrupts
     HAL_PIN_Set(PAD_PA24, GPIO_A24, PIN_NOPULL, 1);     // BMM350 INT
@@ -206,20 +233,20 @@ static void BSP_PIN_Common(void)
     HAL_PIN_Set(PAD_PA27, GPIO_A27,   PIN_NOPULL, 1);   // GNSS TIMEPULSE
     HAL_PIN_Set(PAD_PA28, USART2_TXD, PIN_PULLUP, 1);   // MCU TX -> GNSS RX
 
-    // 74HC595 Shift Register
-    HAL_PIN_Set(PAD_PA31, GPIO_A31, PIN_PULLDOWN, 1);   // DS (Serial Data)
-    HAL_PIN_Set(PAD_PA32, GPIO_A32, PIN_PULLDOWN, 1);   // STCP (Storage/Latch Clock)
-    HAL_PIN_Set(PAD_PA33, GPIO_A33, PIN_PULLDOWN, 1);   // SHCP (Shift Clock)
+#endif
 
+#if !defined(APP_LSM6DSV_IMU_TEST) && !defined(APP_SPEAKER_TEST)
     // User Buttons (SW1 - SW5)
     HAL_PIN_Set(PAD_PA34, GPIO_A34, PIN_PULLDOWN, 1);   // SW1
     HAL_PIN_Set(PAD_PA35, GPIO_A35, PIN_PULLUP,   1);   // SW2
     HAL_PIN_Set(PAD_PA36, GPIO_A36, PIN_PULLUP,   1);   // SW3
     HAL_PIN_Set(PAD_PA37, GPIO_A37, PIN_PULLUP,   1);   // SW4
     HAL_PIN_Set(PAD_PA38, GPIO_A38, PIN_PULLUP,   1);   // SW5
+#endif
 #endif /* SOC_BF0_HCPU */
 }
 
+#ifndef APP_SPEAKER_TEST
 void BSP_PIN_Touch(void)
 {
     // Touch Controller (CST820)
@@ -242,12 +269,17 @@ void BSP_PIN_LCD(void)
     HAL_PIN_Set(PAD_PA08, LCDC1_SPI_DIO3, PIN_NOPULL, 1);
 #endif /* BSP_LCDC_USING_QADSPI */
 }
+#endif
 
 void BSP_PIN_Init(void)
 {
     BSP_PIN_Common();
+#if defined(APP_CO5300_DISPLAY_TEST) || defined(APP_LSM6DSV_IMU_TEST)
+    BSP_GPIO_Set(BSP_LCD_RESET_PIN, 0, 1);
+#elif !defined(APP_SPEAKER_TEST)
     BSP_PIN_LCD();
     BSP_PIN_Touch();
+#endif
 }
 
 
