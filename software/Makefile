@@ -3,7 +3,7 @@ export PATH := $(PATH):$(HOME)/.local/bin:$(HOME)/.cargo/bin
 CUSTOMER=$(PWD)/customer/boards/ # cannot be used without making paths not relative
 
 IMAGE ?= sf32lb52-dev
-SERIAL_PORT ?= /dev/ttyACM0
+SERIAL_PORT ?= /dev/ttyACM1
 BAUDRATE ?= 1000000
 BOARD := sf32lb52-custom
 PROJECT_DIR := src/rtt/project
@@ -172,3 +172,37 @@ $(SPEAKER_TESTS):
 			PYTHONPATH="/robot-framework:$$PYTHONPATH" python3 -m robot --outputdir logs/$(if $(filter main,$(APP_PROFILE)),main-)$(ROBOT_TAG) \
 			--include $(ROBOT_TAG) $(if $(filter podman-main-speaker-check,$@),--include mic-offline) --variable PROFILE:$(APP_PROFILE) --variable RTCONFIG:/workspace/$(APP_OUT)/rtconfig.h \
 			--variable PORT:$(SERIAL_PORT) --variable BAUD:$(BAUDRATE) speaker.robot'
+
+# --- Smoke Tests ---
+
+.PHONY: podman-smoke-test podman-smoke-sim
+
+podman-smoke-test podman-smoke-sim:
+	@test -f "$(ROBOT_PATH)/robot/__init__.py" || { echo 'Set ROBOT_PATH to a directory containing Robot Framework 7.'; exit 1; }
+	podman run --rm \
+		$(if $(filter podman-smoke-test,$@),--device=$(SERIAL_PORT):$(SERIAL_PORT) --group-add=keep-groups) \
+		-e UV_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 \
+		-v "$(ROBOT_PATH):/robot-framework:ro" \
+		-v "$(CURDIR):/workspace:Z" \
+		$(IMAGE) \
+		bash -ec 'source ./SiFli-SDK/export.sh --offline >/dev/null; \
+			cd robots; \
+			PYTHONPATH="/robot-framework:$$PYTHONPATH" python3 -m robot \
+				--outputdir logs/smoke \
+				--variable TARGET:$(if $(filter podman-smoke-test,$@),hw,sim) \
+				--variable SERIAL_PORT:$(SERIAL_PORT) \
+				--variable BAUD_RATE:$(BAUDRATE) \
+				smoke_test.robot'
+
+
+.PHONY: podman-robot-libdoc
+
+podman-robot-libdoc:
+	podman run --rm \
+		-e UV_OFFLINE=1 \
+		-v "$(ROBOT_PATH):/robot-framework:ro" \
+		$(IMAGE) \
+		bash -ec 'source /opt/SiFli-SDK/export.sh --offline >/dev/null; \
+			PYTHONPATH="/robot-framework:$$PYTHONPATH" \
+			python3 -m robot.libdoc SerialLibrary list'
+

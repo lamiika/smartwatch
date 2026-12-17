@@ -50,6 +50,11 @@ RUN pipx install uv
 COPY SiFli-SDK ${SIFLI_SDK_PATH}
 RUN cd ${SIFLI_SDK_PATH} && ./install.sh
 
+# Layer 6: Robot Framework serial communication
+RUN uv pip install \
+    --python /opt/sifli-tools/python_env/sifli-sdk2.4_py3.14_env/bin/python \
+    robotframework-seriallibrary
+
 RUN apt-get update && apt-get install -y --no-install-recommends minicom
 RUN printf "pu rtscts           No\npu xonxoff          No\npu addcarreturn     Yes\npu linewrap         Yes\n" > /etc/minicom/minirc.sifli
 
